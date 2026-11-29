@@ -67,9 +67,9 @@ for (const theme of ["light", "dark"] as const) {
 			license: "MIT",
 			valid: true,
 			compatible: true,
-			active: true,
+			active: false,
 			errors: [],
-			warnings: [],
+			warnings: ["Sample plugin warning"],
 		};
 		await page.route("**/api/v1/system/plugins", (route) =>
 			route.fulfill({
@@ -129,10 +129,22 @@ for (const theme of ["light", "dark"] as const) {
 
 		for (const width of [1440, 320]) {
 			await page.setViewportSize({ width, height: 1000 });
-			for (const [path, heading] of [
-				["/dashboard/links", ".links-table-header-cell"],
-				["/dashboard/users", ".users-page-table-heading"],
-				["/dashboard/tools/scheduled-jobs", ".scheduled-jobs-table th"],
+			for (const [path, heading, panel] of [
+				[
+					"/dashboard/links",
+					".links-table-header-cell",
+					".links-table",
+				],
+				[
+					"/dashboard/users",
+					".users-page-table-heading",
+					".users-page-panel",
+				],
+				[
+					"/dashboard/tools/scheduled-jobs",
+					".scheduled-jobs-table th",
+					".scheduled-jobs-panel",
+				],
 			] as const) {
 				await page.goto(path, { waitUntil: "domcontentloaded" });
 				const label = page
@@ -140,6 +152,10 @@ for (const theme of ["light", "dark"] as const) {
 					.filter({ hasText: /\S/ })
 					.first();
 				await expectReadableTableHeading(label);
+				await expect(page.locator(panel)).toHaveCSS(
+					"border-radius",
+					"8px"
+				);
 				await expectPageFits(page);
 				if (process.env.PEAKURL_UI_PREVIEW)
 					await page.screenshot({
@@ -154,10 +170,33 @@ for (const theme of ["light", "dark"] as const) {
 					.getByText(plugin.name, { exact: true })
 					.filter({ visible: true })
 			).toBeVisible();
+			const pluginIdentity = page.locator(".plugins-table-main", {
+				hasText: plugin.name,
+			});
+			for (const name of ["Activate", "Delete", "View issue"]) {
+				await expect(
+					pluginIdentity.getByRole("button", { name, exact: true })
+				).toBeVisible();
+			}
+			await pluginIdentity
+				.getByRole("button", { name: "View issue" })
+				.click();
 			await expect(
-				page.getByRole("button", { name: "Deactivate", exact: true })
+				page
+					.getByText(plugin.warnings[0], { exact: true })
+					.filter({ visible: true })
+			).toBeVisible();
+			const installedPlugins = page.locator(".plugins-table");
+			await expect(installedPlugins).toHaveCSS("border-radius", "8px");
+			await expect(
+				installedPlugins
+					.getByText("Inactive", { exact: true })
+					.filter({ visible: true })
 			).toBeVisible();
 			if (width >= 768) {
+				await expect(
+					installedPlugins.getByRole("columnheader")
+				).toHaveText(["Plugin", "Description"]);
 				await expectReadableTableHeading(
 					page.locator(".plugins-table-head-cell").first()
 				);

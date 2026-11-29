@@ -16,45 +16,82 @@
 	}
 
 	.plugins-table {
-		@apply w-full overflow-hidden;
+		@apply w-full min-w-0 overflow-hidden rounded-lg border border-stroke bg-surface;
+		container: installed-plugins / inline-size;
 	}
 
 	.plugins-table-wrap {
-		@apply overflow-x-auto;
+		@apply hidden;
+	}
+
+	@container installed-plugins (min-width: 42rem) {
+		.plugins-table-wrap {
+			@apply block;
+		}
+
+		.plugins-table-list {
+			@apply hidden;
+		}
 	}
 
 	.plugins-table-grid {
-		@apply min-w-full table-auto divide-y divide-stroke;
+		@apply w-full table-fixed;
 	}
 
 	.plugins-table-head-row {
 		@apply border-b border-stroke bg-table-head;
-		text-align: start;
 	}
 
 	.plugins-table-head-cell {
-		@apply px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-table-head-text;
-		text-align: start;
-	}
-
-	.plugins-table-head-cell-end {
-		text-align: end;
+		@apply px-4 py-3 text-start text-xs font-semibold text-table-head-text;
 	}
 
 	.plugins-table-row {
-		@apply transition-colors hover:bg-surface-alt/40 border-b border-stroke/60;
+		@apply transition-colors hover:bg-surface-alt/40;
 	}
 
 	.plugins-table-cell {
-		@apply px-4 py-3.5 text-xs text-text-muted;
-		text-align: start;
-	}
-
-	.plugins-table-cell-end {
-		text-align: end;
+		@apply px-4 py-4 text-start align-top text-xs text-text-muted;
 	}
 
 	.plugins-table-main {
-		@apply flex items-center justify-start gap-3;
+		@apply flex min-w-0 items-start gap-3;
+	}
+
+	.plugins-table-icon {
+		@apply grid size-9 shrink-0 place-items-center rounded-lg border border-selected-border bg-selected text-selected-ink;
+	}
+
+	.plugins-table-resources {
+		@apply flex flex-wrap items-center gap-x-3 gap-y-1;
+	}
+
+	.plugins-table-resource {
+		@apply inline-flex items-center gap-1 font-medium text-accent hover:underline;
+	}
+
+	.plugins-table-resource svg,
+	.plugins-table-diagnostics svg {
+		@apply shrink-0;
+	}
+
+	.plugins-table-actions {
+		@apply flex flex-wrap items-center gap-x-3 gap-y-1;
+	}
+
+	.plugins-table-action {
+		@apply cursor-pointer rounded-sm text-xs font-medium text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
+	}
+
+	.plugins-table-action-delete {
+		@apply text-error;
+	}
+
+	.plugins-table-diagnostics {
+		@apply space-y-1 rounded-lg border border-stroke bg-surface-alt p-3;
+	}
+
+	.plugins-table-diagnostics li {
+		@apply flex items-start gap-2;
 	}
 }

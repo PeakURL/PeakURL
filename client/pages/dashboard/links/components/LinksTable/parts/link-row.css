@@ -23,10 +23,6 @@
 		@apply min-w-0 truncate font-mono text-sm font-medium;
 	}
 
-	.links-row-link-icon {
-		@apply flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent/10;
-	}
-
 	.links-row-link-copy,
 	.links-row-action {
 		@apply grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-text-muted transition-colors hover:bg-selected hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent;

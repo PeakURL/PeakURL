@@ -5,7 +5,7 @@
 
 	.users-page-loading-state,
 	.users-page-access-state {
-		@apply rounded-xl border border-stroke bg-surface p-10 text-center shadow-xs;
+		@apply rounded-lg border border-stroke bg-surface p-10 text-center shadow-xs;
 	}
 
 	.users-page-access-icon {
@@ -103,7 +103,7 @@
 
 	/* Main Panel */
 	.users-page-panel {
-		@apply overflow-hidden rounded-xl border border-stroke bg-surface shadow-xs;
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-xs;
 	}
 
 	.users-page-panel-header {
@@ -295,7 +295,7 @@
 	}
 
 	.users-page-dialog-panel {
-		@apply flex max-h-full w-full max-w-xl flex-col rounded-2xl border border-stroke bg-surface shadow-2xl sm:max-h-[90vh];
+		@apply flex max-h-full w-full max-w-xl flex-col rounded-lg border border-stroke bg-surface shadow-2xl sm:max-h-[90vh];
 	}
 
 	.users-page-dialog-header {

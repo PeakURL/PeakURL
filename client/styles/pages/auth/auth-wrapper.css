@@ -18,7 +18,7 @@
 	}
 
 	.auth-page-layout {
-		@apply grid w-full max-w-lg overflow-hidden rounded-3xl border border-stroke bg-surface lg:max-w-none lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)];
+		@apply grid w-full max-w-lg overflow-hidden rounded-lg border border-stroke bg-surface lg:max-w-none lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)];
 		box-shadow:
 			0 1px 2px rgb(16 35 33 / 0.04),
 			0 14px 32px -10px rgb(16 35 33 / 0.09),
@@ -151,7 +151,7 @@
 	}
 
 	.auth-page-alert {
-		@apply mt-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm leading-relaxed;
+		@apply mt-5 flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm leading-relaxed;
 		border-color: var(--status-error-border);
 		background: var(--status-error-bg);
 		color: var(--status-error);
@@ -166,7 +166,7 @@
 	}
 
 	.auth-page-status {
-		@apply mt-6 rounded-xl border border-stroke bg-surface-muted p-4 text-sm text-heading;
+		@apply mt-6 rounded-lg border border-stroke bg-surface-muted p-4 text-sm text-heading;
 	}
 
 	.auth-page-status-error {

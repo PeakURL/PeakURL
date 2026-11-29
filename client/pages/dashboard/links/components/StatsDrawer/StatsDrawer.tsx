@@ -276,10 +276,7 @@ export default function StatsDrawer({
 								<div className="links-drawer-header">
 									<div className="drawer-header links-drawer-header-inner">
 										<div className="links-drawer-header-copy min-w-0 flex-1">
-											<DialogTitle className="drawer-title links-drawer-title">
-												<div className="drawer-title-icon links-drawer-title-icon">
-													<BarChart3 />
-												</div>
+											<DialogTitle className="drawer-title">
 												{__("Link Analytics")}
 											</DialogTitle>
 											<div className="links-drawer-description">

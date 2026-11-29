@@ -8,7 +8,7 @@
 	}
 
 	.modal-panel {
-		@apply relative flex w-full flex-col overflow-hidden rounded-2xl border border-stroke bg-surface shadow-2xl;
+		@apply relative flex w-full flex-col overflow-hidden rounded-lg border border-stroke bg-surface shadow-2xl;
 		max-block-size: calc(100dvh - 2rem);
 		text-align: start;
 	}

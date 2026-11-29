@@ -46,7 +46,7 @@
 	.notification-card {
 		--notification-ink: var(--color-accent);
 		--notification-tint: var(--color-selected);
-		@apply pointer-events-auto relative shrink-0 overflow-hidden rounded-xl border border-stroke text-start shadow-md;
+		@apply pointer-events-auto relative shrink-0 overflow-hidden rounded-lg border border-stroke text-start shadow-md;
 		background-color: var(--color-surface-raised, var(--color-surface));
 	}
 

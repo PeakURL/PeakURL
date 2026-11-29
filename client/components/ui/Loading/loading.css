@@ -27,7 +27,7 @@
 	}
 
 	.card-skeleton {
-		@apply motion-safe:animate-pulse rounded-2xl border border-stroke bg-surface p-6;
+		@apply motion-safe:animate-pulse rounded-lg border border-stroke bg-surface p-6;
 	}
 
 	.card-skeleton-header {

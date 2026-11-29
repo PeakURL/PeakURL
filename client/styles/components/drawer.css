@@ -5,34 +5,12 @@
 
 	/* Shared appearance; each feature owns its width and content layout. */
 	.drawer-panel {
-		@apply pointer-events-auto flex min-h-0 max-w-full flex-col overflow-hidden rounded-2xl border border-stroke bg-surface shadow-2xl sm:rounded-3xl;
-		--drawer-gap: 0.5rem;
-		--drawer-top-gap: max(var(--drawer-gap), env(safe-area-inset-top));
-		--drawer-bottom-gap: max(
-			var(--drawer-gap),
-			env(safe-area-inset-bottom)
-		);
-		--drawer-end-gap: max(var(--drawer-gap), env(safe-area-inset-right));
-		inline-size: calc(100dvw - var(--drawer-gap) - var(--drawer-end-gap));
-		block-size: calc(
-			100% - var(--drawer-top-gap) - var(--drawer-bottom-gap)
-		);
-		margin-block: var(--drawer-top-gap) var(--drawer-bottom-gap);
-		margin-inline-end: var(--drawer-end-gap);
-	}
-
-	.drawer-panel:dir(rtl) {
-		--drawer-end-gap: max(var(--drawer-gap), env(safe-area-inset-left));
-	}
-
-	@media (width >= 40rem) {
-		.drawer-panel {
-			--drawer-gap: 0.75rem;
-		}
+		@apply pointer-events-auto flex h-full min-h-0 w-dvw max-w-full flex-col overflow-hidden rounded-s-lg border border-stroke bg-surface shadow-2xl;
 	}
 
 	.drawer-header {
 		@apply flex shrink-0 items-start justify-between gap-3 border-b border-stroke bg-surface px-4 py-5 sm:px-6;
+		padding-top: max(1.25rem, env(safe-area-inset-top));
 	}
 
 	.drawer-title {
@@ -79,16 +57,5 @@
 
 	.drawer-footer > div {
 		@apply flex-wrap;
-	}
-}
-
-@layer utilities {
-	/* Include the inset so the trailing corner clears the viewport on exit. */
-	.drawer-panel[data-closed]:dir(ltr) {
-		translate: calc(100% + var(--drawer-end-gap)) 0;
-	}
-
-	.drawer-panel[data-closed]:dir(rtl) {
-		translate: calc(-100% - var(--drawer-end-gap)) 0;
 	}
 }

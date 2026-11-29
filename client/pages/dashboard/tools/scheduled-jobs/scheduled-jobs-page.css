@@ -10,7 +10,7 @@
 
 	/* ─── Access Gate ─── */
 	.scheduled-jobs-page-gate {
-		@apply flex flex-col items-center justify-center rounded-2xl border border-stroke bg-surface py-16 px-6 text-center shadow-2xs;
+		@apply flex flex-col items-center justify-center rounded-lg border border-stroke bg-surface py-16 px-6 text-center shadow-2xs;
 	}
 
 	.scheduled-jobs-page-gate-icon {
@@ -114,7 +114,7 @@
 
 	/* ─── Main Panel ─── */
 	.scheduled-jobs-panel {
-		@apply overflow-hidden rounded-xl border border-stroke bg-surface shadow-xs;
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-xs;
 	}
 
 	.scheduled-jobs-panel-header {
@@ -234,7 +234,7 @@
 
 	/* ─── Empty State ─── */
 	.scheduled-jobs-empty-state {
-		@apply flex flex-col items-center justify-center rounded-xl border border-dashed border-stroke bg-surface py-12 px-6 text-center;
+		@apply flex flex-col items-center justify-center rounded-lg border border-dashed border-stroke bg-surface py-12 px-6 text-center;
 	}
 
 	/* ─── Status Badges ─── */
@@ -329,7 +329,7 @@
 	}
 
 	.scheduled-jobs-drawer-meta-grid {
-		@apply grid grid-cols-2 gap-3.5 sm:grid-cols-[1.6fr_1fr_1fr_1fr] rounded-xl border border-stroke bg-surface-alt/60 p-4;
+		@apply grid grid-cols-2 gap-3.5 sm:grid-cols-[1.6fr_1fr_1fr_1fr] rounded-lg border border-stroke bg-surface-alt/60 p-4;
 	}
 
 	.scheduled-jobs-drawer-meta-card {
@@ -349,7 +349,7 @@
 	}
 
 	.scheduled-jobs-drawer-error-banner {
-		@apply flex items-start gap-2.5 rounded-xl border border-rose-500/20 bg-rose-500/10 p-3.5;
+		@apply flex items-start gap-2.5 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5;
 	}
 
 	.scheduled-jobs-drawer-section-title {
@@ -357,7 +357,7 @@
 	}
 
 	.scheduled-jobs-drawer-table-wrap {
-		@apply overflow-x-auto rounded-xl border border-stroke;
+		@apply overflow-x-auto rounded-lg border border-stroke;
 		-webkit-overflow-scrolling: touch;
 	}
 
@@ -415,7 +415,7 @@
 	}
 
 	.scheduled-jobs-drawer-empty {
-		@apply flex flex-col items-center justify-center rounded-xl border border-dashed border-stroke py-10 px-4 text-center;
+		@apply flex flex-col items-center justify-center rounded-lg border border-dashed border-stroke py-10 px-4 text-center;
 	}
 
 	/* ─── Confirm Modal ─── */

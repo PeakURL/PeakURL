@@ -579,7 +579,7 @@ export function WebhookDeliveryDrawer({
 								</div>
 
 								{/* History Retention and Bulk Clear Bar */}
-								<div className="rounded-xl border border-stroke bg-surface-alt/40 p-3 sm:p-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+								<div className="rounded-lg border border-stroke bg-surface-alt/40 p-3 sm:p-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 									<div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2.5 min-w-0">
 										<span className="text-xs font-semibold text-heading shrink-0">
 											{__("History Retention:")}

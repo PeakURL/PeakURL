@@ -130,7 +130,7 @@ export function DirectoryCard({ plugin, installedPlugin }: DirectoryCardProps) {
 
 	return (
 		<article
-			className="plugins-directory-card flex h-full min-w-0 flex-col justify-between rounded-xl border border-stroke bg-surface p-4 shadow-xs transition-all hover:border-stroke-strong hover:shadow-sm"
+			className="plugins-directory-card flex h-full min-w-0 flex-col justify-between rounded-lg border border-stroke bg-surface p-4 shadow-xs transition-all hover:border-stroke-strong hover:shadow-sm"
 			data-plugin-slug={plugin.slug}
 		>
 			<div>

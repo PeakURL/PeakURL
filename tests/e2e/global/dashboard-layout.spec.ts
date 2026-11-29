@@ -235,6 +235,50 @@ test.describe("Stage 3.3 Dashboard Layout, Breadcrumbs & Overview Greeting", () 
 	});
 });
 
+test("sidebar toggle icons animate in both directions and respect reduced motion", async ({
+	page,
+}) => {
+	await mockDashboardSession(page, { capabilities: adminCapabilities });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await page.clock.install();
+	await page.goto("/dashboard");
+
+	const toggle = page.locator(".dashboard-sidebar-collapse-button");
+	const icons = toggle.locator("svg");
+	const readOpacity = () =>
+		icons.evaluateAll((nodes) =>
+			nodes.map((node) => Number(getComputedStyle(node).opacity))
+		);
+	const clickToggle = () =>
+		toggle.evaluate((button: HTMLButtonElement) => button.click());
+
+	await expect(toggle).toHaveAttribute("aria-expanded", "true");
+	await page.clock.pauseAt(
+		new Date(await page.evaluate(() => Date.now() + 1000))
+	);
+	expect(await readOpacity()).toEqual([1, 0]);
+
+	await clickToggle();
+	await page.clock.runFor(100);
+	const [closeOpacity, openOpacity] = await readOpacity();
+	expect(openOpacity).toBeGreaterThan(0);
+	expect(closeOpacity).toBeGreaterThan(0);
+	expect(openOpacity).toBeLessThan(1);
+
+	await clickToggle();
+	await page.clock.runFor(32);
+	expect((await readOpacity())[1]).toBeLessThan(openOpacity);
+	await page.clock.runFor(250);
+	expect(await readOpacity()).toEqual([1, 0]);
+
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.clock.runFor(32);
+	await clickToggle();
+	await expect(toggle).toHaveAttribute("aria-expanded", "false");
+	expect(await readOpacity()).toEqual([0, 1]);
+});
+
 test("rapid sidebar reversals settle alongside the selected nested route", async ({
 	page,
 }) => {
@@ -276,6 +320,33 @@ test("rapid sidebar reversals settle alongside the selected nested route", async
 	);
 	await tools.click();
 	await expect(selected).toHaveText("Export");
+	const selectedColor = await selected.evaluate(
+		(link) => getComputedStyle(link).color
+	);
+	await expect(tools).toHaveCSS("color", selectedColor);
+	await expect(tools).toHaveCSS(
+		"background-color",
+		await indicator.evaluate(
+			(element) => getComputedStyle(element).backgroundColor
+		)
+	);
+	await expect
+		.poll(() =>
+			tools.evaluate((element) => {
+				const marker = getComputedStyle(element, "::before");
+				return [marker.width, marker.backgroundColor];
+			})
+		)
+		.toEqual(
+			await indicator.evaluate((element) => {
+				const marker = getComputedStyle(element, "::before");
+				return [marker.width, marker.backgroundColor];
+			})
+		);
+	await expect(tools.locator("svg").first()).toHaveCSS(
+		"color",
+		selectedColor
+	);
 	await expect
 		.poll(async () => {
 			const [background, target] = await Promise.all([

@@ -157,7 +157,7 @@ export default function PluginAdminPageView() {
 					<span>{__("Back to Plugins")}</span>
 				</Link>
 
-				<div className="p-6 rounded-xl border border-destructive/20 bg-destructive/5 space-y-4 text-center">
+				<div className="p-6 rounded-lg border border-destructive/20 bg-destructive/5 space-y-4 text-center">
 					<div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
 						<AlertTriangle className="w-6 h-6" />
 					</div>
@@ -199,7 +199,7 @@ export default function PluginAdminPageView() {
 					<span>{__("Back to Dashboard")}</span>
 				</Link>
 
-				<div className="p-6 rounded-xl border border-destructive/20 bg-destructive/5 space-y-4 text-center">
+				<div className="p-6 rounded-lg border border-destructive/20 bg-destructive/5 space-y-4 text-center">
 					<div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
 						<AlertTriangle className="w-6 h-6" />
 					</div>
@@ -295,7 +295,7 @@ export default function PluginAdminPageView() {
 					{sections.map((section) => (
 						<div
 							key={section.id}
-							className="p-6 rounded-xl border border-default bg-surface shadow-xs space-y-5"
+							className="p-6 rounded-lg border border-default bg-surface shadow-xs space-y-5"
 						>
 							<div className="space-y-1 border-b border-default pb-3">
 								<h3 className="text-sm font-semibold text-primary">
@@ -489,7 +489,7 @@ export default function PluginAdminPageView() {
 					</div>
 				</form>
 			) : (
-				<div className="p-8 rounded-xl border border-default bg-surface text-center space-y-3">
+				<div className="p-8 rounded-lg border border-default bg-surface text-center space-y-3">
 					<div className="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center mx-auto">
 						<Sliders className="w-5 h-5" />
 					</div>

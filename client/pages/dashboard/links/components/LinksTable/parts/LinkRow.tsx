@@ -8,7 +8,6 @@ import {
 	Check,
 	Lock,
 	Clock,
-	Link2,
 	RefreshCw,
 } from "lucide-react";
 
@@ -151,9 +150,6 @@ function LinkRow({
 			</td>
 			<td className="links-row-cell">
 				<div className="links-row-link">
-					<div className="links-row-link-icon">
-						<Link2 className="h-3 w-3 text-accent" />
-					</div>
 					<code
 						className="links-row-short-link links-short-url preserve-ltr-value"
 						title={shortCode}

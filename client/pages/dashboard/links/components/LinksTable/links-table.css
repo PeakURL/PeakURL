@@ -1,6 +1,6 @@
 @layer components {
 	.links-table {
-		@apply min-w-0 overflow-hidden rounded-xl border border-stroke bg-surface;
+		@apply min-w-0 overflow-hidden rounded-lg border border-stroke bg-surface;
 		container: links-table / inline-size;
 	}
 

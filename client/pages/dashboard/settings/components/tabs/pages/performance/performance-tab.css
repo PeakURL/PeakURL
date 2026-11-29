@@ -4,7 +4,7 @@
 	}
 
 	.settings-performance-policies {
-		@apply grid min-w-0 grid-cols-1 overflow-hidden rounded-xl border border-stroke bg-surface-alt/30;
+		@apply grid min-w-0 grid-cols-1 overflow-hidden rounded-lg border border-stroke bg-surface-alt/30;
 	}
 	.settings-performance-policy {
 		@apply min-w-0 space-y-4 p-4;

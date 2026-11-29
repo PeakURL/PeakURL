@@ -1,5 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-
 import type { SystemCheck } from "@/api";
 
 /**
@@ -166,9 +164,6 @@ export interface ExportCardProps {
 	/** Human-readable format label. */
 	formatLabel: string;
 
-	/** Icon rendered for the export type. */
-	icon: LucideIcon;
-
 	/** Whether the export is currently being generated. */
 	isLoading: boolean;
 
@@ -194,7 +189,4 @@ export interface ExportOption {
 
 	/** Human-readable format label. */
 	formatLabel: string;
-
-	/** Icon rendered for the export type. */
-	icon: LucideIcon;
 }

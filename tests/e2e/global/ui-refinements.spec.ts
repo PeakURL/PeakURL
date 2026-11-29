@@ -173,6 +173,7 @@ test("search can reopen during its exit without losing focus or leaving transiti
 	});
 	await trigger.click();
 	const panel = page.locator(".dashboard-search-panel");
+	await expect(panel).toHaveCSS("border-radius", "8px");
 	const input = page.getByRole("combobox", {
 		name: "Search links, people, and pages",
 	});

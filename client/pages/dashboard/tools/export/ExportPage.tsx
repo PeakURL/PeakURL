@@ -1,13 +1,5 @@
 import { useState } from "react";
-import {
-	Braces,
-	Download,
-	ExternalLink,
-	FileCode2,
-	FileSpreadsheet,
-	FileText,
-	Link2,
-} from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 
 import { API_ROUTES } from "@/api";
 import { Button, PageHeader, useNotification } from "@/components";
@@ -20,30 +12,19 @@ import { downloadLinkExport } from "./lib";
 
 import type { ExportCardProps, ExportFormat, ExportOption } from "../types";
 
-interface ExtendedExportCardProps extends ExportCardProps {
-	tone?: string;
-}
-
 function ExportCard({
 	title,
 	description,
 	formatLabel,
-	icon: Icon,
-	tone = "accent",
 	isLoading,
 	isDisabled,
 	onExport,
-}: ExtendedExportCardProps) {
+}: ExportCardProps) {
 	return (
 		<div className="export-card">
-			<div className="export-card-header">
-				<div className={`export-card-icon export-card-icon-${tone}`}>
-					<Icon className="export-card-icon-glyph" />
-				</div>
-				<div className="export-card-copy">
-					<h3 className="export-card-title">{title}</h3>
-					<p className="export-card-summary">{description}</p>
-				</div>
+			<div className="export-card-copy">
+				<h3 className="export-card-title">{title}</h3>
+				<p className="export-card-summary">{description}</p>
 			</div>
 
 			<div className="export-card-footer">
@@ -73,7 +54,7 @@ function ExportPage() {
 		useLazyGetUrlsExportQuery();
 	const totalLinks = urlsResponse?.data?.meta?.totalItems ?? null;
 
-	const exportOptions: (ExportOption & { tone: string })[] = [
+	const exportOptions: ExportOption[] = [
 		{
 			id: "csv",
 			title: __("CSV Export"),
@@ -81,8 +62,6 @@ function ExportPage() {
 				"Download a spreadsheet-friendly file that can also be imported back into PeakURL later."
 			),
 			formatLabel: __("Comma-separated values (.csv)"),
-			icon: FileSpreadsheet,
-			tone: "csv",
 		},
 		{
 			id: "json",
@@ -91,8 +70,6 @@ function ExportPage() {
 				"Download a structured snapshot for scripts, integrations, or backups."
 			),
 			formatLabel: __("JavaScript Object Notation (.json)"),
-			icon: Braces,
-			tone: "json",
 		},
 		{
 			id: "xml",
@@ -101,8 +78,6 @@ function ExportPage() {
 				"Download a portable XML feed with the full link dataset and analytics totals."
 			),
 			formatLabel: __("Extensible Markup Language (.xml)"),
-			icon: FileCode2,
-			tone: "xml",
 		},
 	];
 
@@ -166,14 +141,9 @@ function ExportPage() {
 			<div className="export-page-intro">
 				<div className="export-page-intro-layout">
 					<div className="export-page-intro-copy">
-						<div className="export-page-intro-heading">
-							<div className="export-page-intro-icon-wrapper">
-								<Link2 size={16} />
-							</div>
-							<h2 className="export-page-intro-title">
-								{__("Bulk Link Export")}
-							</h2>
-						</div>
+						<h2 className="export-page-intro-title">
+							{__("Bulk Link Export")}
+						</h2>
 						<p className="export-page-intro-text">
 							{__(
 								"Each export includes destination URLs, custom aliases, titles, short URLs, total clicks, unique visitors, and creation dates."
@@ -206,8 +176,6 @@ function ExportPage() {
 						title={option.title}
 						description={option.description}
 						formatLabel={option.formatLabel}
-						icon={option.icon}
-						tone={option.tone}
 						isLoading={isExporting && activeFormat === option.id}
 						isDisabled={0 === totalLinks}
 						onExport={() => handleExport(option.id)}
@@ -217,20 +185,15 @@ function ExportPage() {
 
 			<div className="export-page-api">
 				<div className="export-page-api-header">
-					<div className="export-page-api-header-main">
-						<div className="export-page-api-icon-wrapper">
-							<FileText size={16} />
-						</div>
-						<div>
-							<h2 className="export-page-api-title">
-								{__("API Export")}
-							</h2>
-							<p className="export-page-api-copy">
-								{__(
-									"Use the API export endpoint to back up short links or integrate with automated workflows without opening the dashboard."
-								)}
-							</p>
-						</div>
+					<div>
+						<h2 className="export-page-api-title">
+							{__("API Export")}
+						</h2>
+						<p className="export-page-api-copy">
+							{__(
+								"Use the API export endpoint to back up short links or integrate with automated workflows without opening the dashboard."
+							)}
+						</p>
 					</div>
 					<a
 						href="https://go.peakurl.org/979434"

@@ -8,10 +8,6 @@ import {
 	Heart,
 	Coffee,
 	ExternalLink,
-	PanelLeftClose,
-	PanelLeftOpen,
-	PanelRightClose,
-	PanelRightOpen,
 } from "lucide-react";
 
 import type { NavigationItem } from "@/pages/dashboard/navigation";
@@ -29,6 +25,7 @@ import { SPONSOR_URL } from "@/constants";
 import { cn, formatCount } from "@/shared/formatting";
 
 import type { SidebarProps } from "../types";
+import { SidebarToggle } from "./SidebarToggle";
 
 const getSectionToggleClassName = (isActive: boolean): string =>
 	cn(
@@ -211,14 +208,6 @@ export const Sidebar = ({
 		useAdminAccess();
 	const totalLinks = urlsRes?.data?.meta?.totalItems ?? 0;
 
-	const CollapseIcon = isRtl
-		? isCollapsed
-			? PanelRightOpen
-			: PanelRightClose
-		: isCollapsed
-			? PanelLeftOpen
-			: PanelLeftClose;
-
 	const { data: extensionsResponse } = useGetPluginExtensionsQuery(
 		undefined,
 		{
@@ -287,26 +276,12 @@ export const Sidebar = ({
 		>
 			<div className="dashboard-sidebar-header">
 				<Logo to={base} size="lg" className="dashboard-sidebar-logo" />
-				{onToggleCollapse && (
-					<button
-						type="button"
-						onClick={onToggleCollapse}
-						className="dashboard-sidebar-collapse-button"
-						dir={direction}
-						aria-expanded={!isCollapsed}
-						title={
-							isCollapsed
-								? __("Expand sidebar")
-								: __("Collapse sidebar")
-						}
-						aria-label={
-							isCollapsed
-								? __("Expand sidebar")
-								: __("Collapse sidebar")
-						}
-					>
-						<CollapseIcon size={17} strokeWidth={1.9} />
-					</button>
+				{isDesktop && onToggleCollapse && (
+					<SidebarToggle
+						collapsed={isCollapsed}
+						isRtl={isRtl}
+						onToggle={onToggleCollapse}
+					/>
 				)}
 				<button
 					ref={closeButton}

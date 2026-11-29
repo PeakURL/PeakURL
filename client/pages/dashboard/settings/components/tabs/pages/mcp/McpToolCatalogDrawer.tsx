@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
-import { Code, FileText, PenTool, Shield, Wrench, X } from "lucide-react";
+import { Code, FileText, PenTool, Shield, X } from "lucide-react";
 
 import { DrawerDialog, Button, SearchInput } from "@/components";
 import type { McpTool } from "@/state/slices/api";
@@ -65,9 +65,6 @@ export function McpToolCatalogDrawer({
 							{/* Drawer Header */}
 							<div className="drawer-header">
 								<div className="drawer-heading-group">
-									<div className="drawer-title-icon">
-										<Wrench />
-									</div>
 									<div className="min-w-0 flex-1">
 										<DialogTitle
 											as="h3"

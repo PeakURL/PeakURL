@@ -12,7 +12,7 @@
 	}
 	.dashboard-search-panel {
 		@apply transition-[opacity,scale,translate] duration-260 ease-[cubic-bezier(0.2,0.75,0.25,1)] data-closed:opacity-0 data-closed:scale-[0.98] data-closed:-translate-y-1.5 data-leave:duration-180 motion-reduce:transition-none;
-		@apply flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-stroke bg-surface shadow-[0_20px_70px_-15px_rgba(0,0,0,0.35)];
+		@apply flex w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-stroke bg-surface shadow-[0_20px_70px_-15px_rgba(0,0,0,0.35)];
 		max-height: calc(100dvh - var(--search-top) - 1.5rem);
 	}
 	.dashboard-search-field {

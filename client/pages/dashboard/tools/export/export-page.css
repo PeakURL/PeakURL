@@ -19,14 +19,6 @@
 		text-align: start;
 	}
 
-	.export-page-intro-heading {
-		@apply flex items-center gap-2.5 text-heading;
-	}
-
-	.export-page-intro-icon-wrapper {
-		@apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent;
-	}
-
 	.export-page-intro-title {
 		@apply text-base font-semibold text-heading;
 	}
@@ -58,32 +50,8 @@
 		text-align: start;
 	}
 
-	.export-card-header {
-		@apply mb-3 flex items-start gap-3.5;
-	}
-
-	.export-card-icon {
-		@apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg;
-	}
-
-	.export-card-icon-csv {
-		@apply bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400;
-	}
-
-	.export-card-icon-json {
-		@apply bg-accent/10 text-accent dark:bg-accent/20;
-	}
-
-	.export-card-icon-xml {
-		@apply bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400;
-	}
-
-	.export-card-icon-glyph {
-		@apply h-4.5 w-4.5;
-	}
-
 	.export-card-copy {
-		@apply min-w-0 flex-1 space-y-1;
+		@apply mb-3 space-y-1;
 	}
 
 	.export-card-title {
@@ -110,14 +78,6 @@
 
 	.export-page-api-header {
 		@apply flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between;
-	}
-
-	.export-page-api-header-main {
-		@apply flex items-start gap-3;
-	}
-
-	.export-page-api-icon-wrapper {
-		@apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent mt-0.5;
 	}
 
 	.export-page-api-title {

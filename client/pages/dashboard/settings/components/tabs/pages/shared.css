@@ -13,7 +13,7 @@
 	}
 
 	.settings-section {
-		@apply flex min-w-0 flex-col gap-4 rounded-xl border border-stroke bg-surface p-4 sm:p-5;
+		@apply flex min-w-0 flex-col gap-4 rounded-lg border border-stroke bg-surface p-4 sm:p-5;
 	}
 
 	.settings-documentation-link {

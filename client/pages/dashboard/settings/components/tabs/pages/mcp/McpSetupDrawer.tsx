@@ -2,7 +2,7 @@ import { useState } from "react";
 import { DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { AlertCircle, Check, Copy, ShieldCheck, X } from "lucide-react";
 
-import { DrawerDialog, Button, McpIcon } from "@/components";
+import { DrawerDialog, Button } from "@/components";
 import { useTemporaryState } from "@/hooks";
 import { __ } from "@/i18n";
 import { isDocumentRtl } from "@/i18n/direction";
@@ -104,9 +104,6 @@ export function McpSetupDrawer({
 							{/* Drawer Header */}
 							<div className="drawer-header">
 								<div className="drawer-heading-group">
-									<div className="drawer-title-icon">
-										<McpIcon size={18} />
-									</div>
 									<div className="min-w-0 flex-1">
 										<DialogTitle
 											as="h3"

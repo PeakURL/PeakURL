@@ -8,7 +8,7 @@
 	}
 
 	.import-results-item {
-		@apply flex items-center gap-3 rounded-xl p-3 border border-transparent transition-colors;
+		@apply flex items-center gap-3 rounded-lg p-3 border border-transparent transition-colors;
 	}
 
 	.import-results-item-success {

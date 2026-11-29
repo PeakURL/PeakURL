@@ -276,9 +276,6 @@ export function ManageSchedulesDrawer({
 							{/* ─── Drawer Header ─── */}
 							<div className="drawer-header scheduled-jobs-drawer-header">
 								<div className="drawer-heading-group">
-									<div className="drawer-title-icon scheduled-jobs-drawer-title-icon">
-										<SlidersHorizontal className="w-5 h-5 text-accent" />
-									</div>
 									<div className="min-w-0 flex-1">
 										<DialogTitle
 											as="h2"
@@ -316,7 +313,7 @@ export function ManageSchedulesDrawer({
 							{/* ─── Drawer Body ─── */}
 							<div className="drawer-content scheduled-jobs-drawer-content space-y-6">
 								{/* Execution History Retention Section */}
-								<div className="rounded-2xl border border-stroke bg-surface-alt/30 p-5 space-y-4">
+								<div className="rounded-lg border border-stroke bg-surface-alt/30 p-5 space-y-4">
 									<div className="flex items-start gap-3">
 										<div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
 											<Calendar className="w-5 h-5" />
@@ -394,7 +391,7 @@ export function ManageSchedulesDrawer({
 									</div>
 
 									{/* Unified Tasks Container */}
-									<div className="rounded-2xl border border-stroke bg-surface divide-y divide-stroke/50 shadow-2xs overflow-hidden">
+									<div className="rounded-lg border border-stroke bg-surface divide-y divide-stroke/50 shadow-2xs overflow-hidden">
 										{jobs.map((job) => {
 											const isEditing =
 												editingJobId === job.id;
@@ -717,7 +714,7 @@ export function ManageSchedulesDrawer({
 																</div>
 
 																{/* Automatic Execution Enable/Disable Switch */}
-																<div className="flex items-center justify-between rounded-xl border border-stroke bg-surface p-3.5 shadow-2xs">
+																<div className="flex items-center justify-between rounded-lg border border-stroke bg-surface p-3.5 shadow-2xs">
 																	<div className="space-y-0.5">
 																		<p className="text-xs font-semibold text-heading">
 																			{__(

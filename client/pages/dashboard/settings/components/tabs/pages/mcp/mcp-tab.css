@@ -4,7 +4,7 @@
 	}
 
 	.mcp-card {
-		@apply rounded-xl border border-stroke bg-surface p-4 sm:p-5;
+		@apply rounded-lg border border-stroke bg-surface p-4 sm:p-5;
 	}
 
 	.mcp-card-header {
@@ -134,7 +134,7 @@
 
 	/* Connected Clients Section */
 	.mcp-connected-clients-section {
-		@apply rounded-xl border border-stroke bg-surface p-4 sm:p-5 space-y-4;
+		@apply rounded-lg border border-stroke bg-surface p-4 sm:p-5 space-y-4;
 	}
 
 	.mcp-connected-clients-header {
@@ -159,7 +159,7 @@
 
 	.mcp-clients-loading,
 	.mcp-clients-empty-card {
-		@apply flex flex-col items-center justify-center rounded-xl border border-dashed border-stroke bg-surface-alt/40 p-8 text-center;
+		@apply flex flex-col items-center justify-center rounded-lg border border-dashed border-stroke bg-surface-alt/40 p-8 text-center;
 	}
 
 	.mcp-loading-spinner {
@@ -224,7 +224,7 @@
 	}
 
 	.mcp-tool-card {
-		@apply rounded-xl border border-stroke bg-surface p-4 space-y-3.5 shadow-2xs transition-colors hover:border-stroke-strong;
+		@apply rounded-lg border border-stroke bg-surface p-4 space-y-3.5 shadow-2xs transition-colors hover:border-stroke-strong;
 	}
 
 	.mcp-tool-card-header {
@@ -317,7 +317,7 @@
 
 	.mcp-modal-loading,
 	.mcp-modal-empty {
-		@apply flex flex-col items-center justify-center rounded-xl border border-dashed border-stroke bg-surface-alt/40 p-8 text-center text-xs text-text-muted;
+		@apply flex flex-col items-center justify-center rounded-lg border border-dashed border-stroke bg-surface-alt/40 p-8 text-center text-xs text-text-muted;
 	}
 
 	/* Guide Modal */

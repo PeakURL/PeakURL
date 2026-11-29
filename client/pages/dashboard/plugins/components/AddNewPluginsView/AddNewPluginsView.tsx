@@ -485,7 +485,7 @@ export function AddNewPluginsView({
 					{Array.from({ length: 4 }).map((_, idx) => (
 						<div
 							key={idx}
-							className="rounded-xl border border-stroke bg-surface p-5 space-y-4 animate-pulse"
+							className="rounded-lg border border-stroke bg-surface p-5 space-y-4 animate-pulse"
 						>
 							<div className="flex items-start justify-between">
 								<div className="flex items-center gap-3">

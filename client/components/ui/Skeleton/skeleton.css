@@ -8,11 +8,11 @@
 	}
 
 	.skeleton-form {
-		@apply rounded-xl border border-stroke bg-surface p-4 shadow-sm sm:p-6;
+		@apply rounded-lg border border-stroke bg-surface p-4 shadow-sm sm:p-6;
 	}
 
 	.skeleton-table-container {
-		@apply overflow-hidden rounded-xl border border-stroke bg-surface shadow-sm;
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-sm;
 	}
 
 	.skeleton-table-header {

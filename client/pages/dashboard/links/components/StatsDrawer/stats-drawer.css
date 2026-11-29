@@ -32,10 +32,6 @@
 		@apply space-y-1;
 	}
 
-	.links-drawer-title {
-		@apply flex items-center gap-3;
-	}
-
 	.links-drawer-description {
 		@apply mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-text-muted;
 	}

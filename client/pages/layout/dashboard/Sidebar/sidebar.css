@@ -36,7 +36,16 @@
 	}
 
 	.dashboard-sidebar-collapse-button {
-		@apply hidden h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-sidebar-hover hover:text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:inline-flex;
+		@apply hidden h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-sidebar-hover hover:text-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:inline-grid lg:place-items-center;
+	}
+
+	.dashboard-sidebar-collapse-button svg {
+		grid-area: 1 / 1;
+	}
+
+	.dashboard-sidebar-collapse-button[aria-expanded="true"] svg:last-child,
+	.dashboard-sidebar-collapse-button[aria-expanded="false"] svg:first-child {
+		opacity: 0;
 	}
 
 	.dashboard-sidebar-close {
@@ -65,7 +74,10 @@
 		width: calc(100% - var(--sidebar-indicator-inset, 0px));
 	}
 
-	.dashboard-sidebar-indicator::before {
+	.dashboard-sidebar-indicator::before,
+	.dashboard-sidebar-section-toggle-active:not(
+			[data-sidebar-indicator-target]
+		)::before {
 		content: "";
 		position: absolute;
 		inset-block: 0.5rem;
@@ -91,7 +103,13 @@
 	}
 
 	.dashboard-sidebar-section-toggle-active {
-		@apply text-heading;
+		@apply text-nav-selected-ink hover:text-nav-selected-ink;
+	}
+
+	.dashboard-sidebar-section-toggle-active:not(
+		[data-sidebar-indicator-target]
+	) {
+		@apply relative bg-nav-selected ring-1 ring-inset ring-nav-selected-border shadow-2xs hover:bg-nav-selected focus-visible:ring-2 focus-visible:ring-accent;
 	}
 
 	.dashboard-sidebar [data-sidebar-indicator-target] {
@@ -103,7 +121,7 @@
 	}
 
 	.dashboard-sidebar-section-icon-active {
-		@apply text-accent;
+		@apply text-nav-selected-ink;
 	}
 
 	.dashboard-sidebar-section-label {
@@ -356,11 +374,18 @@
 
 	@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
 		.dashboard-sidebar-header,
-		.dashboard-sidebar-logo,
+		.dashboard-sidebar-logo {
+			transition-property: height, inset-block-start, inset-inline-start;
+			transition-duration: var(--dashboard-sidebar-duration);
+			transition-timing-function: var(--dashboard-sidebar-ease);
+		}
+
 		.dashboard-sidebar-collapse-button {
 			transition-property:
-				height, inset-block-start, inset-inline-start, inset-inline-end;
-			transition-duration: var(--dashboard-sidebar-duration);
+				inset-block-start, inset-inline-end, background-color, color;
+			transition-duration:
+				var(--dashboard-sidebar-duration),
+				var(--dashboard-sidebar-duration), 150ms, 150ms;
 			transition-timing-function: var(--dashboard-sidebar-ease);
 		}
 	}

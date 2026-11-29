@@ -145,9 +145,6 @@ export function JobHistoryDrawer({
 							{/* ─── Drawer Header ─── */}
 							<div className="drawer-header scheduled-jobs-drawer-header">
 								<div className="drawer-heading-group">
-									<div className="drawer-title-icon scheduled-jobs-drawer-title-icon">
-										<History className="w-5 h-5 text-accent" />
-									</div>
 									<div className="min-w-0 flex-1">
 										<DialogTitle
 											as="h2"

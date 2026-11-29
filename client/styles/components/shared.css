@@ -72,7 +72,7 @@
 	}
 
 	.stats-card {
-		@apply relative overflow-hidden rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-(--color-stroke)/40 transition;
+		@apply relative overflow-hidden rounded-lg bg-surface p-6 shadow-sm ring-1 ring-(--color-stroke)/40 transition;
 	}
 
 	.form-control-base {

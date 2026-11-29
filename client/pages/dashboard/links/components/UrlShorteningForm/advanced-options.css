@@ -77,7 +77,7 @@
 	}
 
 	.links-form-social-preview-card {
-		@apply mt-3 overflow-hidden rounded-xl border border-stroke/50 bg-surface/50;
+		@apply mt-3 overflow-hidden rounded-lg border border-stroke/50 bg-surface/50;
 		aspect-ratio: 1200 / 630;
 	}
 

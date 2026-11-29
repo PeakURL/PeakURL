@@ -20,7 +20,7 @@ export function RoleMetadataCard({
 	const isCustom = !role.isBuiltin;
 
 	return (
-		<div className="rounded-xl border border-stroke bg-surface-alt/40 p-4 text-start space-y-3">
+		<div className="rounded-lg border border-stroke bg-surface-alt/40 p-4 text-start space-y-3">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="flex flex-wrap items-center gap-2">
 					<span className="font-semibold text-sm text-heading">

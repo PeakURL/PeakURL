@@ -17,7 +17,7 @@
 	}
 
 	.activity-page-overview-item {
-		@apply min-w-0 rounded-xl border border-stroke bg-surface p-3 sm:p-4;
+		@apply min-w-0 rounded-lg border border-stroke bg-surface p-3 sm:p-4;
 		text-align: start;
 	}
 
@@ -59,7 +59,7 @@
 	}
 
 	.activity-page-filters {
-		@apply grid w-full grid-cols-3 items-center gap-1 rounded-xl border border-stroke bg-surface p-1 sm:inline-flex sm:w-auto;
+		@apply grid w-full grid-cols-3 items-center gap-1 rounded-lg border border-stroke bg-surface p-1 sm:inline-flex sm:w-auto;
 	}
 
 	.activity-page-filter {
@@ -76,7 +76,7 @@
 
 	/* Main Panel */
 	.activity-page-panel {
-		@apply min-w-0 overflow-hidden rounded-xl border border-stroke bg-surface;
+		@apply min-w-0 overflow-hidden rounded-lg border border-stroke bg-surface;
 		container-type: inline-size;
 	}
 
@@ -285,7 +285,7 @@
 
 	/* Pagination */
 	.activity-page-pagination {
-		@apply flex flex-col gap-3 rounded-xl border border-stroke bg-surface px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between;
+		@apply flex flex-col gap-3 rounded-lg border border-stroke bg-surface px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between;
 	}
 
 	.activity-page-pagination-summary-group {

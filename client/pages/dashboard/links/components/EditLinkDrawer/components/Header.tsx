@@ -1,5 +1,5 @@
 import { DialogTitle } from "@headlessui/react";
-import { Link2, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { __ } from "@/i18n";
 
@@ -11,9 +11,6 @@ function Header({ onClose }: HeaderProps) {
 	return (
 		<div className="drawer-header links-edit-drawer-header">
 			<div className="drawer-heading-group">
-				<span className="drawer-title-icon">
-					<Link2 />
-				</span>
 				<div className="links-edit-drawer-header-copy">
 					<DialogTitle className="drawer-title links-edit-drawer-title">
 						{__("Edit Link")}

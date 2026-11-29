@@ -50,7 +50,7 @@ export function CapabilityGroupCard({
 	).length;
 
 	return (
-		<div className="rounded-xl border border-stroke bg-surface overflow-hidden shadow-2xs">
+		<div className="rounded-lg border border-stroke bg-surface overflow-hidden shadow-2xs">
 			{/* Group Header */}
 			<div className="users-roles-group-header">
 				<div className="flex items-center gap-2">

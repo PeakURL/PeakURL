@@ -117,7 +117,7 @@
 	}
 
 	.links-edit-drawer-preview-card {
-		@apply mt-3 overflow-hidden rounded-xl border border-stroke bg-surface-alt/30;
+		@apply mt-3 overflow-hidden rounded-lg border border-stroke bg-surface-alt/30;
 		aspect-ratio: 1200 / 630;
 	}
 

@@ -24,7 +24,7 @@
 	}
 
 	.import-paste-tips {
-		@apply rounded-xl border border-amber-500/20 bg-amber-500/10 p-4.5 dark:border-amber-500/30 dark:bg-amber-500/15;
+		@apply rounded-lg border border-amber-500/20 bg-amber-500/10 p-4.5 dark:border-amber-500/30 dark:bg-amber-500/15;
 	}
 
 	.import-paste-tips-list {

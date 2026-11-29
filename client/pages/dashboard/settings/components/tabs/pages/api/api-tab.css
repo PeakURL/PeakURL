@@ -14,7 +14,7 @@
 	}
 
 	.settings-api .settings-api-endpoint-section {
-		@apply gap-0 overflow-hidden rounded-xl border border-stroke p-0;
+		@apply gap-0 overflow-hidden border border-stroke p-0;
 	}
 	.settings-api-endpoint-section > .settings-section-header {
 		@apply rounded-none border-b border-stroke/70 bg-surface p-4 sm:p-5;
@@ -23,7 +23,7 @@
 		@apply bg-surface-alt/30 p-4 sm:p-5;
 	}
 	.settings-api-list-wrap {
-		@apply w-full overflow-hidden rounded-xl border border-stroke bg-surface shadow-2xs;
+		@apply w-full overflow-hidden rounded-lg border border-stroke bg-surface shadow-2xs;
 	}
 	.settings-api-keys-list {
 		@apply m-0 w-full list-none divide-y divide-stroke/60 bg-surface p-0;
@@ -70,7 +70,7 @@
 	}
 
 	.settings-api-empty {
-		@apply flex items-start gap-3 rounded-xl border border-dashed border-stroke bg-surface-alt/30 p-5 text-start;
+		@apply flex items-start gap-3 rounded-lg border border-dashed border-stroke bg-surface-alt/30 p-5 text-start;
 	}
 
 	.settings-api-empty-icon {

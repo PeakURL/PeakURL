@@ -253,7 +253,7 @@ function LinksPage() {
 					canViewLinks={false}
 					canViewAnalytics={false}
 				/>
-				<div className="rounded-xl border border-stroke bg-surface p-8 text-center max-w-lg mx-auto my-12">
+				<div className="rounded-lg border border-stroke bg-surface p-8 text-center max-w-lg mx-auto my-12">
 					<h2 className="text-base font-semibold text-heading mb-2">
 						{__("Access Restricted")}
 					</h2>
@@ -473,7 +473,7 @@ function LinksPage() {
 				</>
 			) : (
 				canCreateLinks && (
-					<div className="rounded-xl border border-stroke bg-surface p-6 text-center max-w-lg mx-auto my-6">
+					<div className="rounded-lg border border-stroke bg-surface p-6 text-center max-w-lg mx-auto my-6">
 						<h2 className="text-sm font-semibold text-heading mb-1">
 							{__("Link Inventory Hidden")}
 						</h2>

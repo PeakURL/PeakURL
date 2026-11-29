@@ -44,7 +44,7 @@
 	}
 
 	.login-page-code-panel {
-		@apply w-full rounded-xl border border-stroke bg-surface-muted p-3 sm:p-4;
+		@apply w-full rounded-lg border border-stroke bg-surface-muted p-3 sm:p-4;
 	}
 
 	.login-page-actions {

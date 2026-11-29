@@ -28,7 +28,7 @@
 	}
 
 	.integrations-tab-webhook-card {
-		@apply rounded-xl border border-stroke bg-surface p-4 sm:p-5 shadow-2xs hover:border-stroke-strong transition-colors;
+		@apply rounded-lg border border-stroke bg-surface p-4 sm:p-5 shadow-2xs hover:border-stroke-strong transition-colors;
 	}
 
 	.integrations-tab-webhook-header {
@@ -96,7 +96,7 @@
 
 	/* Empty State */
 	.integrations-tab-empty-card {
-		@apply flex flex-col items-center justify-center rounded-xl border border-dashed border-stroke bg-surface-alt/40 p-8 sm:p-12 text-center;
+		@apply flex flex-col items-center justify-center rounded-lg border border-dashed border-stroke bg-surface-alt/40 p-8 sm:p-12 text-center;
 	}
 
 	.integrations-tab-empty-icon {
@@ -273,7 +273,7 @@
 	}
 
 	.webhook-drawer-meta-grid {
-		@apply grid grid-cols-2 gap-3.5 sm:grid-cols-4 rounded-xl border border-stroke bg-surface-alt/60 p-4;
+		@apply grid grid-cols-2 gap-3.5 sm:grid-cols-4 rounded-lg border border-stroke bg-surface-alt/60 p-4;
 	}
 
 	.webhook-drawer-meta-card {
@@ -293,7 +293,7 @@
 	}
 
 	.webhook-drawer-empty {
-		@apply py-14 text-center rounded-xl border border-dashed border-stroke bg-surface-alt/40 px-4;
+		@apply py-14 text-center rounded-lg border border-dashed border-stroke bg-surface-alt/40 px-4;
 	}
 
 	.webhook-drawer-empty-icon {
@@ -309,7 +309,7 @@
 	}
 
 	.webhook-drawer-table-wrap {
-		@apply overflow-x-auto rounded-xl border border-stroke;
+		@apply overflow-x-auto rounded-lg border border-stroke;
 	}
 
 	.webhook-drawer-table {
@@ -425,7 +425,7 @@
 
 	/* Captcha Saved Credentials Card */
 	.integrations-tab-captcha-card {
-		@apply overflow-hidden rounded-xl border border-stroke bg-surface shadow-2xs;
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-2xs;
 	}
 
 	.integrations-tab-captcha-card-header {
@@ -510,7 +510,7 @@
 	}
 
 	.integrations-tab-secret-notice {
-		@apply rounded-xl border border-blue-500/20 bg-blue-500/10 px-4 py-3;
+		@apply rounded-lg border border-blue-500/20 bg-blue-500/10 px-4 py-3;
 	}
 
 	.integrations-tab-secret-notice-title {
@@ -552,7 +552,7 @@
 
 	/* Test Result Box */
 	.integrations-test-result-box {
-		@apply rounded-xl border p-4 space-y-3;
+		@apply rounded-lg border p-4 space-y-3;
 	}
 
 	.integrations-test-result-success {

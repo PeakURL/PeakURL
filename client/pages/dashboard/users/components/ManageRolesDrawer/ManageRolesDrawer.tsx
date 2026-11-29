@@ -440,7 +440,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 										</p>
 									</div>
 								) : rolesError ? (
-									<div className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-4 text-start space-y-2">
+									<div className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-4 text-start space-y-2">
 										<div className="flex items-center gap-2 text-sm font-semibold text-rose-600 dark:text-rose-400">
 											<ShieldAlert size={16} />
 											<span>

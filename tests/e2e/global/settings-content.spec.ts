@@ -71,6 +71,9 @@ test("an installation ahead of the published release has aligned Updates cards",
 		name: /^(Application Updates|Database Schema)$/,
 	});
 	await expect(sectionHeadings).toHaveCount(2);
+	for (const card of await page.locator(".settings-updates-section").all()) {
+		await expect(card).toHaveCSS("border-radius", "8px");
+	}
 	const insets = await sectionHeadings.evaluateAll((headings) =>
 		headings.map((heading) => {
 			const section = heading.closest("section");
@@ -113,6 +116,9 @@ test("Settings tabs share a consistent content width across navigation", async (
 	await page.setViewportSize({ width: 1920, height: 1000 });
 	await page.goto("/dashboard/settings/general");
 	await expect(page.locator(".settings-general-form")).toBeVisible();
+	await expect(
+		page.locator(".settings-general-form .settings-section").first()
+	).toHaveCSS("border-radius", "8px");
 	const general = await page.locator(".settings-general-form").boundingBox();
 	expect(general!.width).toBeLessThanOrEqual(70 * 16);
 
@@ -121,6 +127,9 @@ test("Settings tabs share a consistent content width across navigation", async (
 		.getByRole("link", { name: "Email SMTP" })
 		.click();
 	await expect(page.locator(".settings-email form")).toBeVisible();
+	await expect(
+		page.locator(".settings-email .settings-section").first()
+	).toHaveCSS("border-radius", "8px");
 	const email = await page.locator(".settings-email").boundingBox();
 	expect(email!.width).toBeCloseTo(general!.width, 1);
 

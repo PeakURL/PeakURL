@@ -11,7 +11,7 @@
 
 	/* Operational Status Banner */
 	.system-status-page-banner {
-		@apply relative overflow-hidden rounded-xl border p-4 sm:p-6 shadow-xs transition-all duration-200;
+		@apply relative overflow-hidden rounded-lg border p-4 sm:p-6 shadow-xs transition-all duration-200;
 		text-align: start;
 	}
 
@@ -154,7 +154,7 @@
 	}
 
 	.system-status-page-subsystem-card {
-		@apply flex items-center justify-between gap-3 rounded-xl border border-stroke bg-surface p-3.5 shadow-2xs transition-all duration-200 hover:border-stroke-strong hover:shadow-xs;
+		@apply flex items-center justify-between gap-3 rounded-lg border border-stroke bg-surface p-3.5 shadow-2xs transition-all duration-200 hover:border-stroke-strong hover:shadow-xs;
 		text-align: start;
 	}
 
@@ -261,7 +261,7 @@
 
 	/* Panels */
 	.system-status-page-panel {
-		@apply overflow-hidden rounded-xl border border-stroke bg-surface shadow-xs transition-all duration-200 hover:border-stroke-strong;
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-xs transition-all duration-200 hover:border-stroke-strong;
 	}
 
 	.system-status-page-panel-header {
@@ -335,7 +335,7 @@
 
 	/* Passed Checks Section */
 	.system-status-page-passed-panel {
-		@apply overflow-hidden rounded-xl border border-stroke bg-surface shadow-xs transition-all duration-200 hover:border-stroke-strong;
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-xs transition-all duration-200 hover:border-stroke-strong;
 	}
 
 	.system-status-page-passed-toggle {
@@ -352,7 +352,7 @@
 	}
 
 	.system-status-page-info-panel {
-		@apply overflow-hidden rounded-xl border border-stroke bg-surface shadow-xs transition-all duration-200 hover:border-stroke-strong;
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-xs transition-all duration-200 hover:border-stroke-strong;
 	}
 
 	.system-status-page-info-toggle {
@@ -398,7 +398,7 @@
 
 	/* Error State */
 	.system-status-page-error {
-		@apply rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200;
+		@apply rounded-lg border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200;
 	}
 
 	.system-status-page-error-layout {

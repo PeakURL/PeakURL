@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
 	AlertCircle,
 	AlertTriangle,
@@ -66,13 +66,6 @@ export function InstalledPluginsTable({
 	>({});
 	const [busyPluginId, setBusyPluginId] = useState<string | null>(null);
 
-	const toggleIssue = (id: string) => {
-		setExpandedIssues((prev) => ({
-			...prev,
-			[id]: !prev[id],
-		}));
-	};
-
 	const handleActivate = async (plugin: InstalledPlugin) => {
 		setBusyPluginId(plugin.id);
 		try {
@@ -121,7 +114,12 @@ export function InstalledPluginsTable({
 	};
 
 	if (isLoading) {
-		return <InstalledPluginsSkeleton direction={direction} />;
+		return (
+			<InstalledPluginsSkeleton
+				direction={direction}
+				showActions={type === "regular"}
+			/>
+		);
 	}
 
 	if (isError) {
@@ -211,542 +209,191 @@ export function InstalledPluginsTable({
 		);
 	}
 
+	const renderPlugins = (mobile: boolean) =>
+		plugins.map((plugin) => {
+			const isInvalid = !plugin.valid || !plugin.compatible;
+			const isBusy =
+				busyPluginId === plugin.id && (isActivating || isDeactivating);
+			const showIssue = expandedIssues[plugin.id] ?? !plugin.valid;
+			const hasDiagnostics = Boolean(
+				plugin.errors?.length || plugin.warnings?.length
+			);
+			const status = isInvalid
+				? { label: __("Not available"), tone: "badge-warning" }
+				: plugin.active
+					? { label: __("Active"), tone: "badge-success" }
+					: {
+							label: __("Inactive"),
+							tone: "bg-surface-alt text-text-muted",
+						};
+
+			const actions = (type === "regular" || hasDiagnostics) && (
+				<div className="plugins-table-actions">
+					{type === "regular" && !isInvalid && (
+						<button
+							type="button"
+							className="plugins-table-action"
+							disabled={isBusy}
+							onClick={() =>
+								plugin.active
+									? handleDeactivate(plugin)
+									: handleActivate(plugin)
+							}
+						>
+							{plugin.active
+								? isBusy
+									? __("Deactivating…")
+									: __("Deactivate")
+								: isBusy
+									? __("Activating…")
+									: __("Activate")}
+						</button>
+					)}
+					{hasDiagnostics && (
+						<button
+							type="button"
+							className="plugins-table-action"
+							aria-expanded={showIssue}
+							onClick={() =>
+								setExpandedIssues((current) => ({
+									...current,
+									[plugin.id]: !showIssue,
+								}))
+							}
+						>
+							{showIssue ? __("Hide issue") : __("View issue")}
+						</button>
+					)}
+					{type === "regular" && (isInvalid || !plugin.active) && (
+						<button
+							type="button"
+							className="plugins-table-action plugins-table-action-delete"
+							disabled={isBusy}
+							onClick={() => setPluginToDelete(plugin)}
+						>
+							{__("Delete")}
+						</button>
+					)}
+				</div>
+			);
+			const identity = (
+				<div className="plugins-table-main">
+					<div className="plugins-table-icon" aria-hidden="true">
+						<Package size={18} />
+					</div>
+					<div className="min-w-0 space-y-1.5">
+						<p className="text-sm font-semibold text-heading wrap-anywhere">
+							{plugin.name}
+						</p>
+						<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+							<span className={cn("badge py-0", status.tone)}>
+								{status.label}
+							</span>
+							<span>
+								{__("Version")} {plugin.version || "1.0.0"}
+							</span>
+						</div>
+						{actions}
+					</div>
+				</div>
+			);
+			const details = (
+				<div className="space-y-2 wrap-anywhere">
+					<p className="text-text leading-relaxed">
+						{plugin.description || __("No description available.")}
+					</p>
+					{(plugin.author ||
+						plugin.pluginUri ||
+						plugin.documentation) && (
+						<div className="plugins-table-resources">
+							{plugin.author && (
+								<span>
+									{__("By")}{" "}
+									{plugin.authorUri ? (
+										<PluginResourceLink
+											href={plugin.authorUri}
+										>
+											{plugin.author}
+										</PluginResourceLink>
+									) : (
+										<span className="font-medium text-heading">
+											{plugin.author}
+										</span>
+									)}
+								</span>
+							)}
+							{plugin.pluginUri && (
+								<PluginResourceLink href={plugin.pluginUri}>
+									{__("Visit plugin site")}
+								</PluginResourceLink>
+							)}
+							{plugin.documentation && (
+								<PluginResourceLink href={plugin.documentation}>
+									{__("Docs")}
+								</PluginResourceLink>
+							)}
+						</div>
+					)}
+					{hasDiagnostics && showIssue && (
+						<ul className="plugins-table-diagnostics">
+							{plugin.errors?.map((error, index) => (
+								<li
+									key={`error-${index}`}
+									className="text-error"
+								>
+									<AlertCircle size={14} aria-hidden="true" />
+									<span>{error}</span>
+								</li>
+							))}
+							{plugin.warnings?.map((warning, index) => (
+								<li
+									key={`warning-${index}`}
+									className="text-warning"
+								>
+									<AlertTriangle
+										size={14}
+										aria-hidden="true"
+									/>
+									<span>{warning}</span>
+								</li>
+							))}
+						</ul>
+					)}
+				</div>
+			);
+			if (mobile) {
+				return (
+					<li
+						key={plugin.id}
+						className="plugins-table-row plugins-table-cell space-y-3"
+					>
+						{identity}
+						{details}
+					</li>
+				);
+			}
+
+			return (
+				<tr key={plugin.id} className="plugins-table-row">
+					<td className="plugins-table-cell">{identity}</td>
+					<td className="plugins-table-cell">{details}</td>
+				</tr>
+			);
+		});
+
 	return (
 		<div className="plugins-table" dir={direction}>
-			{/* Desktop & Tablet Table (Two-Column Layout) */}
-			<div className="plugins-table-wrap hidden md:block">
+			<div className="plugins-table-wrap">
 				<table className="plugins-table-grid">
 					<InstalledPluginsTableHead />
-					<tbody className="divide-y divide-stroke/60 bg-surface">
-						{plugins.map((plugin) => {
-							const isActive = Boolean(plugin.active);
-							const isInvalid =
-								!plugin.valid || !plugin.compatible;
-							const isBusy =
-								busyPluginId === plugin.id &&
-								(isActivating || isDeactivating);
-							const showIssue = Boolean(
-								expandedIssues[plugin.id]
-							);
-							const hasDiagnostics =
-								(plugin.errors && plugin.errors.length > 0) ||
-								(plugin.warnings && plugin.warnings.length > 0);
-
-							return (
-								<tr
-									key={plugin.id}
-									className={cn(
-										"plugins-table-row transition-colors",
-										isActive
-											? "border-l-[3px] border-l-accent bg-accent/[0.03] dark:bg-accent/[0.06]"
-											: isInvalid
-												? "border-l-[3px] border-l-red-500/60 bg-red-500/[0.02]"
-												: "border-l-[3px] border-l-transparent hover:bg-surface-alt/40"
-									)}
-								>
-									{/* Column 1: Plugin (Icon + Name + Inline Actions + Version) */}
-									<td className="plugins-table-cell align-top py-4 pl-4 pr-3">
-										<div className="flex items-start gap-3">
-											<div
-												className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stroke/70 bg-surface-alt text-text-muted mt-0.5"
-												aria-hidden="true"
-											>
-												<Package size={16} />
-											</div>
-
-											<div className="min-w-0 flex-1 space-y-1">
-												<div className="font-semibold text-heading text-sm leading-tight">
-													{plugin.name}
-												</div>
-
-												{/* Inline Actions directly beneath plugin name */}
-												{type === "regular" && (
-													<div className="flex flex-wrap items-center gap-2 text-xs">
-														{isInvalid ? (
-															<>
-																<button
-																	type="button"
-																	onClick={() =>
-																		toggleIssue(
-																			plugin.id
-																		)
-																	}
-																	className="font-medium text-text-muted hover:text-heading hover:underline cursor-pointer"
-																>
-																	{showIssue
-																		? __(
-																				"Hide issue"
-																			)
-																		: __(
-																				"View issue"
-																			)}
-																</button>
-																<span className="text-text-muted/40">
-																	•
-																</span>
-																<button
-																	type="button"
-																	onClick={() =>
-																		setPluginToDelete(
-																			plugin
-																		)
-																	}
-																	disabled={
-																		isBusy
-																	}
-																	className="font-medium text-red-600 dark:text-red-400 hover:underline cursor-pointer"
-																>
-																	{__(
-																		"Delete"
-																	)}
-																</button>
-															</>
-														) : isActive ? (
-															<button
-																type="button"
-																onClick={() =>
-																	handleDeactivate(
-																		plugin
-																	)
-																}
-																disabled={
-																	isBusy
-																}
-																className="font-medium text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
-															>
-																{isBusy
-																	? __(
-																			"Deactivating…"
-																		)
-																	: __(
-																			"Deactivate"
-																		)}
-															</button>
-														) : (
-															<>
-																<button
-																	type="button"
-																	onClick={() =>
-																		handleActivate(
-																			plugin
-																		)
-																	}
-																	disabled={
-																		isBusy
-																	}
-																	className="font-medium text-accent hover:underline cursor-pointer"
-																>
-																	{isBusy
-																		? __(
-																				"Activating…"
-																			)
-																		: __(
-																				"Activate"
-																			)}
-																</button>
-																<span className="text-text-muted/40">
-																	•
-																</span>
-																<button
-																	type="button"
-																	onClick={() =>
-																		setPluginToDelete(
-																			plugin
-																		)
-																	}
-																	disabled={
-																		isBusy
-																	}
-																	className="font-medium text-red-600 dark:text-red-400 hover:underline cursor-pointer"
-																>
-																	{__(
-																		"Delete"
-																	)}
-																</button>
-															</>
-														)}
-													</div>
-												)}
-
-												{/* Version number on separate muted line immediately below actions */}
-												<div className="text-[11px] text-text-muted">
-													{__("Version")}{" "}
-													{plugin.version || "1.0.0"}
-												</div>
-											</div>
-										</div>
-									</td>
-
-									{/* Column 2: Description (Description + Linked Author + Resource Links) */}
-									<td className="plugins-table-cell align-top py-4 pl-3 pr-4">
-										<div className="space-y-1.5">
-											{/* Safe, readable plugin description */}
-											<p className="text-xs text-text leading-relaxed">
-												{plugin.description ||
-													__(
-														"No description available."
-													)}
-											</p>
-
-											{/* Attribution & Resource Links */}
-											<div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-text-muted">
-												{plugin.author && (
-													<span>
-														{__("By")}{" "}
-														{plugin.authorUri ? (
-															<a
-																href={
-																	plugin.authorUri
-																}
-																target="_blank"
-																rel="noopener noreferrer"
-																className="font-medium text-heading hover:text-accent hover:underline"
-															>
-																{plugin.author}
-															</a>
-														) : (
-															<span className="font-medium text-heading">
-																{plugin.author}
-															</span>
-														)}
-													</span>
-												)}
-
-												{plugin.author &&
-													(plugin.pluginUri ||
-														plugin.documentation) && (
-														<span
-															className="text-text-muted/40"
-															aria-hidden="true"
-														>
-															•
-														</span>
-													)}
-
-												{plugin.pluginUri && (
-													<a
-														href={plugin.pluginUri}
-														target="_blank"
-														rel="noopener noreferrer"
-														className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
-													>
-														<span>
-															{__(
-																"Visit plugin site"
-															)}
-														</span>
-														<ExternalLink
-															size={11}
-														/>
-													</a>
-												)}
-
-												{plugin.pluginUri &&
-													plugin.documentation && (
-														<span
-															className="text-text-muted/40"
-															aria-hidden="true"
-														>
-															•
-														</span>
-													)}
-
-												{plugin.documentation && (
-													<a
-														href={
-															plugin.documentation
-														}
-														target="_blank"
-														rel="noopener noreferrer"
-														className="inline-flex items-center gap-1 font-medium text-text-muted hover:text-heading hover:underline"
-													>
-														<span>
-															{__("Docs")}
-														</span>
-														<ExternalLink
-															size={11}
-														/>
-													</a>
-												)}
-											</div>
-
-											{/* Diagnostics (shown if expanded or on invalid plugins) */}
-											{(showIssue ||
-												(!plugin.valid &&
-													hasDiagnostics)) && (
-												<div className="mt-2.5 rounded-lg border border-red-500/20 bg-red-500/5 p-3 text-xs text-red-600 dark:text-red-400 space-y-1">
-													{plugin.errors?.map(
-														(err, idx) => (
-															<div
-																key={idx}
-																className="flex items-start gap-1.5"
-															>
-																<AlertCircle
-																	size={14}
-																	className="shrink-0 mt-0.5"
-																/>
-																<span>
-																	{err}
-																</span>
-															</div>
-														)
-													)}
-													{plugin.warnings?.map(
-														(warn, idx) => (
-															<div
-																key={idx}
-																className="flex items-start gap-1.5 text-amber-600 dark:text-amber-400"
-															>
-																<AlertTriangle
-																	size={14}
-																	className="shrink-0 mt-0.5"
-																/>
-																<span>
-																	{warn}
-																</span>
-															</div>
-														)
-													)}
-												</div>
-											)}
-										</div>
-									</td>
-								</tr>
-							);
-						})}
+					<tbody className="divide-y divide-stroke">
+						{renderPlugins(false)}
 					</tbody>
 				</table>
 			</div>
-
-			{/* Mobile Compact Vertical Stack */}
-			<div className="divide-y divide-stroke md:hidden border-t border-b border-stroke">
-				{plugins.map((plugin) => {
-					const isActive = Boolean(plugin.active);
-					const isInvalid = !plugin.valid || !plugin.compatible;
-					const isBusy =
-						busyPluginId === plugin.id &&
-						(isActivating || isDeactivating);
-					const showIssue = Boolean(expandedIssues[plugin.id]);
-					const hasDiagnostics =
-						(plugin.errors && plugin.errors.length > 0) ||
-						(plugin.warnings && plugin.warnings.length > 0);
-
-					return (
-						<div
-							key={plugin.id}
-							className={cn(
-								"p-4 space-y-2.5 transition-colors",
-								isActive
-									? "border-l-[3px] border-l-accent bg-accent/[0.03] dark:bg-accent/[0.06]"
-									: isInvalid
-										? "border-l-[3px] border-l-red-500/60 bg-red-500/[0.02]"
-										: "border-l-[3px] border-l-transparent"
-							)}
-						>
-							<div className="flex items-start gap-3">
-								<div
-									className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stroke/70 bg-surface-alt text-text-muted mt-0.5"
-									aria-hidden="true"
-								>
-									<Package size={16} />
-								</div>
-								<div className="min-w-0 flex-1 space-y-1">
-									<div className="font-semibold text-heading text-sm leading-tight">
-										{plugin.name}
-									</div>
-
-									{/* Inline Actions (regular plugins only) */}
-									{type === "regular" && (
-										<div className="flex flex-wrap items-center gap-2 text-xs">
-											{isInvalid ? (
-												<>
-													<button
-														type="button"
-														onClick={() =>
-															toggleIssue(
-																plugin.id
-															)
-														}
-														className="font-medium text-text-muted hover:text-heading cursor-pointer"
-													>
-														{showIssue
-															? __("Hide issue")
-															: __("View issue")}
-													</button>
-													<span className="text-text-muted/40">
-														•
-													</span>
-													<button
-														type="button"
-														onClick={() =>
-															setPluginToDelete(
-																plugin
-															)
-														}
-														disabled={isBusy}
-														className="font-medium text-red-600 dark:text-red-400 cursor-pointer"
-													>
-														{__("Delete")}
-													</button>
-												</>
-											) : isActive ? (
-												<button
-													type="button"
-													onClick={() =>
-														handleDeactivate(plugin)
-													}
-													disabled={isBusy}
-													className="font-medium text-amber-600 dark:text-amber-400 cursor-pointer"
-												>
-													{isBusy
-														? __("Deactivating…")
-														: __("Deactivate")}
-												</button>
-											) : (
-												<>
-													<button
-														type="button"
-														onClick={() =>
-															handleActivate(
-																plugin
-															)
-														}
-														disabled={isBusy}
-														className="font-medium text-accent cursor-pointer"
-													>
-														{isBusy
-															? __("Activating…")
-															: __("Activate")}
-													</button>
-													<span className="text-text-muted/40">
-														•
-													</span>
-													<button
-														type="button"
-														onClick={() =>
-															setPluginToDelete(
-																plugin
-															)
-														}
-														disabled={isBusy}
-														className="font-medium text-red-600 dark:text-red-400 cursor-pointer"
-													>
-														{__("Delete")}
-													</button>
-												</>
-											)}
-										</div>
-									)}
-
-									{/* Version on separate line below actions/name */}
-									<div className="text-[11px] text-text-muted">
-										{__("Version")}{" "}
-										{plugin.version || "1.0.0"}
-									</div>
-								</div>
-							</div>
-
-							<p className="text-xs text-text leading-relaxed">
-								{plugin.description ||
-									__("No description available.")}
-							</p>
-
-							{/* Attribution & Resource Links */}
-							{(plugin.author ||
-								plugin.pluginUri ||
-								plugin.documentation) && (
-								<div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-text-muted pt-0.5">
-									{plugin.author && (
-										<span>
-											{__("By")}{" "}
-											{plugin.authorUri ? (
-												<a
-													href={plugin.authorUri}
-													target="_blank"
-													rel="noopener noreferrer"
-													className="font-medium text-heading hover:text-accent hover:underline"
-												>
-													{plugin.author}
-												</a>
-											) : (
-												<span className="font-medium text-heading">
-													{plugin.author}
-												</span>
-											)}
-										</span>
-									)}
-
-									{plugin.author &&
-										(plugin.pluginUri ||
-											plugin.documentation) && (
-											<span
-												className="text-text-muted/40"
-												aria-hidden="true"
-											>
-												•
-											</span>
-										)}
-
-									{plugin.pluginUri && (
-										<a
-											href={plugin.pluginUri}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
-										>
-											<span>
-												{__("Visit plugin site")}
-											</span>
-											<ExternalLink size={11} />
-										</a>
-									)}
-
-									{plugin.pluginUri &&
-										plugin.documentation && (
-											<span
-												className="text-text-muted/40"
-												aria-hidden="true"
-											>
-												•
-											</span>
-										)}
-
-									{plugin.documentation && (
-										<a
-											href={plugin.documentation}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="inline-flex items-center gap-1 font-medium text-text-muted hover:text-heading hover:underline"
-										>
-											<span>{__("Docs")}</span>
-											<ExternalLink size={11} />
-										</a>
-									)}
-								</div>
-							)}
-
-							{/* Diagnostics */}
-							{(showIssue ||
-								(!plugin.valid && hasDiagnostics)) && (
-								<div className="rounded-lg border border-red-500/20 bg-red-500/5 p-3 text-xs text-red-600 dark:text-red-400 space-y-1">
-									{plugin.errors?.map((err, idx) => (
-										<div
-											key={idx}
-											className="flex items-start gap-1.5"
-										>
-											<AlertCircle
-												size={14}
-												className="shrink-0 mt-0.5"
-											/>
-											<span>{err}</span>
-										</div>
-									))}
-								</div>
-							)}
-						</div>
-					);
-				})}
-			</div>
+			<ul className="plugins-table-list divide-y divide-stroke">
+				{renderPlugins(true)}
+			</ul>
 
 			{/* Safe Plugin Deletion Confirmation Dialog */}
 			<ConfirmDialog
@@ -781,14 +428,34 @@ function sprintf(format: string, ...args: string[]): string {
 
 export default InstalledPluginsTable;
 
+function PluginResourceLink({
+	href,
+	children,
+}: {
+	href: string;
+	children: ReactNode;
+}) {
+	return (
+		<a
+			href={href}
+			target="_blank"
+			rel="noopener noreferrer"
+			className="plugins-table-resource"
+		>
+			{children}
+			<ExternalLink size={12} aria-hidden="true" />
+		</a>
+	);
+}
+
 function InstalledPluginsTableHead() {
 	return (
 		<thead>
 			<tr className="plugins-table-head-row">
-				<th className="plugins-table-head-cell w-5/12 min-w-[280px]">
+				<th scope="col" className="plugins-table-head-cell w-1/3">
 					{__("Plugin")}
 				</th>
-				<th className="plugins-table-head-cell w-7/12 min-w-[340px]">
+				<th scope="col" className="plugins-table-head-cell">
 					{__("Description")}
 				</th>
 			</tr>
@@ -796,7 +463,13 @@ function InstalledPluginsTableHead() {
 	);
 }
 
-function InstalledPluginsSkeleton({ direction }: { direction: "ltr" | "rtl" }) {
+function InstalledPluginsSkeleton({
+	direction,
+	showActions,
+}: {
+	direction: "ltr" | "rtl";
+	showActions: boolean;
+}) {
 	const rows = [1, 2, 3];
 
 	return (
@@ -804,11 +477,11 @@ function InstalledPluginsSkeleton({ direction }: { direction: "ltr" | "rtl" }) {
 			<span className="sr-only" role="status">
 				{__("Loading plugins…")}
 			</span>
-			<div className="plugins-table-wrap hidden md:block">
+			<div className="plugins-table-wrap">
 				<table className="plugins-table-grid">
 					<InstalledPluginsTableHead />
 					<tbody
-						className="divide-y divide-stroke/60 bg-surface"
+						className="divide-y divide-stroke"
 						aria-hidden="true"
 					>
 						{rows.map((row) => (
@@ -819,6 +492,9 @@ function InstalledPluginsSkeleton({ direction }: { direction: "ltr" | "rtl" }) {
 										<div className="grow space-y-2">
 											<Skeleton className="h-4 w-32 max-w-full" />
 											<Skeleton className="h-3 w-24" />
+											{showActions && (
+												<Skeleton className="h-3 w-14" />
+											)}
 										</div>
 									</div>
 								</td>
@@ -832,7 +508,7 @@ function InstalledPluginsSkeleton({ direction }: { direction: "ltr" | "rtl" }) {
 				</table>
 			</div>
 			<div
-				className="divide-y divide-stroke border-y border-stroke md:hidden"
+				className="plugins-table-list divide-y divide-stroke"
 				aria-hidden="true"
 			>
 				{rows.map((row) => (

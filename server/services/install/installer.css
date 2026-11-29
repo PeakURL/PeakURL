@@ -97,7 +97,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 	border: 1px solid var(--status-line);
-	border-radius: 24px;
+	border-radius: 8px;
 	background: var(--status-surface);
 	overflow: hidden;
 	box-shadow: 0 12px 40px rgb(14 19 18 / 5%);
@@ -386,7 +386,6 @@
 	}
 	.installer-panel {
 		grid-template-columns: minmax(0, 1fr);
-		border-radius: 16px;
 	}
 	.installer-introduction {
 		padding: 16px;

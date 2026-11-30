@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("release readme and canonical PeakURL version agree on 1.9.0", () => {
+test("release readme version badge and generator match the canonical version", () => {
 	const version = readFileSync(
 		new URL("../../.version", import.meta.url),
 		"utf8"
@@ -10,6 +10,8 @@ test("release readme and canonical PeakURL version agree on 1.9.0", () => {
 		new URL("../../readme.html", import.meta.url),
 		"utf8"
 	);
-	expect(version).toBe("1.9.0");
 	expect(readme.match(/class="version-badge">v([^<]+)</)?.[1]).toBe(version);
+	expect(
+		readme.match(/name="generator" content="PeakURL ([^"]+)"/)?.[1]
+	).toBe(version);
 });

@@ -33,7 +33,7 @@ export interface McpTabProps {
 }
 
 export function McpTab({ notification }: McpTabProps) {
-	const { data: settingsData, isLoading: isLoadingSettings } =
+	const { data: settingsData, isFetching: isFetchingSettings } =
 		useGetMcpSettingsQuery();
 	const { data: toolsData, isLoading: isLoadingTools } =
 		useGetMcpToolsQuery();
@@ -42,19 +42,21 @@ export function McpTab({ notification }: McpTabProps) {
 
 	const [isToolCatalogOpen, setIsToolCatalogOpen] = useState(false);
 	const [isSetupGuideOpen, setIsSetupGuideOpen] = useState(false);
+	const [newClientId, setNewClientId] = useState("");
 	const [newRedirectUri, setNewRedirectUri] = useState("");
 	const [uriError, setUriError] = useState<string | null>(null);
 	const [copiedEndpoint, setCopiedEndpoint] = useTemporaryState(false);
 
 	const settings = settingsData?.data;
+	const settingsPending = !settings || isFetchingSettings || isUpdating;
 	const tools = toolsData?.data?.tools || [];
 
 	const isEnabled = Boolean(settings?.enabled);
 	const isWriteEnabled = Boolean(settings?.writeEnabled);
 	const endpoint = settings?.endpoint || "";
 	const isHttps = settings?.isHttps ?? false;
-	const allowedRedirectUris = settings?.allowedRedirectUris || [];
-	const protocolVersion = settings?.protocolVersion || "2025-03-26";
+	const registeredClients = settings?.registeredClients || [];
+	const protocolVersion = settings?.protocolVersion || "…";
 
 	const handleCopyEndpoint = async () => {
 		if (!endpoint) {
@@ -134,7 +136,7 @@ export function McpTab({ notification }: McpTabProps) {
 		try {
 			const parsed = new URL(uri);
 
-			if (parsed.hash) {
+			if (uri.includes("#")) {
 				setUriError(
 					__(
 						"Redirect URIs cannot contain a fragment identifier (#)."
@@ -171,15 +173,26 @@ export function McpTab({ notification }: McpTabProps) {
 			return;
 		}
 
-		if (allowedRedirectUris.includes(uri)) {
+		const clientId = newClientId.trim();
+		if (!clientId) return;
+		if (
+			registeredClients.some(
+				(c) => c.clientId === clientId && c.redirectUri === uri
+			)
+		) {
 			setUriError(__("This redirect URI is already registered."));
 			return;
 		}
 
-		const updatedUris = [...allowedRedirectUris, uri];
+		const updatedClients = [
+			...registeredClients,
+			{ clientId, redirectUri: uri },
+		];
 
 		try {
-			await updateSettings({ allowedRedirectUris: updatedUris }).unwrap();
+			await updateSettings({
+				registeredClients: updatedClients,
+			}).unwrap();
 			setNewRedirectUri("");
 			notification?.success(
 				__("Redirect URI Added"),
@@ -202,13 +215,18 @@ export function McpTab({ notification }: McpTabProps) {
 		}
 	};
 
-	const handleRemoveRedirectUri = async (uriToRemove: string) => {
-		const updatedUris = allowedRedirectUris.filter(
-			(u) => u !== uriToRemove
+	const handleRemoveRedirectUri = async (
+		clientId: string,
+		uriToRemove: string
+	) => {
+		const updatedClients = registeredClients.filter(
+			(c) => c.clientId !== clientId || c.redirectUri !== uriToRemove
 		);
 
 		try {
-			await updateSettings({ allowedRedirectUris: updatedUris }).unwrap();
+			await updateSettings({
+				registeredClients: updatedClients,
+			}).unwrap();
 			notification?.success(
 				__("Redirect URI Removed"),
 				sprintf(
@@ -241,7 +259,7 @@ export function McpTab({ notification }: McpTabProps) {
 						</div>
 						<p className="mcp-card-description">
 							{__(
-								"PeakURL exposes a standard Model Context Protocol streamable endpoint for Claude Desktop, ChatGPT, Cursor, Windsurf, and custom AI clients."
+								"Connect ChatGPT, Claude, and other MCP clients to this PeakURL installation."
 							)}
 						</p>
 					</div>
@@ -349,7 +367,7 @@ export function McpTab({ notification }: McpTabProps) {
 								className="integrations-tab-event-checkbox cursor-pointer"
 								checked={isEnabled}
 								onChange={handleToggleEnabled}
-								disabled={isLoadingSettings || isUpdating}
+								disabled={settingsPending}
 								aria-label={__("Enable MCP Server")}
 							/>
 						</div>
@@ -378,11 +396,7 @@ export function McpTab({ notification }: McpTabProps) {
 								className="integrations-tab-event-checkbox cursor-pointer"
 								checked={isWriteEnabled}
 								onChange={handleToggleWrite}
-								disabled={
-									isLoadingSettings ||
-									isUpdating ||
-									!isEnabled
-								}
+								disabled={settingsPending || !isEnabled}
 								aria-label={__("Allow Write Tools")}
 							/>
 						</div>
@@ -401,7 +415,7 @@ export function McpTab({ notification }: McpTabProps) {
 						</div>
 						<p className="mcp-card-description">
 							{__(
-								"For security, OAuth 2.0 PKCE consent flows will only redirect to verified URIs matching this allowlist."
+								"Register a public client ID and its exact callback URL. Add a row for each callback the client uses."
 							)}
 						</p>
 					</div>
@@ -409,6 +423,12 @@ export function McpTab({ notification }: McpTabProps) {
 
 				<div className="mcp-card-body">
 					<div className="mcp-uri-input-group">
+						<Input
+							value={newClientId}
+							onChange={(e) => setNewClientId(e.target.value)}
+							aria-label={__("OAuth client ID")}
+							placeholder={__("OAuth client ID")}
+						/>
 						<div className="flex-1 min-w-0">
 							<Input
 								type="url"
@@ -419,7 +439,7 @@ export function McpTab({ notification }: McpTabProps) {
 										setUriError(null);
 									}
 								}}
-								placeholder="https://chatgpt.com/api/actions/cb/..."
+								placeholder="https://example.com/oauth/callback"
 								error={uriError || undefined}
 								aria-label={__("New redirect URI")}
 							/>
@@ -427,7 +447,11 @@ export function McpTab({ notification }: McpTabProps) {
 						<Button
 							variant="primary"
 							onClick={handleAddRedirectUri}
-							disabled={isUpdating || !newRedirectUri.trim()}
+							disabled={
+								settingsPending ||
+								!newClientId.trim() ||
+								!newRedirectUri.trim()
+							}
 							className="w-full shrink-0 sm:w-auto"
 						>
 							<Plus size={14} />
@@ -436,35 +460,46 @@ export function McpTab({ notification }: McpTabProps) {
 					</div>
 
 					<div className="mcp-uri-list">
-						{allowedRedirectUris.length === 0 ? (
+						{registeredClients.length === 0 ? (
 							<p className="text-xs text-text-muted py-2">
 								{__(
 									"No redirect URIs configured. Add client callbacks (e.g. ChatGPT, Claude) to enable authorization."
 								)}
 							</p>
 						) : (
-							allowedRedirectUris.map((uri) => (
-								<div key={uri} className="mcp-uri-item">
-									<code className="mcp-uri-text font-mono">
-										{uri}
-									</code>
-									<button
-										type="button"
-										onClick={() =>
-											handleRemoveRedirectUri(uri)
-										}
-										disabled={isUpdating}
-										className="mcp-uri-remove-btn"
-										aria-label={sprintf(
-											/* translators: %s: URI */
-											__("Remove %s"),
-											uri
-										)}
+							registeredClients.map(
+								({ clientId, redirectUri: uri }) => (
+									<div
+										key={JSON.stringify([clientId, uri])}
+										className="mcp-uri-item"
 									>
-										<Trash2 size={13} />
-									</button>
-								</div>
-							))
+										<span className="text-xs font-medium">
+											{clientId}
+										</span>
+										<code className="mcp-uri-text font-mono">
+											{uri}
+										</code>
+										<button
+											type="button"
+											onClick={() =>
+												handleRemoveRedirectUri(
+													clientId,
+													uri
+												)
+											}
+											disabled={settingsPending}
+											className="mcp-uri-remove-btn"
+											aria-label={sprintf(
+												/* translators: %s: URI */
+												__("Remove %s"),
+												uri
+											)}
+										>
+											<Trash2 size={13} />
+										</button>
+									</div>
+								)
+							)
 						)}
 					</div>
 				</div>

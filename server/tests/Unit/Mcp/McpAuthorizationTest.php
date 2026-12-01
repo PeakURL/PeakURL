@@ -95,49 +95,35 @@ class McpAuthorizationTest extends TestCase {
 	}
 
 	public function test_redirect_uri_validation(): void {
-		// Valid default remote HTTPS endpoints.
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'https://chatgpt.com/connector_platform_oauth_redirect' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'https://claude.ai/api/mcp/oauth/callback' ) );
+		$chatgpt = 'https://chatgpt.com/connector_platform_oauth_redirect';
+		$claude  = 'https://claude.ai/api/mcp/auth_callback';
+		$this->assertTrue( $this->auth->validate_redirect_uri( 'chatgpt', $chatgpt ) );
+		$this->assertTrue( $this->auth->validate_redirect_uri( 'claude', $claude ) );
+		$this->assertFalse( $this->auth->validate_redirect_uri( 'claude', $chatgpt ) );
 
-		// Valid local loopback callbacks (HTTP and HTTPS, localhost, 127.0.0.1, and [::1]).
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'http://localhost:3000/callback' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'http://127.0.0.1:8080/callback' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'http://[::1]:8080/callback' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'https://localhost:3000/callback' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'https://127.0.0.1:8080/callback' ) );
+		$callback = 'http://localhost:3000/callback';
+		$this->assertFalse( $this->auth->validate_redirect_uri( 'local', $callback ) );
+		$this->auth->set_registered_clients(
+			array(
+				array(
+					'clientId'    => 'local',
+					'redirectUri' => $callback,
+				),
+			)
+		);
+		$this->assertTrue( $this->auth->validate_redirect_uri( 'local', $callback ) );
+		$this->assertFalse( $this->auth->validate_redirect_uri( 'local', 'http://localhost:3000/other' ) );
+		$this->assertFalse( $this->auth->validate_redirect_uri( 'chatgpt', $chatgpt ) );
 
-		// Custom configured allowed URI.
-		$this->auth->set_allowed_redirect_uris( array( 'https://my-custom-client.com/oauth' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'https://my-custom-client.com/oauth' ) );
+		foreach ( array( 'ftp://example.com/cb', '/relative', 'http://example.com/cb', $claude . '#token', 'https://user@claude.ai/cb', 'javascript:alert(1)' ) as $uri ) {
+			$this->assertFalse( $this->auth->validate_redirect_uri_structure( $uri ), $uri );
+		}
+	}
 
-		// Negative: Exact matching against allowlist (subpaths or different domains fail).
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'https://my-custom-client.com/other' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'https://evil.com/callback' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( '' ) );
-
-		// Negative: Fragments rejected.
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'https://chatgpt.com/connector_platform_oauth_redirect#token=123' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'http://localhost:3000/callback#state=abc' ) );
-
-		// Negative: Userinfo rejected.
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'https://user:pass@chatgpt.com/connector_platform_oauth_redirect' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'https://user@chatgpt.com/connector_platform_oauth_redirect' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'http://user:pass@localhost:3000/callback' ) );
-
-		// Negative: Remote callback over plain HTTP rejected.
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'http://chatgpt.com/connector_platform_oauth_redirect' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'http://claude.ai/api/mcp/oauth/callback' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'http://my-custom-client.com/oauth' ) );
-
-		// Negative: Non-HTTP/HTTPS schemes rejected.
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'javascript:alert(1)' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'data:text/html,test' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'ftp://chatgpt.com/callback' ) );
-
-		// Negative: Relative URLs and missing components.
-		$this->assertFalse( $this->auth->validate_redirect_uri( '/api/callback' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'relative/path' ) );
-		$this->assertFalse( $this->auth->validate_redirect_uri( 'https://' ) );
+	public function test_unassigned_callbacks_require_explicit_registration(): void {
+		$this->settings_store[ Constants::SETTING_MCP_ALLOWED_REDIRECT_URIS ] = '["https://example.org/callback"]';
+		$this->assertSame( array(), $this->auth->registered_clients() );
+		$this->assertFalse( $this->auth->validate_redirect_uri( 'custom', 'https://example.org/callback' ) );
 	}
 
 	public function test_pkce_s256_authorization_code_and_token_exchange(): void {
@@ -224,38 +210,39 @@ class McpAuthorizationTest extends TestCase {
 		$create_link_tool   = Registry::get_tool( 'create_link' );
 
 		// Admin with read scopes can call read tools.
-		$this->assertTrue( $this->auth->can_call_tool( $admin_context, $whoami_tool ) );
-		$this->assertTrue( $this->auth->can_call_tool( $admin_context, $list_links_tool ) );
-		$this->assertTrue( $this->auth->can_call_tool( $admin_context, $get_analytics_tool ) );
+		$this->assertNull( $this->auth->tool_denial_reason( $admin_context, $whoami_tool ) );
+		$this->assertNull( $this->auth->tool_denial_reason( $admin_context, $list_links_tool ) );
+		$this->assertNull( $this->auth->tool_denial_reason( $admin_context, $get_analytics_tool ) );
 
 		// Cannot call write tools because scope is not granted AND write mode is disabled.
-		$this->assertFalse( $this->auth->can_call_tool( $admin_context, $create_link_tool ) );
+		$this->assertSame( 'forbidden', $this->auth->tool_denial_reason( $admin_context, $create_link_tool ) );
 
 		// Enable write mode and grant scope.
 		$this->auth->set_write_enabled( true );
+		$this->assertSame( 'insufficient_scope', $this->auth->tool_denial_reason( $admin_context, $create_link_tool ) );
 		$admin_write_context = array(
 			'user'   => $this->users_store['1'],
 			'scopes' => array( Constants::SCOPE_LINKS_READ, Constants::SCOPE_LINKS_WRITE ),
 		);
-		$this->assertTrue( $this->auth->can_call_tool( $admin_write_context, $create_link_tool ) );
+		$this->assertNull( $this->auth->tool_denial_reason( $admin_write_context, $create_link_tool ) );
 	}
 
 	public function test_token_revocation(): void {
 		$this->auth->set_enabled( true );
 
-		$verifier  = 'test_verifier_string_value_1234567890';
+		$verifier  = bin2hex( random_bytes( 32 ) );
 		$challenge = rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' );
 
 		$code = $this->auth->create_authorization_code(
 			'2',
 			'claude',
-			'https://claude.ai/api/mcp/oauth/callback',
+			'https://claude.ai/api/mcp/auth_callback',
 			$challenge,
 			'S256',
 			array( Constants::SCOPE_LINKS_READ )
 		);
 
-		$tokens = $this->auth->exchange_authorization_code( $code, $verifier, 'https://claude.ai/api/mcp/oauth/callback', 'claude' );
+		$tokens = $this->auth->exchange_authorization_code( $code, $verifier, 'https://claude.ai/api/mcp/auth_callback', 'claude' );
 
 		$request = new Request(
 			'POST',
@@ -280,13 +267,13 @@ class McpAuthorizationTest extends TestCase {
 	public function test_touch_connection_usage_atomic_and_safe(): void {
 		$this->auth->set_enabled( true );
 
-		$verifier  = 'verifier_usage_tracking_test_12345';
+		$verifier  = bin2hex( random_bytes( 32 ) );
 		$challenge = rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' );
 
 		$code = $this->auth->create_authorization_code(
 			'1',
-			'claude-desktop',
-			'https://claude.ai/api/mcp/oauth/callback',
+			'claude',
+			'https://claude.ai/api/mcp/auth_callback',
 			$challenge,
 			'S256',
 			array( Constants::SCOPE_LINKS_READ )
@@ -295,8 +282,8 @@ class McpAuthorizationTest extends TestCase {
 		$tokens = $this->auth->exchange_authorization_code(
 			$code,
 			$verifier,
-			'https://claude.ai/api/mcp/oauth/callback',
-			'claude-desktop'
+			'https://claude.ai/api/mcp/auth_callback',
+			'claude'
 		);
 
 		$connections = $this->auth->list_connections();
@@ -346,6 +333,7 @@ class McpAuthorizationTest extends TestCase {
 				'client_id'          => 'client-1',
 				'client_name'        => 'Active Client',
 				'user_id'            => '1',
+				'resource'           => 'https://peakurl.dev/mcp',
 				'token_hash'         => hash( 'sha256', 'tok1' ),
 				'refresh_token_hash' => hash( 'sha256', 'ref1' ),
 				'scopes'             => array( Constants::SCOPE_LINKS_READ ),
@@ -360,6 +348,7 @@ class McpAuthorizationTest extends TestCase {
 				'client_id'          => 'client-2',
 				'client_name'        => 'Expired Client',
 				'user_id'            => '1',
+				'resource'           => 'https://peakurl.dev/mcp',
 				'token_hash'         => hash( 'sha256', 'tok2' ),
 				'refresh_token_hash' => hash( 'sha256', 'ref2' ),
 				'scopes'             => array( Constants::SCOPE_LINKS_READ ),
@@ -374,6 +363,7 @@ class McpAuthorizationTest extends TestCase {
 				'client_id'          => 'client-3',
 				'client_name'        => 'Revoked Client',
 				'user_id'            => '1',
+				'resource'           => 'https://peakurl.dev/mcp',
 				'token_hash'         => hash( 'sha256', 'tok3' ),
 				'refresh_token_hash' => hash( 'sha256', 'ref3' ),
 				'scopes'             => array( Constants::SCOPE_LINKS_READ ),
@@ -424,6 +414,7 @@ class McpAuthorizationTest extends TestCase {
 				'client_id'          => 'c1',
 				'client_name'        => 'Active 1',
 				'user_id'            => '1',
+				'resource'           => 'https://peakurl.dev/mcp',
 				'token_hash'         => hash( 'sha256', 't1' ),
 				'refresh_token_hash' => hash( 'sha256', 'r1' ),
 				'scopes'             => array( Constants::SCOPE_LINKS_READ ),
@@ -438,6 +429,7 @@ class McpAuthorizationTest extends TestCase {
 				'client_id'          => 'c2',
 				'client_name'        => 'Active 2',
 				'user_id'            => '1',
+				'resource'           => 'https://peakurl.dev/mcp',
 				'token_hash'         => hash( 'sha256', 't2' ),
 				'refresh_token_hash' => hash( 'sha256', 'r2' ),
 				'scopes'             => array( Constants::SCOPE_LINKS_READ ),
@@ -452,6 +444,7 @@ class McpAuthorizationTest extends TestCase {
 				'client_id'          => 'c3',
 				'client_name'        => 'Expired 1',
 				'user_id'            => '1',
+				'resource'           => 'https://peakurl.dev/mcp',
 				'token_hash'         => hash( 'sha256', 't3' ),
 				'refresh_token_hash' => hash( 'sha256', 'r3' ),
 				'scopes'             => array( Constants::SCOPE_LINKS_READ ),
@@ -466,6 +459,7 @@ class McpAuthorizationTest extends TestCase {
 				'client_id'          => 'c4',
 				'client_name'        => 'Already Revoked',
 				'user_id'            => '1',
+				'resource'           => 'https://peakurl.dev/mcp',
 				'token_hash'         => hash( 'sha256', 't4' ),
 				'refresh_token_hash' => hash( 'sha256', 'r4' ),
 				'scopes'             => array( Constants::SCOPE_LINKS_READ ),

@@ -18,23 +18,8 @@
 
 	@media (min-width: 1024px) {
 		.dashboard-layout {
-			--dashboard-sidebar-width: 15rem;
-			--dashboard-sidebar-duration: 320ms;
-			--dashboard-sidebar-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
 			display: grid;
-			grid-template-columns: var(--dashboard-sidebar-width) minmax(0, 1fr);
-			transition: grid-template-columns var(--dashboard-sidebar-duration)
-				var(--dashboard-sidebar-ease);
-		}
-
-		.dashboard-layout-collapsed {
-			--dashboard-sidebar-width: 4.5rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.dashboard-layout {
-			transition: none;
+			grid-template-columns: auto minmax(0, 1fr);
 		}
 	}
 

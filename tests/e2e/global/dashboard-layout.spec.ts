@@ -235,17 +235,23 @@ test.describe("Stage 3.3 Dashboard Layout, Breadcrumbs & Overview Greeting", () 
 	});
 });
 
-test("sidebar toggle icons animate in both directions and respect reduced motion", async ({
+test("sidebar rail, labels and toggle animate together and respect reduced motion", async ({
 	page,
 }) => {
 	await mockDashboardSession(page, { capabilities: adminCapabilities });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	await page.clock.install();
-	await page.goto("/dashboard");
+	await page.goto("/dashboard/settings/general");
 
 	const toggle = page.locator(".dashboard-sidebar-collapse-button");
 	const icons = toggle.locator("svg");
+	const sidebar = page.locator(".dashboard-sidebar");
+	const labels = sidebar.locator(".dashboard-sidebar-link-label");
+	const labelOpacities = () =>
+		labels.evaluateAll((nodes) =>
+			nodes.map((node) => Number(getComputedStyle(node).opacity))
+		);
 	const readOpacity = () =>
 		icons.evaluateAll((nodes) =>
 			nodes.map((node) => Number(getComputedStyle(node).opacity))
@@ -261,6 +267,21 @@ test("sidebar toggle icons animate in both directions and respect reduced motion
 
 	await clickToggle();
 	await page.clock.runFor(100);
+	const width = (await sidebar.boundingBox())!.width;
+	const selected = sidebar.locator("[data-sidebar-indicator-target]");
+	const marker = sidebar.locator(".dashboard-sidebar-indicator");
+	const [selectionBounds, markerBounds] = await Promise.all([
+		selected.boundingBox(),
+		marker.boundingBox(),
+	]);
+	expect(Math.abs(selectionBounds!.y - markerBounds!.y)).toBeLessThanOrEqual(
+		2
+	);
+	expect(width).toBeGreaterThan(72);
+	expect(width).toBeLessThan(240);
+	const [firstLabel] = await labelOpacities();
+	expect(firstLabel).toBeGreaterThan(0);
+	expect(firstLabel).toBeLessThan(1);
 	const [closeOpacity, openOpacity] = await readOpacity();
 	expect(openOpacity).toBeGreaterThan(0);
 	expect(closeOpacity).toBeGreaterThan(0);
@@ -269,7 +290,8 @@ test("sidebar toggle icons animate in both directions and respect reduced motion
 	await clickToggle();
 	await page.clock.runFor(32);
 	expect((await readOpacity())[1]).toBeLessThan(openOpacity);
-	await page.clock.runFor(250);
+	await page.clock.runFor(500);
+	await expect(sidebar).toHaveCSS("width", "240px");
 	expect(await readOpacity()).toEqual([1, 0]);
 
 	await page.emulateMedia({ reducedMotion: "reduce" });
@@ -277,6 +299,16 @@ test("sidebar toggle icons animate in both directions and respect reduced motion
 	await clickToggle();
 	await expect(toggle).toHaveAttribute("aria-expanded", "false");
 	expect(await readOpacity()).toEqual([0, 1]);
+	await expect(sidebar).toHaveCSS("width", "72px");
+	expect(await labelOpacities()).toEqual(Array(await labels.count()).fill(0));
+
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await clickToggle();
+	await page.clock.runFor(210);
+	const openingLabels = await labelOpacities();
+	expect(openingLabels[0]).toBeGreaterThan(openingLabels.at(-1)!);
+	await page.clock.runFor(550);
+	await expect(sidebar).toHaveCSS("width", "240px");
 });
 
 test("rapid sidebar reversals settle alongside the selected nested route", async ({
@@ -305,6 +337,8 @@ test("rapid sidebar reversals settle alongside the selected nested route", async
 	await expect(collapse).toHaveAccessibleName("Expand sidebar");
 	await expect(page.locator(".dashboard-sidebar")).toHaveCSS("width", "72px");
 	await expect(selected).toHaveText("Tools");
+	await expect(navigation.locator("[data-sidebar-folding]")).toHaveCount(0);
+	await expect(navigation.getByText("Import", { exact: true })).toBeHidden();
 
 	await tools.click();
 	await expect(tools).toHaveAttribute("aria-expanded", "true");

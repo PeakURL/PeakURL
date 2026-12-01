@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace PeakURL\Features\Mcp;
 
 use PeakURL\Core\Config\Constants as CoreConstants;
+use PeakURL\Core\Security\Security;
 use PeakURL\Features\Analytics\Service as AnalyticsService;
 use PeakURL\Features\Links\Service as LinksService;
 use PeakURL\Http\JsonResponse;
@@ -114,20 +115,13 @@ class Service {
 
 		// Negotiate and validate protocol version header if provided.
 		$proto_header = $request->get_header( 'mcp-protocol-version' );
-		if ( null !== $proto_header && '' !== trim( (string) $proto_header ) ) {
-			if ( ! in_array( trim( (string) $proto_header ), Constants::SUPPORTED_PROTOCOL_VERSIONS, true ) ) {
-				return $this->error_response(
-					null,
-					Constants::JSONRPC_INVALID_REQUEST,
-					sprintf( 'Unsupported MCP-Protocol-Version: %s', $proto_header ),
-					400
-				);
-			}
+		if ( null !== $proto_header && trim( $proto_header ) !== Constants::PROTOCOL_VERSION ) {
+			return $this->error_response( null, Constants::JSONRPC_INVALID_REQUEST, 'Unsupported MCP-Protocol-Version.', 400 );
 		}
 
 		// Validate Content-Type: Streamable HTTP requires application/json.
 		$content_type = $request->get_header( 'Content-Type' );
-		if ( null === $content_type || ! str_contains( strtolower( (string) $content_type ), 'application/json' ) ) {
+		if ( 'application/json' !== strtolower( trim( explode( ';', (string) $content_type, 2 )[0] ) ) ) {
 			return $this->error_response(
 				null,
 				Constants::JSONRPC_INVALID_REQUEST,
@@ -138,21 +132,8 @@ class Service {
 
 		// Validate Accept header if provided.
 		$accept_header = $request->get_header( 'Accept' );
-		if ( null !== $accept_header && '' !== trim( (string) $accept_header ) ) {
-			$accept_lower = strtolower( (string) $accept_header );
-			if (
-				! str_contains( $accept_lower, 'application/json' ) &&
-				! str_contains( $accept_lower, 'text/event-stream' ) &&
-				! str_contains( $accept_lower, '*/*' ) &&
-				! str_contains( $accept_lower, 'application/*' )
-			) {
-				return $this->error_response(
-					null,
-					Constants::JSONRPC_INVALID_REQUEST,
-					'Not Acceptable: Client must accept application/json or text/event-stream.',
-					406
-				);
-			}
+		if ( null !== $accept_header && ! self::accepts_json( $accept_header ) ) {
+			return $this->error_response( null, Constants::JSONRPC_INVALID_REQUEST, 'Not Acceptable: Client must accept application/json.', 406 );
 		}
 
 		$raw_body = $request->get_raw_body();
@@ -171,7 +152,7 @@ class Service {
 		}
 
 		$payload = json_decode( (string) $raw_body, true );
-		if ( ! is_array( $payload ) ) {
+		if ( JSON_ERROR_NONE !== json_last_error() ) {
 			return $this->error_response(
 				null,
 				Constants::JSONRPC_PARSE_ERROR,
@@ -180,72 +161,18 @@ class Service {
 			);
 		}
 
-		// Handle JSON-RPC batching per JSON-RPC 2.0 and Streamable HTTP spec.
-		if ( array_is_list( $payload ) ) {
-			if ( empty( $payload ) ) {
-				return $this->error_response(
-					null,
-					Constants::JSONRPC_INVALID_REQUEST,
-					'Invalid Request: batch array must not be empty.',
-					400
-				);
-			}
-
-			$batch_responses = array();
-			foreach ( $payload as $item ) {
-				if ( ! is_array( $item ) || array_is_list( $item ) ) {
-					$batch_responses[] = array(
-						'jsonrpc' => '2.0',
-						'id'      => null,
-						'error'   => array(
-							'code'    => Constants::JSONRPC_INVALID_REQUEST,
-							'message' => 'Invalid Request: batch item must be a JSON-RPC object.',
-						),
-					);
-					continue;
-				}
-
-				$item_res = $this->handle_single_payload( $item, $request );
-				// Notifications in a batch produce no response object.
-				if ( 202 !== $item_res['status'] && ! empty( $item_res['body'] ) ) {
-					$batch_responses[] = $item_res['body'];
-				}
-			}
-
-			// If the batch contained only notifications, return 202 with empty body.
-			if ( empty( $batch_responses ) ) {
-				return $this->notification_response();
-			}
-
-			return JsonResponse::raw(
-				$batch_responses,
-				200,
-				array(
-					'MCP-Protocol-Version' => Constants::PROTOCOL_VERSION,
-				)
-			);
+		if ( ! is_array( $payload ) || array_is_list( $payload ) ) {
+			return $this->error_response( null, Constants::JSONRPC_INVALID_REQUEST, 'Expected one JSON-RPC request object.', 400 );
 		}
 
-		return $this->handle_single_payload( $payload, $request );
-	}
-
-	/**
-	 * Process a single JSON-RPC 2.0 request or notification object.
-	 *
-	 * @param array<string, mixed> $payload Parsed JSON-RPC request object.
-	 * @param Request              $request Incoming HTTP request.
-	 * @return array<string, mixed> Structured response array.
-	 * @since 1.8.0
-	 */
-	private function handle_single_payload( array $payload, Request $request ): array {
 		$has_id  = array_key_exists( 'id', $payload );
 		$id      = $has_id ? $payload['id'] : null;
 		$jsonrpc = $payload['jsonrpc'] ?? '';
 		$method  = $payload['method'] ?? '';
 
-		if ( '2.0' !== $jsonrpc || ! is_string( $method ) || '' === trim( $method ) ) {
+		if ( ( $has_id && ! is_string( $id ) && ! is_int( $id ) ) || '2.0' !== $jsonrpc || ! is_string( $method ) || '' === trim( $method ) ) {
 			return $this->error_response(
-				$id,
+				is_string( $id ) || is_int( $id ) ? $id : null,
 				Constants::JSONRPC_INVALID_REQUEST,
 				'Invalid Request: expected JSON-RPC 2.0 object with method string.',
 				400
@@ -257,7 +184,7 @@ class Service {
 			if ( ! $has_id ) {
 				return $this->notification_response();
 			}
-			return $this->initialize( $id, (array) ( $payload['params'] ?? array() ) );
+			return $this->initialize( $id );
 		}
 
 		// 2. Notification methods (notifications/*).
@@ -288,7 +215,6 @@ class Service {
 
 		if ( 'tools/call' === $method ) {
 			if ( ! $has_id ) {
-				$this->call_tool( null, (array) ( $payload['params'] ?? array() ), $auth_context, $request );
 				return $this->notification_response();
 			}
 			return $this->call_tool( $id, (array) ( $payload['params'] ?? array() ), $auth_context, $request );
@@ -312,18 +238,12 @@ class Service {
 	 * Handle MCP initialize handshake.
 	 *
 	 * @param mixed                $id     JSON-RPC request ID.
-	 * @param array<string, mixed> $params Client initialize params.
 	 * @return array<string, mixed> Response array.
 	 * @since 1.8.0
 	 */
-	private function initialize( $id, array $params ): array {
-		$client_version   = (string) ( $params['protocolVersion'] ?? '' );
-		$negotiated_proto = in_array( $client_version, Constants::SUPPORTED_PROTOCOL_VERSIONS, true )
-			? $client_version
-			: Constants::PROTOCOL_VERSION;
-
+	private function initialize( $id ): array {
 		$result = array(
-			'protocolVersion' => $negotiated_proto,
+			'protocolVersion' => Constants::PROTOCOL_VERSION,
 			'capabilities'    => array(
 				'tools' => array(
 					'listChanged' => false,
@@ -351,11 +271,16 @@ class Service {
 		$allowed_tools = array();
 
 		foreach ( $all_tools as $tool_def ) {
-			if ( $this->authorization->can_call_tool( $auth_context, $tool_def ) ) {
+			if ( null === $this->authorization->tool_denial_reason( $auth_context, $tool_def ) ) {
 				$allowed_tools[] = array(
 					'name'        => $tool_def['name'],
 					'description' => $tool_def['description'],
 					'inputSchema' => $tool_def['inputSchema'],
+					'annotations' => array(
+						'readOnlyHint'    => ! $tool_def['is_write'],
+						'destructiveHint' => 'update_link' === $tool_def['name'],
+						'openWorldHint'   => $tool_def['is_write'],
+					),
 				);
 			}
 		}
@@ -384,10 +309,13 @@ class Service {
 		array $auth_context,
 		Request $request
 	): array {
-		$tool_name = (string) ( $params['name'] ?? '' );
-		$arguments = (array) ( $params['arguments'] ?? array() );
+		$tool_name = $params['name'] ?? '';
+		$arguments = $params['arguments'] ?? array();
+		if ( ! is_array( $arguments ) ) {
+			return $this->error_response( $id, Constants::JSONRPC_INVALID_PARAMS, 'Expected an arguments object.', 400 );
+		}
 
-		if ( '' === $tool_name ) {
+		if ( ! is_string( $tool_name ) || '' === $tool_name ) {
 			return $this->error_response(
 				$id,
 				Constants::JSONRPC_INVALID_PARAMS,
@@ -404,16 +332,18 @@ class Service {
 			);
 		}
 
-		if ( ! $this->authorization->can_call_tool( $auth_context, $tool_def ) ) {
-			$needed_scope = $tool_def['scope'] ?? 'peakurl:read';
+		$denial = $this->authorization->tool_denial_reason( $auth_context, $tool_def );
+		if ( null !== $denial ) {
+			$headers = array();
+			if ( 'insufficient_scope' === $denial ) {
+				$headers['WWW-Authenticate'] = $this->bearer_challenge( $tool_def['scope'] ) . ', error="insufficient_scope"';
+			}
 			return $this->error_response(
 				$id,
 				Constants::MCP_FORBIDDEN,
 				sprintf( 'Forbidden: Insufficient privileges or scope to execute tool "%s".', $tool_name ),
 				403,
-				array(
-					'WWW-Authenticate' => sprintf( 'Bearer error="insufficient_scope", scope="%s"', $needed_scope ),
-				)
+				$headers
 			);
 		}
 
@@ -479,7 +409,7 @@ class Service {
 	 * @return array<string, mixed> Array with 'text' and optional 'is_error'.
 	 * @since 1.8.0
 	 */
-	public function execute_tool(
+	private function execute_tool(
 		string $name,
 		array $arguments,
 		array $auth_context,
@@ -490,8 +420,7 @@ class Service {
 			'list_links'         => $this->tool_list_links( $arguments, $request ),
 			'get_link'           => $this->tool_get_link( $arguments, $request ),
 			'get_analytics'      => $this->tool_get_analytics( $arguments, $request ),
-			'get_link_stats'     => $this->tool_get_link_stats( $arguments, $request ),
-			'get_link_locations' => $this->tool_get_link_locations( $arguments, $request ),
+			'get_link_stats', 'get_link_locations' => $this->tool_link_analytics( $name, $arguments, $request ),
 			'list_activity'      => $this->tool_list_activity( $arguments, $request ),
 			'create_link'        => $this->tool_create_link( $arguments, $request ),
 			'update_link'        => $this->tool_update_link( $arguments, $request ),
@@ -539,30 +468,29 @@ class Service {
 	private function tool_list_links( array $arguments, Request $request ): array {
 		$query = array(
 			'search'    => (string) ( $arguments['search'] ?? '' ),
-			'tag'       => (string) ( $arguments['tag'] ?? '' ),
-			'limit'     => min( 100, max( 1, (int) ( $arguments['limit'] ?? 20 ) ) ),
-			'offset'    => max( 0, (int) ( $arguments['offset'] ?? 0 ) ),
-			'sortBy'    => (string) ( $arguments['sort'] ?? 'created_at' ),
+			'limit'     => $arguments['limit'] ?? 20,
+			'page'      => $arguments['page'] ?? 1,
+			'sortBy'    => (string) ( $arguments['sort'] ?? 'createdAt' ),
 			'sortOrder' => (string) ( $arguments['order'] ?? 'desc' ),
 		);
 
 		$result = $this->links->list_urls( $request, $query );
-		$urls   = $result['items'] ?? ( $result['urls'] ?? ( $result['data'] ?? array() ) );
+		$urls   = $result['items'];
 
 		$summary = array(
-			'total' => $result['meta']['total'] ?? count( $urls ),
+			'total' => $result['meta']['totalItems'],
 			'count' => count( $urls ),
 			'links' => array_map(
 				static function ( array $url ): array {
 					return array(
-						'id'          => $url['id'] ?? '',
-						'shortCode'   => $url['shortCode'] ?? ( $url['short_code'] ?? '' ),
-						'shortUrl'    => $url['shortUrl'] ?? '',
-						'title'       => $url['title'] ?? '',
-						'originalUrl' => $url['destinationUrl'] ?? ( $url['destination_url'] ?? ( $url['originalUrl'] ?? '' ) ),
-						'clicks'      => (int) ( $url['clicks'] ?? 0 ),
-						'status'      => $url['status'] ?? 'active',
-						'createdAt'   => $url['createdAt'] ?? ( $url['created_at'] ?? '' ),
+						'id'          => $url['id'],
+						'shortCode'   => $url['shortCode'],
+						'shortUrl'    => $url['shortUrl'],
+						'title'       => $url['title'],
+						'originalUrl' => $url['destinationUrl'],
+						'clicks'      => $url['clicks'] ?? null,
+						'status'      => $url['status'],
+						'createdAt'   => $url['createdAt'],
 					);
 				},
 				$urls
@@ -623,68 +551,31 @@ class Service {
 	}
 
 	/**
-	 * Execute get_link_stats tool.
+	 * Fetch per-link analytics for the requested number of local calendar days.
 	 *
+	 * @param string               $name      Registered analytics tool.
 	 * @param array<string, mixed> $arguments Tool arguments.
 	 * @param Request              $request   Original HTTP request.
 	 * @return array<string, mixed>
-	 * @since 1.8.0
 	 */
-	private function tool_get_link_stats( array $arguments, Request $request ): array {
-		$id = trim( (string) ( $arguments['id'] ?? '' ) );
-		if ( '' === $id ) {
-			return array(
-				'text'     => 'Link ID or alias is required.',
-				'is_error' => true,
-			);
-		}
+	private function tool_link_analytics( string $name, array $arguments, Request $request ): array {
+		$id     = $arguments['id'];
+		$days   = $arguments['days'] ?? 30;
+		$period = $this->analytics->get_analytics_period( $days );
+		$from   = $period['start_date'];
+		$to     = ( new \DateTimeImmutable( $from ) )->modify( '+' . ( $days - 1 ) . ' days' )->format( 'Y-m-d' );
+		$result = 'get_link_stats' === $name
+			? $this->analytics->link_stats( $request, $id, 'custom', $from, $to )
+			: $this->analytics->link_location( $request, $id, 'custom', $from, $to );
 
-		$url = $this->links->find_url( $request, $id );
-		if ( ! $url ) {
+		if ( null === $result ) {
 			return array(
 				'text'     => sprintf( 'Link not found: %s', $id ),
 				'is_error' => true,
 			);
 		}
 
-		$days  = min( 90, max( 1, (int) ( $arguments['days'] ?? 30 ) ) );
-		$stats = $this->analytics->link_stats( $request, (string) $url['id'], 'last' . $days );
-
-		return array(
-			'text' => (string) json_encode( $stats, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
-		);
-	}
-
-	/**
-	 * Execute get_link_locations tool.
-	 *
-	 * @param array<string, mixed> $arguments Tool arguments.
-	 * @param Request              $request   Original HTTP request.
-	 * @return array<string, mixed>
-	 * @since 1.8.0
-	 */
-	private function tool_get_link_locations( array $arguments, Request $request ): array {
-		$id = trim( (string) ( $arguments['id'] ?? '' ) );
-		if ( '' === $id ) {
-			return array(
-				'text'     => 'Link ID or alias is required.',
-				'is_error' => true,
-			);
-		}
-
-		$url = $this->links->find_url( $request, $id );
-		if ( ! $url ) {
-			return array(
-				'text'     => sprintf( 'Link not found: %s', $id ),
-				'is_error' => true,
-			);
-		}
-
-		$locations = $this->analytics->link_location( $request, (string) $url['id'] );
-
-		return array(
-			'text' => (string) json_encode( $locations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
-		);
+		return array( 'text' => (string) json_encode( $result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
 	}
 
 	/**
@@ -698,7 +589,13 @@ class Service {
 	private function tool_list_activity( array $arguments, Request $request ): array {
 		$limit = min( 50, max( 1, (int) ( $arguments['limit'] ?? 20 ) ) );
 
-		$history = $this->analytics->activity_history( $request, array( 'limit' => $limit ) );
+		$history = $this->analytics->activity_history(
+			$request,
+			array(
+				'limit'    => $limit,
+				'category' => 'links',
+			)
+		);
 
 		return array(
 			'text' => (string) json_encode( $history, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
@@ -725,7 +622,6 @@ class Service {
 		$payload = array(
 			'destinationUrl' => $url,
 			'alias'          => ! empty( $arguments['alias'] ) ? trim( (string) $arguments['alias'] ) : null,
-			'customSlug'     => ! empty( $arguments['alias'] ) ? trim( (string) $arguments['alias'] ) : null,
 			'title'          => ! empty( $arguments['title'] ) ? trim( (string) $arguments['title'] ) : null,
 			'utmSource'      => ! empty( $arguments['utm_source'] ) ? trim( (string) $arguments['utm_source'] ) : null,
 			'utmMedium'      => ! empty( $arguments['utm_medium'] ) ? trim( (string) $arguments['utm_medium'] ) : null,
@@ -768,6 +664,12 @@ class Service {
 		}
 
 		$updated = $this->links->update_url( $request, $id, $payload );
+		if ( null === $updated ) {
+			return array(
+				'text'     => sprintf( 'Link not found: %s', $id ),
+				'is_error' => true,
+			);
+		}
 
 		return array(
 			'text' => (string) json_encode( $updated, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
@@ -798,7 +700,7 @@ class Service {
 
 		// 2. Verify required arguments.
 		foreach ( $required as $req_field ) {
-			if ( ! array_key_exists( $req_field, $arguments ) || null === $arguments[ $req_field ] || '' === trim( (string) $arguments[ $req_field ] ) ) {
+			if ( ! array_key_exists( $req_field, $arguments ) || null === $arguments[ $req_field ] || ( is_string( $arguments[ $req_field ] ) && '' === trim( $arguments[ $req_field ] ) ) ) {
 				return sprintf( 'Missing required argument: %s', $req_field );
 			}
 		}
@@ -809,16 +711,12 @@ class Service {
 				continue;
 			}
 
-			if ( null === $val ) {
-				continue;
-			}
-
 			$prop          = (array) $properties[ $key ];
 			$expected_type = (string) ( $prop['type'] ?? 'string' );
 
 			switch ( $expected_type ) {
 				case 'integer':
-					if ( is_float( $val ) || ( is_string( $val ) && str_contains( $val, '.' ) ) || false === filter_var( $val, FILTER_VALIDATE_INT ) ) {
+					if ( ! is_int( $val ) ) {
 						return sprintf( 'Argument "%s" must be an integer.', $key );
 					}
 					$int_val = (int) $val;
@@ -830,34 +728,9 @@ class Service {
 					}
 					break;
 
-				case 'number':
-					if ( ! is_numeric( $val ) ) {
-						return sprintf( 'Argument "%s" must be a number.', $key );
-					}
-					$num_val = (float) $val;
-					if ( isset( $prop['minimum'] ) && $num_val < (float) $prop['minimum'] ) {
-						return sprintf( 'Argument "%s" must be at least %s.', $key, $prop['minimum'] );
-					}
-					if ( isset( $prop['maximum'] ) && $num_val > (float) $prop['maximum'] ) {
-						return sprintf( 'Argument "%s" must be at most %s.', $key, $prop['maximum'] );
-					}
-					break;
-
-				case 'boolean':
-					if ( ! is_bool( $val ) && 'true' !== $val && 'false' !== $val && 1 !== $val && 0 !== $val && '1' !== $val && '0' !== $val ) {
-						return sprintf( 'Argument "%s" must be a boolean.', $key );
-					}
-					break;
-
-				case 'array':
-					if ( ! is_array( $val ) ) {
-						return sprintf( 'Argument "%s" must be an array.', $key );
-					}
-					break;
-
 				case 'string':
 				default:
-					if ( ! is_scalar( $val ) ) {
+					if ( ! is_string( $val ) ) {
 						return sprintf( 'Argument "%s" must be a string.', $key );
 					}
 					$str_val = (string) $val;
@@ -894,38 +767,16 @@ class Service {
 	 * @since 1.8.0
 	 */
 	private function validate_origin_and_host( Request $request ): ?string {
-		$site_url  = (string) ( $this->config[ CoreConstants::SITE_URL ] ?? '' );
-		$site_host = strtolower( (string) parse_url( $site_url, PHP_URL_HOST ) );
-
-		$allowed_hosts = array( 'localhost', '127.0.0.1', '::1', 'peakurl.dev', 'api.peakurl.dev', 'peakurl.test' );
-		if ( '' !== $site_host ) {
-			$allowed_hosts[] = $site_host;
-			if ( str_starts_with( $site_host, 'api.' ) ) {
-				$allowed_hosts[] = substr( $site_host, 4 );
-			} else {
-				$allowed_hosts[] = 'api.' . $site_host;
-			}
+		$site_url = (string) $this->config[ CoreConstants::SITE_URL ];
+		$scheme   = (string) parse_url( $site_url, PHP_URL_SCHEME );
+		$host     = $request->get_header( 'Host' );
+		if ( null !== $host && ! Security::is_same_origin( $this->config, $scheme . '://' . $host ) ) {
+			return 'Invalid Host header.';
 		}
 
-		// 1. Host header validation (if provided).
-		$host_header = $request->get_header( 'Host' );
-		if ( null !== $host_header && '' !== trim( (string) $host_header ) ) {
-			$request_host = strtolower( explode( ':', trim( (string) $host_header ) )[0] );
-			if ( ! in_array( $request_host, $allowed_hosts, true ) ) {
-				return sprintf( 'Invalid Host header: "%s".', $request_host );
-			}
-		}
-
-		// 2. Origin header validation (if provided).
-		$origin_header = $request->get_header( 'Origin' );
-		if ( null !== $origin_header && '' !== trim( (string) $origin_header ) ) {
-			$origin_clean  = trim( (string) $origin_header );
-			$parsed_origin = parse_url( $origin_clean );
-			$origin_host   = is_array( $parsed_origin ) ? strtolower( (string) ( $parsed_origin['host'] ?? '' ) ) : '';
-
-			if ( '' === $origin_host || ! in_array( $origin_host, $allowed_hosts, true ) ) {
-				return sprintf( 'Forbidden: Cross-origin request not allowed from origin "%s".', $origin_header );
-			}
+		$origin = $request->get_header( 'Origin' );
+		if ( null !== $origin && ! Security::is_same_origin( $this->config, $origin ) ) {
+			return 'Forbidden: Cross-origin request not allowed.';
 		}
 
 		return null;
@@ -1016,26 +867,35 @@ class Service {
 	 * @since 1.8.0
 	 */
 	private function unauthorized_response( $id ): array {
-		$site_url     = rtrim( (string) ( $this->config[ CoreConstants::SITE_URL ] ?? '' ), '/' );
-		$resource_url = $site_url . '/.well-known/oauth-protected-resource/mcp';
-
-		$headers = array(
-			'WWW-Authenticate'     => 'Bearer error="invalid_token", error_description="The access token is invalid or expired."',
-			'Link'                 => '<' . $resource_url . '>; rel="oauth-protected-resource"',
-			'MCP-Protocol-Version' => Constants::PROTOCOL_VERSION,
-		);
-
-		return JsonResponse::raw(
-			array(
-				'jsonrpc' => '2.0',
-				'id'      => $id,
-				'error'   => array(
-					'code'    => Constants::MCP_UNAUTHORIZED,
-					'message' => 'Unauthorized: Valid Bearer token required.',
-				),
-			),
+		return $this->error_response(
+			$id,
+			Constants::MCP_UNAUTHORIZED,
+			'Unauthorized: Valid Bearer token required.',
 			401,
-			$headers
+			array( 'WWW-Authenticate' => $this->bearer_challenge( implode( ' ', Constants::DEFAULT_SCOPES ) ) )
 		);
+	}
+
+	/** Build the challenge clients use for discovery and scope requests. */
+	private function bearer_challenge( string $scope ): string {
+		$resource = $this->authorization->resource_url();
+		$metadata = Security::extract_origin( $resource ) . Constants::RESOURCE_METADATA_PATH . parse_url( $resource, PHP_URL_PATH );
+		return sprintf( 'Bearer resource_metadata="%s", scope="%s"', $metadata, $scope );
+	}
+
+	/** Check the most specific media range applicable to a JSON response. */
+	private static function accepts_json( string $header ): bool {
+		$qualities = array();
+		foreach ( explode( ',', strtolower( $header ) ) as $range ) {
+			$parts              = array_map( 'trim', explode( ';', $range ) );
+			$type               = array_shift( $parts );
+			$qualities[ $type ] = 1.0;
+			foreach ( $parts as $parameter ) {
+				if ( str_starts_with( $parameter, 'q=' ) ) {
+					$qualities[ $type ] = (float) substr( $parameter, 2 );
+				}
+			}
+		}
+		return ( $qualities['application/json'] ?? $qualities['application/*'] ?? $qualities['*/*'] ?? 0.0 ) > 0.0;
 	}
 }

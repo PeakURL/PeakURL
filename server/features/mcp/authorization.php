@@ -17,6 +17,7 @@ namespace PeakURL\Features\Mcp;
 use PeakURL\Api\SettingsApi;
 use PeakURL\Api\UsersApi;
 use PeakURL\Core\Auth\Roles;
+use PeakURL\Core\Config\Constants as CoreConstants;
 use PeakURL\Http\Request;
 use PeakURL\Utils\Date;
 use PeakURL\Utils\Str;
@@ -94,11 +95,7 @@ class Authorization {
 	 */
 	public function is_enabled(): bool {
 		$val = $this->settings->get_option( Constants::SETTING_MCP_ENABLED );
-		if ( null === $val ) {
-			return false;
-		}
-
-		return 'true' === $val || '1' === $val || true === $val;
+		return 'true' === $val || '1' === $val;
 	}
 
 	/**
@@ -113,11 +110,7 @@ class Authorization {
 		}
 
 		$val = $this->settings->get_option( Constants::SETTING_MCP_WRITE_ENABLED );
-		if ( null === $val ) {
-			return false;
-		}
-
-		return 'true' === $val || '1' === $val || true === $val;
+		return 'true' === $val || '1' === $val;
 	}
 
 	/**
@@ -143,22 +136,13 @@ class Authorization {
 	}
 
 	/**
-	 * Get the list of allowed OAuth redirect URIs.
+	 * Return the registered client IDs and exact callback URLs.
 	 *
-	 * @return array<int, string> Allowed redirect URI list.
-	 * @since 1.8.0
+	 * @return array<int, array{clientId: string, redirectUri: string}>
 	 */
-	public function get_allowed_redirect_uris(): array {
+	public function registered_clients(): array {
 		$raw = $this->settings->get_option( Constants::SETTING_MCP_ALLOWED_REDIRECT_URIS );
-
-		if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-			$decoded = json_decode( $raw, true );
-			if ( is_array( $decoded ) ) {
-				return array_values( array_filter( array_map( 'strval', $decoded ) ) );
-			}
-		}
-
-		return Constants::DEFAULT_ALLOWED_REDIRECT_URIS;
+		return null === $raw ? Constants::DEFAULT_CLIENTS : self::decode_records( $raw );
 	}
 
 	/**
@@ -210,19 +194,10 @@ class Authorization {
 		}
 
 		$parsed = parse_url( $clean );
-		if ( false === $parsed || ! is_array( $parsed ) ) {
+		if ( ! is_array( $parsed ) || false === filter_var( $clean, FILTER_VALIDATE_URL ) || str_contains( $clean, '\\' ) ) {
 			$error_message = sprintf(
 				/* translators: %s is the redirect URI */
 				__( 'Invalid redirect URI: "%s".', 'peakurl' ),
-				$clean
-			);
-			return false;
-		}
-
-		if ( isset( $parsed['fragment'] ) ) {
-			$error_message = sprintf(
-				/* translators: %s is the redirect URI */
-				__( 'Redirect URI cannot contain a fragment identifier: "%s".', 'peakurl' ),
 				$clean
 			);
 			return false;
@@ -285,54 +260,56 @@ class Authorization {
 	}
 
 	/**
-	 * Update the list of allowed OAuth redirect URIs.
+	 * Save validated OAuth client registrations.
 	 *
-	 * @param array<int, string> $uris Array of allowed URIs.
-	 * @return void
-	 * @since 1.8.0
+	 * @param array<int, array{clientId: string, redirectUri: string}> $clients Registered callbacks.
 	 */
-	public function set_allowed_redirect_uris( array $uris ): void {
-		$clean = array();
-		foreach ( $uris as $uri ) {
-			$trimmed = trim( (string) $uri );
-			if ( $this->validate_redirect_uri_structure( $trimmed ) ) {
-				$clean[] = $trimmed;
-			}
-		}
-		$clean = array_values( array_unique( $clean ) );
-		$this->settings->update_option( Constants::SETTING_MCP_ALLOWED_REDIRECT_URIS, (string) json_encode( $clean ), Date::now() );
+	public function set_registered_clients( array $clients ): void {
+		$this->settings->update_option( Constants::SETTING_MCP_ALLOWED_REDIRECT_URIS, json_encode( $clients, JSON_THROW_ON_ERROR ), Date::now() );
 	}
 
 	/**
-	 * Validate a requested redirect URI against the allowlist and supported MCP client patterns.
+	 * Check the exact client and callback pair before redirecting or issuing a code.
 	 *
-	 * Validates against the administrative allowlist and well-known MCP client schemes
-	 * including ChatGPT Custom GPT/Connector callbacks and local IDE loopback ports.
-	 *
-	 * @param string $uri Requested redirect URI.
-	 * @return bool True if the URI is allowed.
-	 * @since 1.8.0
+	 * @param string $client_id Public client ID.
+	 * @param string $uri       Requested callback URI.
 	 */
-	public function validate_redirect_uri( string $uri ): bool {
-		$clean = trim( $uri );
-		if ( ! $this->validate_redirect_uri_structure( $clean ) ) {
-			return false;
+	public function validate_redirect_uri( string $client_id, string $uri ): bool {
+		foreach ( $this->registered_clients() as $client ) {
+			if ( $client_id === $client['clientId'] && $uri === $client['redirectUri'] ) {
+				return true;
+			}
 		}
-
-		$allowed = $this->get_allowed_redirect_uris();
-
-		// Exact match against configured allowlist.
-		if ( in_array( $clean, $allowed, true ) ) {
-			return true;
-		}
-
-		// Loopback callbacks for local developer clients (RFC 8252 Section 7.3).
-		$parsed = parse_url( $clean );
-		if ( is_array( $parsed ) && isset( $parsed['host'] ) ) {
-			return self::is_loopback_host( (string) $parsed['host'] );
-		}
-
 		return false;
+	}
+
+	/** Scopes this installation can currently grant. */
+	public function supported_scopes(): array {
+		return $this->is_write_enabled() ? Constants::ALL_SCOPES : Constants::DEFAULT_SCOPES;
+	}
+
+	/**
+	 * Return the canonical audience for this installation's MCP grants.
+	 */
+	public function resource_url(): string {
+		return rtrim( (string) $this->config[ CoreConstants::SITE_URL ], '/' ) . CoreConstants::MCP_PATH;
+	}
+
+	/**
+	 * Validate a public client's registered callback and S256 challenge.
+	 *
+	 * @param string $client_id    Public client ID.
+	 * @param string $redirect_uri Requested callback.
+	 * @param string $challenge    Base64url-encoded SHA-256 digest.
+	 * @param string $method       PKCE method.
+	 */
+	private function validate_client_request( string $client_id, string $redirect_uri, string $challenge, string $method ): void {
+		if ( 'S256' !== $method || ! preg_match( '/^[A-Za-z0-9_-]{43}$/D', $challenge ) ) {
+			throw new \InvalidArgumentException( 'A valid S256 PKCE challenge is required.' );
+		}
+		if ( ! $this->validate_redirect_uri( $client_id, $redirect_uri ) ) {
+			throw new \InvalidArgumentException( 'Redirect URI is not registered for this client.' );
+		}
 	}
 
 	/**
@@ -361,13 +338,7 @@ class Authorization {
 		array $scopes,
 		string $state
 	): array {
-		if ( 'S256' !== $code_challenge_method ) {
-			throw new \InvalidArgumentException( 'Only PKCE code_challenge_method=S256 is supported.' );
-		}
-
-		if ( ! $this->validate_redirect_uri( $redirect_uri ) ) {
-			throw new \InvalidArgumentException( 'Redirect URI is not allowed.' );
-		}
+		$this->validate_client_request( $client_id, $redirect_uri, $code_challenge, $code_challenge_method );
 
 		$transaction_id = bin2hex( random_bytes( 24 ) );
 		$csrf_token     = bin2hex( random_bytes( 24 ) );
@@ -376,6 +347,7 @@ class Authorization {
 
 		$entry = array(
 			'transaction_id'        => $transaction_id,
+			'resource'              => $this->resource_url(),
 			'csrf_token_hash'       => hash( 'sha256', $csrf_token ),
 			'user_id'               => $user_id,
 			'client_id'             => $client_id,
@@ -387,25 +359,7 @@ class Authorization {
 			'expires_at'            => $expires_at,
 		);
 
-		$this->settings->update_option_with_lock(
-			Constants::SETTING_MCP_AUTH_TRANSACTIONS,
-			static function ( ?string $raw ) use ( $entry, $now ): string {
-				$txs = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$txs = array_values(
-							array_filter(
-								$decoded,
-								static fn( $item ) => is_array( $item ) && ( $item['expires_at'] ?? '' ) > $now
-							)
-						);
-					}
-				}
-				$txs[] = $entry;
-				return (string) json_encode( $txs );
-			}
-		);
+		$this->store_expiring_record( Constants::SETTING_MCP_AUTH_TRANSACTIONS, $entry, $now );
 
 		return array(
 			'transaction_id' => $transaction_id,
@@ -442,23 +396,15 @@ class Authorization {
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_AUTH_TRANSACTIONS,
 			function ( ?string $raw ) use ( $transaction_id, $csrf_hash, $user_id, $now, &$matched ): string {
-				if ( ! is_string( $raw ) || '' === trim( $raw ) ) {
-					return '[]';
-				}
-
-				$decoded = json_decode( $raw, true );
-				if ( ! is_array( $decoded ) ) {
-					return '[]';
-				}
-
 				$remaining = array();
-				foreach ( $decoded as $item ) {
+				foreach ( self::decode_records( $raw ) as $item ) {
 					if ( ! is_array( $item ) || ( $item['expires_at'] ?? '' ) <= $now ) {
 						continue;
 					}
 
 					if (
 						( $item['transaction_id'] ?? '' ) === $transaction_id &&
+						( $item['resource'] ?? null ) === $this->resource_url() &&
 						hash_equals( (string) ( $item['csrf_token_hash'] ?? '' ), $csrf_hash ) &&
 						(string) ( $item['user_id'] ?? '' ) === $user_id
 					) {
@@ -505,13 +451,7 @@ class Authorization {
 		array $scopes,
 		?string $client_name = null
 	): string {
-		if ( 'S256' !== $code_challenge_method ) {
-			throw new \InvalidArgumentException( 'Only PKCE code_challenge_method=S256 is supported.' );
-		}
-
-		if ( ! $this->validate_redirect_uri( $redirect_uri ) ) {
-			throw new \InvalidArgumentException( 'Redirect URI is not allowed.' );
-		}
+		$this->validate_client_request( $client_id, $redirect_uri, $code_challenge, $code_challenge_method );
 
 		$plain_code = bin2hex( random_bytes( 32 ) );
 		$code_hash  = hash( 'sha256', $plain_code );
@@ -520,6 +460,7 @@ class Authorization {
 
 		$new_entry = array(
 			'code_hash'             => $code_hash,
+			'resource'              => $this->resource_url(),
 			'user_id'               => $user_id,
 			'client_id'             => $client_id,
 			'client_name'           => $client_name ? $client_name : $client_id,
@@ -530,25 +471,7 @@ class Authorization {
 			'expires_at'            => $expires_at,
 		);
 
-		$this->settings->update_option_with_lock(
-			Constants::SETTING_MCP_AUTH_CODES,
-			static function ( ?string $raw ) use ( $new_entry, $now ): string {
-				$codes = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$codes = array_values(
-							array_filter(
-								$decoded,
-								static fn( $item ) => is_array( $item ) && ( $item['expires_at'] ?? '' ) > $now
-							)
-						);
-					}
-				}
-				$codes[] = $new_entry;
-				return (string) json_encode( $codes );
-			}
-		);
+		$this->store_expiring_record( Constants::SETTING_MCP_AUTH_CODES, $new_entry, $now );
 
 		return $plain_code;
 	}
@@ -580,13 +503,7 @@ class Authorization {
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_AUTH_CODES,
 			static function ( ?string $raw ) use ( $code_hash, &$matched, $now ): string {
-				$codes = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$codes = $decoded;
-					}
-				}
+				$codes = self::decode_records( $raw );
 
 				$remaining = array();
 				foreach ( $codes as $entry ) {
@@ -605,7 +522,7 @@ class Authorization {
 			throw new \InvalidArgumentException( 'Invalid or expired authorization code.' );
 		}
 
-		if ( ( $matched['expires_at'] ?? '' ) <= $now ) {
+		if ( ( $matched['resource'] ?? null ) !== $this->resource_url() || ( $matched['expires_at'] ?? '' ) <= $now ) {
 			throw new \InvalidArgumentException( 'Authorization code has expired.' );
 		}
 
@@ -642,13 +559,13 @@ class Authorization {
 	 * Performs refresh token rotation and replay prevention under database lock.
 	 *
 	 * @param string      $refresh_token Plain-text refresh token.
-	 * @param string|null $client_id     Optional client ID to match.
+	 * @param string $client_id     Registered client ID.
 	 * @return array<string, mixed> New token pair response.
 	 *
 	 * @throws \InvalidArgumentException When the refresh token is invalid or expired.
 	 * @since 1.8.0
 	 */
-	public function refresh_token( string $refresh_token, ?string $client_id = null ): array {
+	public function refresh_token( string $refresh_token, string $client_id ): array {
 		$refresh_hash = hash( 'sha256', trim( $refresh_token ) );
 		$now          = gmdate( 'Y-m-d H:i:s' );
 		$result       = null;
@@ -657,13 +574,7 @@ class Authorization {
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_CONNECTIONS,
 			function ( ?string $raw ) use ( $refresh_hash, $client_id, $now, &$result, &$error_msg ): ?string {
-				$connections = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$connections = $decoded;
-					}
-				}
+				$connections = self::decode_records( $raw );
 
 				$matched_idx = -1;
 				foreach ( $connections as $idx => $conn ) {
@@ -688,12 +599,12 @@ class Authorization {
 					return $raw;
 				}
 
-				if ( ! empty( $conn['refresh_expires_at'] ) && $conn['refresh_expires_at'] <= $now ) {
+				if ( ( $conn['refresh_expires_at'] ?? '' ) <= $now ) {
 					$error_msg = 'Refresh token has expired.';
 					return $raw;
 				}
 
-				if ( null !== $client_id && ( $conn['client_id'] ?? '' ) !== $client_id ) {
+				if ( ( $conn['resource'] ?? null ) !== $this->resource_url() || ( $conn['client_id'] ?? '' ) !== $client_id ) {
 					$error_msg = 'Client ID does not match the grant.';
 					return $raw;
 				}
@@ -748,13 +659,7 @@ class Authorization {
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_CONNECTIONS,
 			static function ( ?string $raw ) use ( $token_hash, $now, &$found ): ?string {
-				$connections = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$connections = $decoded;
-					}
-				}
+				$connections = self::decode_records( $raw );
 
 				foreach ( $connections as $idx => $conn ) {
 					$match_access  = isset( $conn['token_hash'] ) && hash_equals( (string) $conn['token_hash'], $token_hash );
@@ -787,13 +692,7 @@ class Authorization {
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_CONNECTIONS,
 			static function ( ?string $raw ) use ( $connection_id, $now, &$found ): ?string {
-				$connections = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$connections = $decoded;
-					}
-				}
+				$connections = self::decode_records( $raw );
 
 				foreach ( $connections as $idx => $conn ) {
 					if ( ( $conn['id'] ?? '' ) === $connection_id && empty( $conn['revoked_at'] ) ) {
@@ -824,23 +723,11 @@ class Authorization {
 
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_CONNECTIONS,
-			static function ( ?string $raw ) use ( $now, &$revoked ): ?string {
-				$connections = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$connections = $decoded;
-					}
-				}
+			function ( ?string $raw ) use ( $now, &$revoked ): ?string {
+				$connections = self::decode_records( $raw );
 
 				foreach ( $connections as $idx => $conn ) {
-					$refresh_expiry = ! empty( $conn['refresh_expires_at'] )
-						? (string) $conn['refresh_expires_at']
-						: ( ! empty( $conn['expires_at'] ) ? (string) $conn['expires_at'] : null );
-
-					$is_active = empty( $conn['revoked_at'] ) && ( empty( $refresh_expiry ) || $refresh_expiry > $now );
-
-					if ( $is_active ) {
+					if ( 'active' === $this->connection_status( $conn, $now ) ) {
 						$connections[ $idx ]['revoked_at'] = $now;
 						++$revoked;
 					}
@@ -851,6 +738,22 @@ class Authorization {
 		);
 
 		return $revoked;
+	}
+
+	/**
+	 * Classify grants for the current resource, including those requiring reauthorization.
+	 *
+	 * @param array<string, mixed> $connection Stored grant.
+	 * @param string               $now        Current UTC timestamp.
+	 */
+	private function connection_status( array $connection, string $now ): string {
+		if ( ! empty( $connection['revoked_at'] ) ) {
+			return 'revoked';
+		}
+		if ( ( $connection['resource'] ?? null ) !== $this->resource_url() || ( $connection['refresh_expires_at'] ?? '' ) <= $now ) {
+			return 'expired';
+		}
+		return 'active';
 	}
 
 	/**
@@ -869,17 +772,7 @@ class Authorization {
 		foreach ( $connections as $conn ) {
 			$user = $this->users->get_user( (string) $conn['user_id'] );
 
-			$refresh_expiry = ! empty( $conn['refresh_expires_at'] )
-				? (string) $conn['refresh_expires_at']
-				: ( ! empty( $conn['expires_at'] ) ? (string) $conn['expires_at'] : null );
-
-			if ( ! empty( $conn['revoked_at'] ) ) {
-				$status = 'revoked';
-			} elseif ( ! empty( $refresh_expiry ) && $refresh_expiry <= $now ) {
-				$status = 'expired';
-			} else {
-				$status = 'active';
-			}
+			$status = $this->connection_status( $conn, $now );
 
 			$list[] = array(
 				'id'          => $conn['id'],
@@ -891,7 +784,7 @@ class Authorization {
 				'scopes'      => $conn['scopes'],
 				'createdAt'   => Date::to_iso( $conn['created_at'] ),
 				'lastUsedAt'  => ! empty( $conn['last_used_at'] ) ? Date::to_iso( $conn['last_used_at'] ) : null,
-				'expiresAt'   => ! empty( $refresh_expiry ) ? Date::to_iso( $refresh_expiry ) : null,
+				'expiresAt'   => ! empty( $conn['refresh_expires_at'] ) ? Date::to_iso( $conn['refresh_expires_at'] ) : null,
 				'revokedAt'   => ! empty( $conn['revoked_at'] ) ? Date::to_iso( $conn['revoked_at'] ) : null,
 				'status'      => $status,
 				'isActive'    => ( 'active' === $status ),
@@ -939,12 +832,12 @@ class Authorization {
 		$conn = $connections[ $matched_idx ];
 
 		// Check if grant was revoked.
-		if ( ! empty( $conn['revoked_at'] ) ) {
+		if ( ( $conn['resource'] ?? null ) !== $this->resource_url() || ! empty( $conn['revoked_at'] ) ) {
 			return null;
 		}
 
 		// Check token expiration.
-		if ( ! empty( $conn['expires_at'] ) && $conn['expires_at'] <= $now ) {
+		if ( ( $conn['expires_at'] ?? '' ) <= $now ) {
 			return null;
 		}
 
@@ -965,42 +858,20 @@ class Authorization {
 	}
 
 	/**
-	 * Determine whether an authenticated context has permission to execute a tool.
-	 *
-	 * Evaluates: feature_enabled ∩ grant_active ∩ token_scopes ∩ role_capability ∩ write_policy.
+	 * Return the reason a tool is unavailable to an authenticated client.
 	 *
 	 * @param array<string, mixed> $auth_context Authenticated context.
-	 * @param array<string, mixed> $tool_def     Tool definition from Registry.
-	 * @return bool True if permitted.
-	 * @since 1.8.0
+	 * @param array<string, mixed> $tool_def     Registered tool definition.
+	 * @return string|null A missing grant scope, a policy denial, or null when allowed.
 	 */
-	public function can_call_tool( array $auth_context, array $tool_def ): bool {
-		if ( ! $this->is_enabled() ) {
-			return false;
+	public function tool_denial_reason( array $auth_context, array $tool_def ): ?string {
+		if ( ! $this->is_enabled() || ( $tool_def['is_write'] && ! $this->is_write_enabled() ) ) {
+			return 'forbidden';
 		}
-
-		// If tool is a write tool, write mode must be enabled globally.
-		if ( ! empty( $tool_def['is_write'] ) && ! $this->is_write_enabled() ) {
-			return false;
+		if ( $tool_def['capability'] && ! $this->roles->has_capability( $auth_context['user'], $tool_def['capability'] ) ) {
+			return 'forbidden';
 		}
-
-		// Check OAuth scope.
-		if ( ! empty( $tool_def['scope'] ) ) {
-			$granted_scopes = $auth_context['scopes'] ?? array();
-			if ( ! in_array( $tool_def['scope'], $granted_scopes, true ) ) {
-				return false;
-			}
-		}
-
-		// Check user capability via role registry.
-		if ( ! empty( $tool_def['capability'] ) ) {
-			$user = $auth_context['user'] ?? array();
-			if ( ! $this->roles->has_capability( $user, $tool_def['capability'] ) ) {
-				return false;
-			}
-		}
-
-		return true;
+		return in_array( $tool_def['scope'], $auth_context['scopes'], true ) ? null : 'insufficient_scope';
 	}
 
 	/**
@@ -1015,7 +886,7 @@ class Authorization {
 		$hash       = hash( 'sha256', $verifier, true );
 		$calculated = rtrim( strtr( base64_encode( $hash ), '+/', '-_' ), '=' );
 
-		return hash_equals( $challenge, $calculated );
+		return 1 === preg_match( '/^[A-Za-z0-9._~-]{43,128}$/D', $verifier ) && hash_equals( $challenge, $calculated );
 	}
 
 	/**
@@ -1046,6 +917,7 @@ class Authorization {
 			'client_id'          => $client_id,
 			'client_name'        => $client_name,
 			'user_id'            => $user_id,
+			'resource'           => $this->resource_url(),
 			'token_hash'         => hash( 'sha256', $access_token ),
 			'refresh_token_hash' => hash( 'sha256', $refresh_token ),
 			'scopes'             => $scopes,
@@ -1059,13 +931,7 @@ class Authorization {
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_CONNECTIONS,
 			static function ( ?string $raw ) use ( $new_conn ): string {
-				$connections = array();
-				if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-					$decoded = json_decode( $raw, true );
-					if ( is_array( $decoded ) ) {
-						$connections = $decoded;
-					}
-				}
+				$connections   = self::decode_records( $raw );
 				$connections[] = $new_conn;
 				return (string) json_encode( array_values( $connections ) );
 			}
@@ -1087,16 +953,36 @@ class Authorization {
 	 * @since 1.8.0
 	 */
 	private function get_stored_connections(): array {
-		$raw = $this->settings->get_option( Constants::SETTING_MCP_CONNECTIONS );
+		return self::decode_records( $this->settings->get_option( Constants::SETTING_MCP_CONNECTIONS ) );
+	}
 
-		if ( is_string( $raw ) && '' !== trim( $raw ) ) {
-			$decoded = json_decode( $raw, true );
-			if ( is_array( $decoded ) ) {
-				return $decoded;
+	/**
+	 * Append a pending consent or code and prune expired entries under the same lock.
+	 *
+	 * @param string               $key   Settings key.
+	 * @param array<string, mixed> $entry New record.
+	 * @param string               $now   Current UTC timestamp.
+	 */
+	private function store_expiring_record( string $key, array $entry, string $now ): void {
+		$this->settings->update_option_with_lock(
+			$key,
+			static function ( ?string $raw ) use ( $entry, $now ): string {
+				$records   = array_filter( self::decode_records( $raw ), static fn( $item ) => ( $item['expires_at'] ?? '' ) > $now );
+				$records[] = $entry;
+				return (string) json_encode( array_values( $records ) );
 			}
-		}
+		);
+	}
 
-		return array();
+	/**
+	 * Read the list of OAuth records stored in one settings row.
+	 *
+	 * @param string|null $raw Stored JSON.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function decode_records( ?string $raw ): array {
+		$records = json_decode( $raw ?? '', true );
+		return is_array( $records ) ? array_values( array_filter( $records, 'is_array' ) ) : array();
 	}
 
 	/**
@@ -1122,16 +1008,8 @@ class Authorization {
 		$this->settings->update_option_with_lock(
 			Constants::SETTING_MCP_CONNECTIONS,
 			static function ( ?string $raw ) use ( $connection_id, $timestamp ): ?string {
-				if ( ! is_string( $raw ) || '' === trim( $raw ) ) {
-					return $raw;
-				}
-
-				$connections = json_decode( $raw, true );
-				if ( ! is_array( $connections ) ) {
-					return $raw;
-				}
-
-				$changed = false;
+				$connections = self::decode_records( $raw );
+				$changed     = false;
 				foreach ( $connections as $idx => $conn ) {
 					if ( is_array( $conn ) && isset( $conn['id'] ) && $conn['id'] === $connection_id ) {
 						// Do not touch revoked connection grants.

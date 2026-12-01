@@ -26,6 +26,7 @@ import { cn, formatCount } from "@/shared/formatting";
 
 import type { SidebarProps } from "../types";
 import { SidebarToggle } from "./SidebarToggle";
+import { useSidebarCollapseMotion } from "./useSidebarCollapseMotion";
 
 const getSectionToggleClassName = (isActive: boolean): string =>
 	cn(
@@ -152,37 +153,39 @@ function SidebarSection({
 					className={getSectionCaretClassName(isOpen)}
 				/>
 			</button>
-			<div className={getSubmenuClassName(isOpen)} inert={!isOpen}>
-				<div className="dashboard-sidebar-submenu-list">
-					{children.map((child) => (
-						<Link
-							key={child.href}
-							to={child.href}
-							aria-current={
-								child === activeChild ? "page" : undefined
-							}
-							data-sidebar-indicator-target={
-								child === activeChild && !isRail && isOpen
-									? ""
-									: undefined
-							}
-							className={getSubmenuLinkClassName(
-								child === activeChild
-							)}
-							onClick={() => {
-								if (isRail) onOpenChange(false);
-								onNavigate();
-							}}
-							onKeyDown={(event) => {
-								if (event.key !== "Escape") return;
-								event.preventDefault();
-								onOpenChange(false);
-								toggleRef.current?.focus();
-							}}
-						>
-							{child.name}
-						</Link>
-					))}
+			<div className="dashboard-sidebar-submenu-slot">
+				<div className={getSubmenuClassName(isOpen)} inert={!isOpen}>
+					<div className="dashboard-sidebar-submenu-list">
+						{children.map((child) => (
+							<Link
+								key={child.href}
+								to={child.href}
+								aria-current={
+									child === activeChild ? "page" : undefined
+								}
+								data-sidebar-indicator-target={
+									child === activeChild && !isRail && isOpen
+										? ""
+										: undefined
+								}
+								className={getSubmenuLinkClassName(
+									child === activeChild
+								)}
+								onClick={() => {
+									if (isRail) onOpenChange(false);
+									onNavigate();
+								}}
+								onKeyDown={(event) => {
+									if (event.key !== "Escape") return;
+									event.preventDefault();
+									onOpenChange(false);
+									toggleRef.current?.focus();
+								}}
+							>
+								{child.name}
+							</Link>
+						))}
+					</div>
 				</div>
 			</div>
 		</div>
@@ -240,11 +243,21 @@ export const Sidebar = ({
 	const mobileIndicator = useRef<HTMLSpanElement>(null);
 	const navigationTrack = isDesktop ? desktopTrack : mobileTrack;
 	const activeIndicator = isDesktop ? desktopIndicator : mobileIndicator;
-	useActiveIndicator(navigationTrack, activeIndicator, {
-		duration: 0.26,
-		enabled: isDesktop || isMobileOpen,
-		selector: "[data-sidebar-indicator-target]",
-	});
+	const indicatorPosition = useActiveIndicator(
+		navigationTrack,
+		activeIndicator,
+		{
+			duration: 0.26,
+			enabled: isDesktop || isMobileOpen,
+			selector: "[data-sidebar-indicator-target]",
+		}
+	);
+
+	const prepareSidebarMotion = useSidebarCollapseMotion(
+		navigationTrack,
+		isRail,
+		indicatorPosition
+	);
 
 	// Close when clicking anywhere outside the about panel
 	useEffect(() => {
@@ -280,7 +293,10 @@ export const Sidebar = ({
 					<SidebarToggle
 						collapsed={isCollapsed}
 						isRtl={isRtl}
-						onToggle={onToggleCollapse}
+						onToggle={() => {
+							prepareSidebarMotion();
+							onToggleCollapse();
+						}}
 					/>
 				)}
 				<button
@@ -314,7 +330,7 @@ export const Sidebar = ({
 										className="dashboard-sidebar-group-label"
 										aria-hidden="true"
 									>
-										{group.name}
+										<span>{group.name}</span>
 									</p>
 								)}
 								{group.items.map((item) => {

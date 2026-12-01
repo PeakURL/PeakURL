@@ -36,7 +36,7 @@ class Registry {
 		$tools = array(
 			'whoami'             => array(
 				'name'        => 'whoami',
-				'description' => 'Get the authenticated PeakURL user identity, role, and granted capabilities.',
+				'description' => 'Get the authenticated PeakURL user identity, role, and granted OAuth scopes.',
 				'inputSchema' => array(
 					'type'                 => 'object',
 					'properties'           => (object) array(),
@@ -57,25 +57,21 @@ class Registry {
 							'type'        => 'string',
 							'description' => 'Optional search query matching title, alias, or destination URL.',
 						),
-						'tag'    => array(
-							'type'        => 'string',
-							'description' => 'Optional tag to filter links.',
-						),
 						'limit'  => array(
 							'type'        => 'integer',
 							'minimum'     => 1,
 							'maximum'     => 100,
 							'description' => 'Number of links to return (1-100, default 20).',
 						),
-						'offset' => array(
+						'page'   => array(
 							'type'        => 'integer',
-							'minimum'     => 0,
-							'description' => 'Pagination offset (default 0).',
+							'minimum'     => 1,
+							'description' => 'Page number (default 1).',
 						),
 						'sort'   => array(
 							'type'        => 'string',
-							'enum'        => array( 'created_at', 'clicks', 'title' ),
-							'description' => 'Sort field: created_at, clicks, or title (default created_at).',
+							'enum'        => array( 'createdAt', 'clicks', 'title' ),
+							'description' => 'Sort field: createdAt, clicks, or title (default createdAt).',
 						),
 						'order'  => array(
 							'type'        => 'string',
@@ -192,8 +188,8 @@ class Registry {
 					'required'             => array(),
 					'additionalProperties' => false,
 				),
-				'scope'       => Constants::SCOPE_LINKS_READ,
-				'capability'  => 'view_links',
+				'scope'       => Constants::SCOPE_ANALYTICS_READ,
+				'capability'  => 'view_analytics',
 				'is_write'    => false,
 			),
 		);

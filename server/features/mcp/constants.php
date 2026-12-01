@@ -31,12 +31,11 @@ class Constants {
 	private function __construct() {}
 
 	/** Standard Model Context Protocol (MCP) Streamable HTTP version. */
-	public const string PROTOCOL_VERSION = '2025-03-26';
+	public const string PROTOCOL_VERSION = '2025-11-25';
 
-	/** List of supported protocol versions. */
-	public const array SUPPORTED_PROTOCOL_VERSIONS = array(
-		self::PROTOCOL_VERSION,
-	);
+	/** Well-known URI prefixes for OAuth resource and issuer discovery. */
+	public const string RESOURCE_METADATA_PATH = '/.well-known/oauth-protected-resource';
+	public const string ISSUER_METADATA_PATH   = '/.well-known/oauth-authorization-server';
 
 	/** Standard JSON-RPC 2.0 error codes. */
 	public const int JSONRPC_PARSE_ERROR      = -32700;
@@ -82,7 +81,7 @@ class Constants {
 	/** Settings key storing MCP write tools enabled flag. */
 	public const string SETTING_MCP_WRITE_ENABLED = 'mcp_write_enabled';
 
-	/** Settings key storing JSON array of allowed redirect URIs. */
+	/** Settings key storing OAuth client IDs and their exact redirect URIs. */
 	public const string SETTING_MCP_ALLOWED_REDIRECT_URIS = 'mcp_allowed_redirect_uris';
 
 	/** Settings key storing persisted active MCP client grants / connections. */
@@ -97,11 +96,15 @@ class Constants {
 	/** Server display name reported during protocol handshake. */
 	public const string SERVER_NAME = 'PeakURL MCP Server';
 
-	/** Default allowed redirect URIs for well-known MCP clients. */
-	public const array DEFAULT_ALLOWED_REDIRECT_URIS = array(
-		'https://chatgpt.com/connector_platform_oauth_redirect',
-		'https://claude.ai/api/mcp/oauth/callback',
-		'http://localhost/callback',
-		'http://127.0.0.1/callback',
+	/** Default public OAuth client registrations for cloud connectors. */
+	public const array DEFAULT_CLIENTS = array(
+		array(
+			'clientId'    => 'chatgpt',
+			'redirectUri' => 'https://chatgpt.com/connector_platform_oauth_redirect',
+		),
+		array(
+			'clientId'    => 'claude',
+			'redirectUri' => 'https://claude.ai/api/mcp/auth_callback',
+		),
 	);
 }

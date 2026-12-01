@@ -42,6 +42,7 @@ use PeakURL\Features\Links\Service as LinksService;
 use PeakURL\Features\Links\Validator as LinksValidator;
 use PeakURL\Features\Mcp\Authorization as McpAuthorization;
 use PeakURL\Features\Mcp\Controller as McpController;
+use PeakURL\Features\Mcp\Constants as McpConstants;
 use PeakURL\Features\Mcp\Service as McpService;
 use PeakURL\Features\Roles\Controller as RolesController;
 use PeakURL\Features\Roles\Service as RolesService;
@@ -458,7 +459,7 @@ class Application {
 	private function format_public_error_response( array $response, Request $request ): array {
 		// Browser-facing failures share the public status layout; API contracts stay JSON.
 		$status = (int) ( $response['status'] ?? 200 );
-		$is_api = preg_match( '#^/api(?:/|$)#', $request->get_path() );
+		$is_api = Request::is_api_path( $request->get_path() );
 		if ( ! $is_api && $status >= 400 && is_array( $response['body'] ?? null ) ) {
 			$debug               = 'development' === ( $this->config[ Constants::ENV ] ?? 'production' )
 				|| ! empty( $this->config[ Constants::DEBUG ] );
@@ -911,14 +912,17 @@ class Application {
 	 * @since 1.8.0
 	 */
 	private function register_mcp_routes( McpController $mcp ): void {
+		// Both well-known prefixes precede the installation path, even for nested mounts.
+		$mount = rtrim( (string) parse_url( (string) ( $this->config[ Constants::SITE_URL ] ?? '' ), PHP_URL_PATH ), '/' );
+
 		// Public protocol and OAuth discovery / token endpoints (no API prefix).
 		$this->add_routes(
 			array(
-				array( 'post', '/mcp', array( $mcp, 'handle_mcp' ) ),
-				array( 'get', '/mcp', array( $mcp, 'handle_mcp_get' ) ),
-				array( 'get', '/.well-known/oauth-protected-resource/mcp', array( $mcp, 'oauth_protected_resource_metadata' ) ),
-				array( 'get', '/.well-known/oauth-protected-resource', array( $mcp, 'oauth_protected_resource_metadata' ) ),
-				array( 'get', '/.well-known/oauth-authorization-server', array( $mcp, 'oauth_authorization_server_metadata' ) ),
+				array( 'post', Constants::MCP_PATH, array( $mcp, 'handle_mcp' ) ),
+				array( 'get', Constants::MCP_PATH, array( $mcp, 'handle_mcp_get' ) ),
+				array( 'get', McpConstants::RESOURCE_METADATA_PATH . $mount . Constants::MCP_PATH, array( $mcp, 'oauth_protected_resource_metadata' ) ),
+				array( 'get', McpConstants::RESOURCE_METADATA_PATH, array( $mcp, 'oauth_protected_resource_metadata' ) ),
+				array( 'get', McpConstants::ISSUER_METADATA_PATH . $mount, array( $mcp, 'oauth_authorization_server_metadata' ) ),
 				array( 'get', '/oauth/authorize', array( $mcp, 'oauth_authorize' ) ),
 				array( 'post', '/oauth/authorize', array( $mcp, 'oauth_authorize_submit' ) ),
 				array( 'post', '/oauth/token', array( $mcp, 'oauth_token' ) ),

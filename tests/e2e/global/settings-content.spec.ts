@@ -14,6 +14,7 @@ test.beforeEach(async ({ page }) => {
 			manage_updates: true,
 			manage_api_keys: true,
 			manage_integrations: true,
+			manage_mcp: true,
 			manage_performance: true,
 			manage_mail_delivery: true,
 			manage_location_data: true,
@@ -969,4 +970,48 @@ test("SMTP preserves required-field validation, dirty-state protection, and a si
 	await expect(save).toHaveCount(0);
 	await expect(host).toHaveValue("relay.example.com");
 	expect(saves).toBe(1);
+});
+
+test("adding an MCP client waits for existing callbacks and preserves them", async ({
+	page,
+}) => {
+	const original = {
+		clientId: "claude",
+		redirectUri: "https://claude.ai/api/mcp/auth_callback",
+	};
+	const custom = {
+		clientId: "local",
+		redirectUri: "http://localhost:8765/callback",
+	};
+	const ready = Promise.withResolvers<void>();
+	let registeredClients = [original];
+	await page.route("**/api/v1/system/mcp/settings", async (route) => {
+		if (route.request().method() === "PUT") {
+			registeredClients = route
+				.request()
+				.postDataJSON().registeredClients;
+		}
+		await ready.promise;
+		await route.fulfill({
+			json: { data: { enabled: true, registeredClients } },
+		});
+	});
+	await page.goto("/dashboard/settings/mcp", { waitUntil: "commit" });
+	await page
+		.getByRole("textbox", { name: "OAuth client ID" })
+		.fill(custom.clientId);
+	await page
+		.getByRole("textbox", { name: "New redirect URI" })
+		.fill(custom.redirectUri);
+	const add = page.getByRole("button", { name: "Add URI" });
+	try {
+		await expect(add).toBeDisabled();
+	} finally {
+		ready.resolve();
+	}
+	await add.click();
+	await expect(
+		page.getByText(custom.redirectUri, { exact: true })
+	).toBeVisible();
+	expect(registeredClients).toEqual([original, custom]);
 });

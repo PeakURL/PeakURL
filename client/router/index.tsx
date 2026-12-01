@@ -49,6 +49,14 @@ function RouteEffects() {
 	return null;
 }
 
+function OAuthConsentRoute() {
+	useEffect(() => {
+		window.location.reload();
+	}, []);
+
+	return null;
+}
+
 function AppLayoutRoute() {
 	return (
 		<AppLayout>
@@ -152,6 +160,10 @@ function AppRouter() {
 					element={<Navigate replace to="/dashboard" />}
 				/>
 				<Route path="/login" element={<LoginPage />} />
+				<Route
+					path="/oauth/authorize"
+					element={<OAuthConsentRoute />}
+				/>
 				<Route
 					path="/forgot-password"
 					element={<ForgotPasswordPage />}

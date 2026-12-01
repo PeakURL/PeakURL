@@ -111,7 +111,7 @@ class Controller extends BaseController {
 	/**
 	 * Handle GET requests to /mcp.
 	 *
-	 * In conformance with the MCP Streamable HTTP specification (2025-03-26),
+	 * In conformance with the MCP Streamable HTTP specification,
 	 * a GET request to the protocol endpoint must return HTTP 405 Method Not Allowed
 	 * with an Allow header when server-to-client streaming is not supported.
 	 *
@@ -142,7 +142,7 @@ class Controller extends BaseController {
 	/**
 	 * RFC 9728 Protected Resource Metadata endpoint.
 	 *
-	 * Served at /.well-known/oauth-protected-resource/mcp and /.well-known/oauth-protected-resource.
+	 * The resource-specific discovery URL includes the complete path to /mcp.
 	 *
 	 * @param Request $request Incoming HTTP request.
 	 * @return array<string, mixed> Structured response.
@@ -152,11 +152,11 @@ class Controller extends BaseController {
 		$site_url = rtrim( (string) ( $this->config[ CoreConstants::SITE_URL ] ?? '' ), '/' );
 
 		$metadata = array(
-			'resource'                 => $site_url . CoreConstants::MCP_PATH,
+			'resource'                 => $this->authorization->resource_url(),
 			'authorization_servers'    => array( $site_url ),
-			'scopes_supported'         => Constants::ALL_SCOPES,
+			'scopes_supported'         => $this->authorization->supported_scopes(),
 			'bearer_methods_supported' => array( 'header' ),
-			'resource_documentation'   => 'https://peakurl.org/docs',
+			'resource_documentation'   => 'https://peakurl.org/docs/mcp',
 		);
 
 		return JsonResponse::raw( $metadata, 200 );
@@ -165,7 +165,7 @@ class Controller extends BaseController {
 	/**
 	 * RFC 8414 Authorization Server Metadata endpoint.
 	 *
-	 * Served at /.well-known/oauth-authorization-server.
+	 * The discovery URL includes the issuer path when PeakURL occupies a subdirectory.
 	 *
 	 * @param Request $request Incoming HTTP request.
 	 * @return array<string, mixed> Structured response.
@@ -176,6 +176,7 @@ class Controller extends BaseController {
 
 		$metadata = array(
 			'issuer'                                => $site_url,
+			'authorization_response_iss_parameter_supported' => true,
 			'authorization_endpoint'                => $site_url . '/oauth/authorize',
 			'token_endpoint'                        => $site_url . '/oauth/token',
 			'revocation_endpoint'                   => $site_url . '/oauth/revoke',
@@ -183,7 +184,7 @@ class Controller extends BaseController {
 			'grant_types_supported'                 => array( 'authorization_code', 'refresh_token' ),
 			'code_challenge_methods_supported'      => array( 'S256' ),
 			'token_endpoint_auth_methods_supported' => array( 'none' ),
-			'scopes_supported'                      => Constants::ALL_SCOPES,
+			'scopes_supported'                      => $this->authorization->supported_scopes(),
 		);
 
 		return JsonResponse::raw( $metadata, 200 );
@@ -221,15 +222,19 @@ class Controller extends BaseController {
 			return JsonResponse::error( __( 'client_id is required.', 'peakurl' ), 400 );
 		}
 
-		if ( ! $this->authorization->validate_redirect_uri( $redirect_uri ) ) {
+		if ( ! $this->authorization->validate_redirect_uri( $client_id, $redirect_uri ) ) {
 			return JsonResponse::error( __( 'The requested redirect_uri is not allowed.', 'peakurl' ), 400 );
+		}
+
+		if ( $request->get_query_param( 'resource', $this->authorization->resource_url() ) !== $this->authorization->resource_url() ) {
+			return JsonResponse::raw( array( 'error' => 'invalid_target' ), 400 );
 		}
 
 		// Verify user session.
 		$user = $this->auth_service->current_user( $request );
 		if ( ! $user ) {
 			$site_url     = rtrim( (string) ( $this->config[ CoreConstants::SITE_URL ] ?? '' ), '/' );
-			$login_target = $site_url . '/login?redirect=' . rawurlencode( $request->get_path() . '?' . ( $_SERVER['QUERY_STRING'] ?? '' ) );
+			$login_target = $site_url . '/login?redirect=' . rawurlencode( $request->get_path() . '?' . $request->get_server_param( 'QUERY_STRING', '' ) );
 
 			return JsonResponse::redirect( $login_target );
 		}
@@ -237,6 +242,10 @@ class Controller extends BaseController {
 		$requested_scopes = array_values( array_filter( explode( ' ', $scope ) ) );
 		if ( empty( $requested_scopes ) ) {
 			$requested_scopes = Constants::DEFAULT_SCOPES;
+		}
+
+		if ( array_diff( $requested_scopes, $this->authorization->supported_scopes() ) ) {
+			return JsonResponse::raw( array( 'error' => 'invalid_scope' ), 400 );
 		}
 
 		try {
@@ -283,7 +292,7 @@ class Controller extends BaseController {
 
 		$transaction_id = trim( (string) $request->get_body_param( 'transaction_id', '' ) );
 		$csrf_token     = trim( (string) $request->get_body_param( 'csrf_token', '' ) );
-		$action         = (string) $request->get_body_param( 'action', 'approve' );
+		$action         = (string) $request->get_body_param( 'action', '' );
 
 		try {
 			$tx = $this->authorization->consume_authorization_transaction(
@@ -298,39 +307,31 @@ class Controller extends BaseController {
 		$redirect_uri = (string) ( $tx['redirect_uri'] ?? '' );
 		$state        = (string) ( $tx['state'] ?? '' );
 
-		if ( 'deny' === $action ) {
-			$deny_url = $redirect_uri . ( str_contains( $redirect_uri, '?' ) ? '&' : '?' ) .
-				'error=access_denied&error_description=' . rawurlencode( 'User denied the authorization request.' );
-
-			if ( '' !== $state ) {
-				$deny_url .= '&state=' . rawurlencode( $state );
+		if ( 'approve' === $action ) {
+			try {
+				$params = array(
+					'code' => $this->authorization->create_authorization_code(
+						(string) $tx['user_id'],
+						(string) $tx['client_id'],
+						$redirect_uri,
+						(string) $tx['code_challenge'],
+						(string) $tx['code_challenge_method'],
+						$tx['scopes']
+					),
+				);
+			} catch ( \InvalidArgumentException $e ) {
+				return JsonResponse::error( $e->getMessage(), 400 );
 			}
-
-			return JsonResponse::redirect( $deny_url );
+		} else {
+			$params = array( 'error' => 'access_denied' );
 		}
 
-		try {
-			$code = $this->authorization->create_authorization_code(
-				(string) $tx['user_id'],
-				(string) $tx['client_id'],
-				$redirect_uri,
-				(string) $tx['code_challenge'],
-				(string) $tx['code_challenge_method'],
-				(array) ( $tx['scopes'] ?? array() ),
-				(string) $tx['client_id']
-			);
-
-			$redirect_target = $redirect_uri . ( str_contains( $redirect_uri, '?' ) ? '&' : '?' ) .
-				'code=' . rawurlencode( $code );
-
-			if ( '' !== $state ) {
-				$redirect_target .= '&state=' . rawurlencode( $state );
-			}
-
-			return JsonResponse::redirect( $redirect_target );
-		} catch ( \InvalidArgumentException $e ) {
-			return JsonResponse::error( $e->getMessage(), 400 );
+		$params['iss'] = rtrim( (string) $this->config[ CoreConstants::SITE_URL ], '/' );
+		if ( '' !== $state ) {
+			$params['state'] = $state;
 		}
+
+		return JsonResponse::redirect( $redirect_uri . ( str_contains( $redirect_uri, '?' ) ? '&' : '?' ) . http_build_query( $params, '', '&', PHP_QUERY_RFC3986 ) );
 	}
 
 	/**
@@ -351,62 +352,47 @@ class Controller extends BaseController {
 			);
 		}
 
-		$grant_type = (string) $request->get_body_param( 'grant_type', '' );
-
-		if ( 'authorization_code' === $grant_type ) {
-			$code          = (string) $request->get_body_param( 'code', '' );
-			$code_verifier = (string) $request->get_body_param( 'code_verifier', '' );
-			$redirect_uri  = (string) $request->get_body_param( 'redirect_uri', '' );
-			$client_id     = (string) $request->get_body_param( 'client_id', '' );
-
-			try {
-				$tokens = $this->authorization->exchange_authorization_code(
-					$code,
-					$code_verifier,
-					$redirect_uri,
-					$client_id
-				);
-
-				return JsonResponse::raw( $tokens, 200 );
-			} catch ( \InvalidArgumentException $e ) {
-				return JsonResponse::raw(
-					array(
-						'error'             => 'invalid_grant',
-						'error_description' => $e->getMessage(),
-					),
-					400
-				);
-			}
+		if ( $request->get_body_param( 'resource', $this->authorization->resource_url() ) !== $this->authorization->resource_url() ) {
+			return JsonResponse::raw( array( 'error' => 'invalid_target' ), 400 );
 		}
 
-		if ( 'refresh_token' === $grant_type ) {
-			$refresh_token = (string) $request->get_body_param( 'refresh_token', '' );
-			$client_id     = (string) $request->get_body_param( 'client_id', '' );
+		$grant_type = (string) $request->get_body_param( 'grant_type', '' );
 
-			try {
-				$tokens = $this->authorization->refresh_token(
-					$refresh_token,
-					'' !== $client_id ? $client_id : null
-				);
+		$client_id = (string) $request->get_body_param( 'client_id', '' );
 
-				return JsonResponse::raw( $tokens, 200 );
-			} catch ( \InvalidArgumentException $e ) {
-				return JsonResponse::raw(
-					array(
-						'error'             => 'invalid_grant',
-						'error_description' => $e->getMessage(),
-					),
-					400
-				);
+		try {
+			switch ( $grant_type ) {
+				case 'authorization_code':
+					$tokens = $this->authorization->exchange_authorization_code(
+						(string) $request->get_body_param( 'code', '' ),
+						(string) $request->get_body_param( 'code_verifier', '' ),
+						(string) $request->get_body_param( 'redirect_uri', '' ),
+						$client_id
+					);
+					break;
+				case 'refresh_token':
+					$tokens = $this->authorization->refresh_token( (string) $request->get_body_param( 'refresh_token', '' ), $client_id );
+					break;
+				default:
+					return JsonResponse::raw( array( 'error' => 'unsupported_grant_type' ), 400 );
 			}
+		} catch ( \InvalidArgumentException $e ) {
+			return JsonResponse::raw(
+				array(
+					'error'             => 'invalid_grant',
+					'error_description' => $e->getMessage(),
+				),
+				400
+			);
 		}
 
 		return JsonResponse::raw(
+			$tokens,
+			200,
 			array(
-				'error'             => 'unsupported_grant_type',
-				'error_description' => sprintf( 'Grant type "%s" is not supported.', $grant_type ),
-			),
-			400
+				'Cache-Control' => 'no-store',
+				'Pragma'        => 'no-cache',
+			)
 		);
 	}
 
@@ -447,16 +433,14 @@ class Controller extends BaseController {
 	public function get_settings( Request $request ): array {
 		$this->require_mcp_management( $request );
 
-		$site_url = rtrim( (string) ( $this->config[ CoreConstants::SITE_URL ] ?? '' ), '/' );
-
 		$data = array(
-			'enabled'             => $this->authorization->is_enabled(),
-			'writeEnabled'        => $this->authorization->is_write_enabled(),
-			'endpoint'            => $site_url . CoreConstants::MCP_PATH,
-			'protocolVersion'     => Constants::PROTOCOL_VERSION,
-			'allowedRedirectUris' => $this->authorization->get_allowed_redirect_uris(),
-			'supportedScopes'     => Constants::ALL_SCOPES,
-			'isHttps'             => str_starts_with( $site_url, 'https://' ),
+			'enabled'           => $this->authorization->is_enabled(),
+			'writeEnabled'      => $this->authorization->is_write_enabled(),
+			'endpoint'          => $this->authorization->resource_url(),
+			'protocolVersion'   => Constants::PROTOCOL_VERSION,
+			'registeredClients' => $this->authorization->registered_clients(),
+			'supportedScopes'   => $this->authorization->supported_scopes(),
+			'isHttps'           => str_starts_with( $this->authorization->resource_url(), 'https://' ),
 		);
 
 		return JsonResponse::success( $data, __( 'MCP settings retrieved.', 'peakurl' ) );
@@ -474,9 +458,9 @@ class Controller extends BaseController {
 
 		$body = $request->get_body_params();
 
-		$new_enabled               = null;
-		$new_write_enabled         = null;
-		$new_allowed_redirect_uris = null;
+		$new_enabled       = null;
+		$new_write_enabled = null;
+		$clients           = null;
 
 		// 1. Validate enabled if supplied.
 		if ( array_key_exists( 'enabled', $body ) ) {
@@ -500,47 +484,32 @@ class Controller extends BaseController {
 			$new_write_enabled = $body['writeEnabled'];
 		}
 
-		// 3. Validate allowedRedirectUris if supplied.
-		if ( array_key_exists( 'allowedRedirectUris', $body ) ) {
-			$uris = $body['allowedRedirectUris'];
-			if ( ! is_array( $uris ) ) {
-				return JsonResponse::error(
-					__( 'The "allowedRedirectUris" setting must be an array of URL strings.', 'peakurl' ),
-					400
-				);
+		if ( array_key_exists( 'registeredClients', $body ) ) {
+			if ( ! is_array( $body['registeredClients'] ) || ! array_is_list( $body['registeredClients'] ) ) {
+				return JsonResponse::error( __( 'Expected a list of OAuth clients.', 'peakurl' ), 400 );
 			}
 
-			if ( ! empty( $uris ) && array_keys( $uris ) !== range( 0, count( $uris ) - 1 ) ) {
-				return JsonResponse::error(
-					__( 'The "allowedRedirectUris" setting must be a sequential list of URL strings.', 'peakurl' ),
-					400
-				);
-			}
-
-			$clean_uris = array();
-			foreach ( $uris as $uri ) {
-				if ( ! is_string( $uri ) ) {
-					return JsonResponse::error(
-						__( 'Each redirect URI must be a URL string.', 'peakurl' ),
-						400
-					);
+			$clients = array();
+			foreach ( $body['registeredClients'] as $client ) {
+				$id  = $client['clientId'] ?? null;
+				$uri = $client['redirectUri'] ?? null;
+				if ( ! is_string( $id ) || '' === trim( $id ) || ! is_string( $uri ) ) {
+					return JsonResponse::error( __( 'Each OAuth registration needs a client ID and a callback URL.', 'peakurl' ), 400 );
 				}
-
-				$err = null;
-				if ( ! $this->authorization->validate_redirect_uri_structure( $uri, $err ) ) {
-					return JsonResponse::error(
-						$err ?? __( 'Invalid redirect URI.', 'peakurl' ),
-						400
-					);
+				$error = null;
+				if ( ! $this->authorization->validate_redirect_uri_structure( $uri, $error ) ) {
+					return JsonResponse::error( $error, 400 );
 				}
-
-				$clean_uris[] = trim( $uri );
+				$registration = array(
+					'clientId'    => trim( $id ),
+					'redirectUri' => trim( $uri ),
+				);
+				if ( ! in_array( $registration, $clients, true ) ) {
+					$clients[] = $registration;
+				}
 			}
-
-			$new_allowed_redirect_uris = array_values( array_unique( $clean_uris ) );
 		}
 
-		// 4. All validations passed; persist updates atomically.
 		try {
 			if ( null !== $new_enabled ) {
 				$this->authorization->set_enabled( $new_enabled );
@@ -550,8 +519,8 @@ class Controller extends BaseController {
 				$this->authorization->set_write_enabled( $new_write_enabled );
 			}
 
-			if ( null !== $new_allowed_redirect_uris ) {
-				$this->authorization->set_allowed_redirect_uris( $new_allowed_redirect_uris );
+			if ( null !== $clients ) {
+				$this->authorization->set_registered_clients( $clients );
 			}
 		} catch ( \Throwable $e ) {
 			return JsonResponse::error(

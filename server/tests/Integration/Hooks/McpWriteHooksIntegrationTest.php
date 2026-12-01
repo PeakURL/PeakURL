@@ -263,7 +263,7 @@ class McpWriteHooksIntegrationTest extends TestCase {
 
 		$code = $this->mcp_authorization->create_authorization_code(
 			(string) $this->admin_user['id'],
-			'hook-test-bot',
+			'chatgpt',
 			self::TEST_REDIRECT_URI,
 			$code_challenge,
 			'S256',
@@ -277,7 +277,7 @@ class McpWriteHooksIntegrationTest extends TestCase {
 			array(
 				'grant_type'    => 'authorization_code',
 				'code'          => $code,
-				'client_id'     => 'hook-test-bot',
+				'client_id'     => 'chatgpt',
 				'redirect_uri'  => self::TEST_REDIRECT_URI,
 				'code_verifier' => $code_verifier,
 			)

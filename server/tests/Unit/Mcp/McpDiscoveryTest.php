@@ -121,7 +121,7 @@ class McpDiscoveryTest extends TestCase {
 		$this->assertSame( 200, $response['status'] );
 		$this->assertSame( 'https://peakurl.dev/mcp', $response['body']['resource'] );
 		$this->assertSame( array( 'https://peakurl.dev' ), $response['body']['authorization_servers'] );
-		$this->assertSame( Constants::ALL_SCOPES, $response['body']['scopes_supported'] );
+		$this->assertSame( Constants::DEFAULT_SCOPES, $response['body']['scopes_supported'] );
 	}
 
 	public function test_authorization_server_metadata_rfc8414(): void {
@@ -163,7 +163,10 @@ class McpDiscoveryTest extends TestCase {
 		$this->assertStringContainsString( 'chatgpt', $response['body'] );
 	}
 
-	public function test_oauth_authorize_submit_generates_code_and_redirects(): void {
+	#[\PHPUnit\Framework\Attributes\TestWith( array( 'approve', 'code' ) )]
+	#[\PHPUnit\Framework\Attributes\TestWith( array( 'deny', 'error' ) )]
+	#[\PHPUnit\Framework\Attributes\TestWith( array( 'unexpected', 'error' ) )]
+	public function test_consent_redirects_with_client_state_and_issuer( string $action, string $result ): void {
 		$this->auth->set_enabled( true );
 
 		$authorize_request = new Request(
@@ -195,7 +198,7 @@ class McpDiscoveryTest extends TestCase {
 			'/oauth/authorize',
 			array(),
 			array(
-				'action'         => 'approve',
+				'action'         => $action,
 				'transaction_id' => $tx_match[1],
 				'csrf_token'     => $csrf_match[1],
 			)
@@ -205,8 +208,23 @@ class McpDiscoveryTest extends TestCase {
 
 		$this->assertSame( 302, $response['status'] );
 		$location = $response['headers']['Location'];
-		$this->assertStringStartsWith( 'https://chatgpt.com/connector_platform_oauth_redirect?code=', $location );
+		$this->assertStringStartsWith( 'https://chatgpt.com/connector_platform_oauth_redirect?', $location );
+		parse_str( parse_url( $location, PHP_URL_QUERY ), $params );
+		$this->assertNotEmpty( $params[ $result ] );
+		if ( 'approve' !== $action ) {
+			$this->assertSame( 'access_denied', $params['error'] );
+			$this->assertArrayNotHasKey( 'code', $params );
+		}
 		$this->assertStringContainsString( 'state=state123', $location );
+		$this->assertStringContainsString( 'iss=https%3A%2F%2Fpeakurl.dev', $location );
+	}
+
+	public function test_token_endpoint_rejects_a_different_resource(): void {
+		$this->auth->set_enabled( true );
+		$request  = new Request( 'POST', '/oauth/token', array(), array( 'resource' => 'https://elsewhere.example/mcp' ) );
+		$response = $this->controller->oauth_token( $request );
+		$this->assertSame( 400, $response['status'] );
+		$this->assertSame( 'invalid_target', $response['body']['error'] );
 	}
 
 	public function test_oauth_endpoints_return_503_when_disabled(): void {
@@ -233,7 +251,7 @@ class McpDiscoveryTest extends TestCase {
 
 		$this->assertSame( 405, $response['status'] );
 		$this->assertSame( 'POST, OPTIONS', $response['headers']['Allow'] );
-		$this->assertSame( '2025-03-26', $response['headers']['MCP-Protocol-Version'] );
+		$this->assertSame( Constants::PROTOCOL_VERSION, $response['headers']['MCP-Protocol-Version'] );
 		$this->assertSame( 'method_not_allowed', $response['body']['error'] );
 	}
 
@@ -244,7 +262,7 @@ class McpDiscoveryTest extends TestCase {
 		$this->assertSame( 200, $response['status'] );
 		$this->assertFalse( $response['body']['data']['enabled'] );
 		$this->assertFalse( $response['body']['data']['writeEnabled'] );
-		$this->assertSame( '2025-03-26', $response['body']['data']['protocolVersion'] );
+		$this->assertSame( Constants::PROTOCOL_VERSION, $response['body']['data']['protocolVersion'] );
 		$this->assertSame( 'https://peakurl.dev/mcp', $response['body']['data']['endpoint'] );
 
 		// Update settings.
@@ -385,11 +403,11 @@ class McpDiscoveryTest extends TestCase {
 		$this->assertTrue( $res['body']['data']['enabled'] );
 
 		// Create a connection to revoke.
-		$verifier  = 'verifier_delegation_test_12345';
+		$verifier  = bin2hex( random_bytes( 32 ) );
 		$challenge = rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' );
 		$code      = $this->auth->create_authorization_code(
 			'2',
-			'test-client',
+			'chatgpt',
 			'https://chatgpt.com/connector_platform_oauth_redirect',
 			$challenge,
 			'S256',
@@ -399,7 +417,7 @@ class McpDiscoveryTest extends TestCase {
 			$code,
 			$verifier,
 			'https://chatgpt.com/connector_platform_oauth_redirect',
-			'test-client'
+			'chatgpt'
 		);
 
 		// 3. list_connections
@@ -528,7 +546,7 @@ class McpDiscoveryTest extends TestCase {
 				'PUT',
 				'/api/v1/system/mcp/settings',
 				array(),
-				array( 'allowedRedirectUris' => $collection )
+				array( 'registeredClients' => $collection )
 			);
 			$res = $this->controller->update_settings( $req );
 			$this->assertSame( 400, $res['status'], "Failed rejecting invalid redirect URIs for: {$label}" );
@@ -537,10 +555,10 @@ class McpDiscoveryTest extends TestCase {
 	}
 
 	public function test_update_settings_accepts_valid_payload_and_updates_state(): void {
-		$valid_uris = array(
-			'https://chatgpt.com/connector_platform_oauth_redirect',
-			'https://claude.ai/api/mcp/oauth/callback',
-			'http://localhost:3000/callback',
+		$clients   = Constants::DEFAULT_CLIENTS;
+		$clients[] = array(
+			'clientId'    => 'local',
+			'redirectUri' => 'http://localhost:3000/callback',
 		);
 
 		$req = new Request(
@@ -548,9 +566,9 @@ class McpDiscoveryTest extends TestCase {
 			'/api/v1/system/mcp/settings',
 			array(),
 			array(
-				'enabled'             => true,
-				'writeEnabled'        => true,
-				'allowedRedirectUris' => $valid_uris,
+				'enabled'           => true,
+				'writeEnabled'      => true,
+				'registeredClients' => $clients,
 			)
 		);
 
@@ -561,9 +579,9 @@ class McpDiscoveryTest extends TestCase {
 		$this->assertTrue( $res['body']['data']['writeEnabled'] );
 
 		// Verify allowed redirect URIs were passed to and saved in authorization service.
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'https://chatgpt.com/connector_platform_oauth_redirect' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'https://claude.ai/api/mcp/oauth/callback' ) );
-		$this->assertTrue( $this->auth->validate_redirect_uri( 'http://localhost:3000/callback' ) );
+		$this->assertTrue( $this->auth->validate_redirect_uri( 'chatgpt', 'https://chatgpt.com/connector_platform_oauth_redirect' ) );
+		$this->assertTrue( $this->auth->validate_redirect_uri( 'claude', 'https://claude.ai/api/mcp/auth_callback' ) );
+		$this->assertTrue( $this->auth->validate_redirect_uri( 'local', 'http://localhost:3000/callback' ) );
 
 		// Toggle back to disabled.
 		$req_off = new Request(
@@ -611,14 +629,19 @@ class McpDiscoveryTest extends TestCase {
 			'/api/v1/system/mcp/settings',
 			array(),
 			array(
-				'enabled'             => true,
-				'allowedRedirectUris' => array( 'http://insecure-remote.example.com/oauth/callback' ),
+				'enabled'           => true,
+				'registeredClients' => array(
+					array(
+						'clientId'    => 'test',
+						'redirectUri' => 'http://insecure-remote.example.com/oauth/callback',
+					),
+				),
 			)
 		);
 		$res2 = $this->controller->update_settings( $req2 );
 		$this->assertSame( 400, $res2['status'] );
 		$this->assertFalse( $res2['body']['success'] );
-		$this->assertFalse( $this->auth->is_enabled(), 'enabled must not be mutated if allowedRedirectUris fails validation' );
+		$this->assertFalse( $this->auth->is_enabled(), 'enabled must not be mutated if registeredClients fails validation' );
 
 		// 3. Set enabled to true legitimately.
 		$this->auth->set_enabled( true );
@@ -630,14 +653,19 @@ class McpDiscoveryTest extends TestCase {
 			'/api/v1/system/mcp/settings',
 			array(),
 			array(
-				'enabled'             => false,
-				'allowedRedirectUris' => array( 'https://chatgpt.com/callback#token=123' ),
+				'enabled'           => false,
+				'registeredClients' => array(
+					array(
+						'clientId'    => 'test',
+						'redirectUri' => 'https://chatgpt.com/callback#token=123',
+					),
+				),
 			)
 		);
 		$res3 = $this->controller->update_settings( $req3 );
 		$this->assertSame( 400, $res3['status'] );
 		$this->assertFalse( $res3['body']['success'] );
-		$this->assertTrue( $this->auth->is_enabled(), 'enabled must remain true if allowedRedirectUris fails validation' );
+		$this->assertTrue( $this->auth->is_enabled(), 'enabled must remain true if registeredClients fails validation' );
 	}
 
 	public function test_update_settings_rejects_fragments_and_userinfo(): void {
@@ -647,7 +675,12 @@ class McpDiscoveryTest extends TestCase {
 			'/api/v1/system/mcp/settings',
 			array(),
 			array(
-				'allowedRedirectUris' => array( 'https://chatgpt.com/connector_platform_oauth_redirect#access_token=xyz' ),
+				'registeredClients' => array(
+					array(
+						'clientId'    => 'test',
+						'redirectUri' => 'https://chatgpt.com/connector_platform_oauth_redirect#access_token=xyz',
+					),
+				),
 			)
 		);
 		$res_fragment = $this->controller->update_settings( $req_fragment );
@@ -661,7 +694,12 @@ class McpDiscoveryTest extends TestCase {
 			'/api/v1/system/mcp/settings',
 			array(),
 			array(
-				'allowedRedirectUris' => array( 'https://user:pass@claude.ai/api/mcp/oauth/callback' ),
+				'registeredClients' => array(
+					array(
+						'clientId'    => 'test',
+						'redirectUri' => 'https://user:pass@claude.ai/api/mcp/auth_callback',
+					),
+				),
 			)
 		);
 		$res_userinfo = $this->controller->update_settings( $req_userinfo );
@@ -675,7 +713,12 @@ class McpDiscoveryTest extends TestCase {
 			'/api/v1/system/mcp/settings',
 			array(),
 			array(
-				'allowedRedirectUris' => array( 'http://example.com/oauth/callback' ),
+				'registeredClients' => array(
+					array(
+						'clientId'    => 'test',
+						'redirectUri' => 'http://example.com/oauth/callback',
+					),
+				),
 			)
 		);
 		$res_remote_http = $this->controller->update_settings( $req_remote_http );

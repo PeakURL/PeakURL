@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import { useRef, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 
@@ -24,6 +24,7 @@ export function useActiveIndicator(
 		scroller,
 	}: ActiveIndicatorOptions
 ) {
+	const syncPosition = useRef<(() => void) | null>(null);
 	useGSAP(
 		() => {
 			const track = trackRef.current;
@@ -40,7 +41,7 @@ export function useActiveIndicator(
 			let selectionDirty = true;
 			let tween: gsap.core.Tween | undefined;
 
-			const align = () => {
+			const align = (immediate = false) => {
 				frame = undefined;
 				const selected = selectionDirty
 					? track.querySelector<HTMLElement>(selector)
@@ -89,6 +90,7 @@ export function useActiveIndicator(
 					viewport?.scrollBy({ left: overflow, behavior: "instant" });
 				if (
 					geometry &&
+					!(immediate && tween?.isActive()) &&
 					next.every(
 						(value, index) =>
 							Math.abs(value - (geometry?.[index] ?? 0)) <=
@@ -101,7 +103,7 @@ export function useActiveIndicator(
 					? tween.duration() - tween.time()
 					: 0;
 				const time =
-					reducedMotion.matches || !geometry
+					immediate || reducedMotion.matches || !geometry
 						? 0
 						: changed
 							? duration
@@ -132,7 +134,13 @@ export function useActiveIndicator(
 			};
 
 			const scheduleAlignment = () => {
-				frame ??= requestAnimationFrame(align);
+				frame ??= requestAnimationFrame(() => align());
+			};
+
+			// A rail animation changes row positions during the current paint cycle.
+			syncPosition.current = () => {
+				if (frame !== undefined) cancelAnimationFrame(frame);
+				align(true);
 			};
 
 			// The sidebar indicator already inherits the track's inline size.
@@ -179,6 +187,7 @@ export function useActiveIndicator(
 			scheduleAlignment();
 
 			return () => {
+				syncPosition.current = null;
 				if (frame !== undefined) cancelAnimationFrame(frame);
 				resize.disconnect();
 				navigationChanges.disconnect();
@@ -203,4 +212,5 @@ export function useActiveIndicator(
 			revertOnUpdate: true,
 		}
 	);
+	return syncPosition;
 }

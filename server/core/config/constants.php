@@ -262,14 +262,4 @@ class Constants {
 	public const int DEFAULT_CRON_HISTORY_RETENTION_DAYS = 30;
 	/** Settings key storing persisted custom role capabilities JSON. */
 	public const string SETTING_ROLE_CAPABILITIES = 'role_capabilities';
-	/** Settings key storing whether MCP server is enabled. */
-	public const string SETTING_MCP_ENABLED = 'mcp_enabled';
-	/** Settings key storing whether MCP write tools are enabled. */
-	public const string SETTING_MCP_WRITE_ENABLED = 'mcp_write_enabled';
-	/** Settings key storing allowed redirect URIs JSON for MCP OAuth. */
-	public const string SETTING_MCP_ALLOWED_REDIRECT_URIS = 'mcp_allowed_redirect_uris';
-	/** Default MCP server enabled state (disabled by default). */
-	public const bool DEFAULT_MCP_ENABLED = false;
-	/** Default MCP write tools enabled state (disabled by default). */
-	public const bool DEFAULT_MCP_WRITE_ENABLED = false;
 }

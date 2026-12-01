@@ -636,12 +636,17 @@ export interface UpgradeDatabaseResponse {
 	};
 }
 
+export interface McpClientRegistration {
+	clientId: string;
+	redirectUri: string;
+}
+
 export interface McpSettings {
 	enabled: boolean;
 	writeEnabled: boolean;
 	endpoint: string;
 	protocolVersion: string;
-	allowedRedirectUris: string[];
+	registeredClients: McpClientRegistration[];
 	supportedScopes: string[];
 	isHttps: boolean;
 }
@@ -699,7 +704,7 @@ export interface McpToolsResponse {
 export interface UpdateMcpSettingsPayload {
 	enabled?: boolean;
 	writeEnabled?: boolean;
-	allowedRedirectUris?: string[];
+	registeredClients?: McpClientRegistration[];
 }
 
 export interface RevokeMcpConnectionResponse {

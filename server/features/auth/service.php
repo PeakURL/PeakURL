@@ -1504,22 +1504,14 @@ class Service {
 	 * @since 1.0.0
 	 */
 	public function current_user( Request $request ): ?array {
-		$api_user = $this->get_api_user( $request );
-
-		if ( $api_user ) {
-			return $api_user;
+		if ( \PeakURL\Core\Config\Constants::MCP_PATH === $request->get_path() ) {
+			$context = $this->mcp_authorization?->authenticate_request( $request );
+			return $context ? $this->format_user( $context['user'], $request ) : null;
 		}
 
-		// MCP OAuth bearer tokens only authenticate within the dedicated /mcp endpoint.
-		// They are isolated and strictly forbidden from authorizing ordinary REST routes.
-		if (
-			null !== $this->mcp_authorization &&
-			\PeakURL\Core\Config\Constants::MCP_PATH === $request->get_path()
-		) {
-			$mcp_context = $this->mcp_authorization->authenticate_request( $request );
-			if ( $mcp_context && ! empty( $mcp_context['user'] ) ) {
-				return $this->format_user( $mcp_context['user'], $request );
-			}
+		$api_user = $this->get_api_user( $request );
+		if ( $api_user ) {
+			return $api_user;
 		}
 
 		$session = $this->find_session_by_request( $request );

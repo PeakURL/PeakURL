@@ -232,7 +232,7 @@ class Security {
 	 * @return string Origin string, or '' when the URL is invalid.
 	 * @since 1.0.0
 	 */
-	private static function extract_origin( string $url ): string {
+	public static function extract_origin( string $url ): string {
 		if ( '' === trim( $url ) ) {
 			return '';
 		}

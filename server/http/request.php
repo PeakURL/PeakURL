@@ -110,7 +110,7 @@ class Request {
 		$body         = self::read_body();
 		$path         = self::normalize_path(
 			parse_url( $uri, PHP_URL_PATH ),
-			$script_name,
+			self::get_script_base_path( $script_name ),
 		);
 		$body_params  = self::parse_body(
 			$content_type,
@@ -139,15 +139,13 @@ class Request {
 	 * Release installs can live in a subdirectory. The router should receive
 	 * only the application-relative path, never the filesystem script mount.
 	 *
-	 * @param mixed  $raw_path    Parsed URI path.
-	 * @param string $script_name Current script path.
+	 * @param mixed  $raw_path  Parsed URI path.
+	 * @param string $base_path Installation base path without a trailing slash.
 	 * @return string Normalized request path.
 	 * @since 1.2.2
 	 */
-	private static function normalize_path( $raw_path, string $script_name ): string {
+	public static function normalize_path( $raw_path, string $base_path ): string {
 		$path = is_string( $raw_path ) && '' !== $raw_path ? $raw_path : '/';
-
-		$base_path = self::get_script_base_path( $script_name );
 
 		if (
 			'' !== $base_path &&
@@ -170,7 +168,7 @@ class Request {
 	 * @return string Base path without a trailing slash.
 	 * @since 1.2.2
 	 */
-	private static function get_script_base_path( string $script_name ): string {
+	public static function get_script_base_path( string $script_name ): string {
 		$base_path = str_replace( '\\', '/', dirname( $script_name ) );
 
 		if ( '.' === $base_path || '/' === $base_path ) {
@@ -265,6 +263,15 @@ class Request {
 	 */
 	public function get_path(): string {
 		return $this->path;
+	}
+
+	/**
+	 * Identify routes whose errors must remain machine-readable, including during setup and maintenance.
+	 *
+	 * @param string $path Application-relative request path.
+	 */
+	public static function is_api_path( string $path ): bool {
+		return 1 === preg_match( '#^/(?:api(?:/|$)|mcp$|oauth/(?:token|revoke)$|\.well-known/oauth-(?:protected-resource|authorization-server)(?:/|$))#D', $path );
 	}
 
 	/**

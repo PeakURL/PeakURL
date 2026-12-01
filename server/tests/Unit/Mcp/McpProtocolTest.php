@@ -206,15 +206,14 @@ class McpProtocolTest extends TestCase {
 
 		$this->assertSame( 401, $response['status'] );
 		$this->assertArrayHasKey( 'WWW-Authenticate', $response['headers'] );
-		$this->assertArrayHasKey( 'Link', $response['headers'] );
-		$this->assertStringContainsString( 'oauth-protected-resource', $response['headers']['Link'] );
+		$this->assertStringContainsString( 'resource_metadata="https://peakurl.dev/.well-known/oauth-protected-resource/mcp"', $response['headers']['WWW-Authenticate'] );
 		$this->assertSame( Constants::MCP_UNAUTHORIZED, $response['body']['error']['code'] );
 	}
 
 	public function test_authenticated_tools_list_and_whoami(): void {
 		$this->auth->set_enabled( true );
 
-		$verifier  = 'verifier_abc_123_456_789_000';
+		$verifier  = bin2hex( random_bytes( 32 ) );
 		$challenge = rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' );
 
 		$code = $this->auth->create_authorization_code(
@@ -244,7 +243,7 @@ class McpProtocolTest extends TestCase {
 		$this->assertNotEmpty( $tools );
 
 		$tool_names = array_column( $tools, 'name' );
-		$this->assertContains( 'whoami', $tool_names );
+		$this->assertTrue( $tools[ array_search( 'whoami', $tool_names, true ) ]['annotations']['readOnlyHint'] );
 		$this->assertContains( 'list_links', $tool_names );
 
 		// Test tools/call whoami.
@@ -274,7 +273,7 @@ class McpProtocolTest extends TestCase {
 		$this->auth->set_enabled( true );
 		$this->auth->set_write_enabled( true );
 
-		$verifier  = 'verifier_def_789_012_345';
+		$verifier  = bin2hex( random_bytes( 32 ) );
 		$challenge = rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' );
 
 		$code = $this->auth->create_authorization_code(
@@ -366,9 +365,9 @@ class McpProtocolTest extends TestCase {
 	public function test_content_type_enforcement(): void {
 		$this->auth->set_enabled( true );
 
-		// Unsupported content-type (text/plain).
+		// A media type containing the JSON prefix is still a different type.
 		$server = array(
-			'CONTENT_TYPE' => 'text/plain',
+			'CONTENT_TYPE' => 'application/jsonp',
 			'HTTP_HOST'    => 'peakurl.dev',
 		);
 		$req    = new Request(
@@ -407,67 +406,27 @@ class McpProtocolTest extends TestCase {
 		// Unsupported accept header.
 		$bad_accept_req = $this->make_request(
 			'{"jsonrpc": "2.0", "id": 1, "method": "ping"}',
-			array( 'Accept' => 'text/html' )
+			array( 'Accept' => 'application/json;q=0, */*' )
 		);
 		$bad_accept_res = $this->service->handle_request( $bad_accept_req );
 		$this->assertSame( 406, $bad_accept_res['status'] );
 		$this->assertStringContainsString( 'Not Acceptable', $bad_accept_res['body']['error']['message'] );
 
-		// Valid accept header (text/event-stream).
+		// The client can receive both standard MCP response formats.
 		$good_accept_req = $this->make_request(
 			'{"jsonrpc": "2.0", "id": 2, "method": "ping"}',
-			array( 'Accept' => 'text/event-stream' )
+			array( 'Accept' => 'application/json, text/event-stream' )
 		);
 		$good_accept_res = $this->service->handle_request( $good_accept_req );
 		$this->assertSame( 200, $good_accept_res['status'] );
 	}
 
-	public function test_batch_requests_execution(): void {
+	public function test_batch_is_rejected_before_dispatch(): void {
 		$this->auth->set_enabled( true );
-
-		$batch_body = '[{"jsonrpc": "2.0", "id": 1, "method": "ping"}, {"jsonrpc": "2.0", "id": 2, "method": "ping"}]';
-		$req        = $this->make_request( $batch_body );
-		$res        = $this->service->handle_request( $req );
-
-		$this->assertSame( 200, $res['status'] );
-		$this->assertIsArray( $res['body'] );
-		$this->assertCount( 2, $res['body'] );
-		$this->assertSame( 1, $res['body'][0]['id'] );
-		$this->assertSame( 2, $res['body'][1]['id'] );
-	}
-
-	public function test_empty_batch_returns_400(): void {
-		$this->auth->set_enabled( true );
-
-		$req = $this->make_request( '[]' );
-		$res = $this->service->handle_request( $req );
-
-		$this->assertSame( 400, $res['status'] );
-		$this->assertSame( Constants::JSONRPC_INVALID_REQUEST, $res['body']['error']['code'] );
-	}
-
-	public function test_batch_with_notifications_omits_notification_responses(): void {
-		$this->auth->set_enabled( true );
-
-		$batch_body = '[{"jsonrpc": "2.0", "method": "notifications/initialized"}, {"jsonrpc": "2.0", "id": 10, "method": "ping"}]';
-		$req        = $this->make_request( $batch_body );
-		$res        = $this->service->handle_request( $req );
-
-		$this->assertSame( 200, $res['status'] );
-		$this->assertIsArray( $res['body'] );
-		$this->assertCount( 1, $res['body'] );
-		$this->assertSame( 10, $res['body'][0]['id'] );
-	}
-
-	public function test_batch_all_notifications_returns_202(): void {
-		$this->auth->set_enabled( true );
-
-		$batch_body = '[{"jsonrpc": "2.0", "method": "notifications/initialized"}, {"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": "1"}}]';
-		$req        = $this->make_request( $batch_body );
-		$res        = $this->service->handle_request( $req );
-
-		$this->assertSame( 202, $res['status'] );
-		$this->assertSame( '', $res['body'] );
+		$request = $this->make_request( '[{"jsonrpc":"2.0","id":1,"method":"ping"}]' );
+		$result  = $this->service->handle_request( $request );
+		$this->assertSame( 400, $result['status'] );
+		$this->assertSame( Constants::JSONRPC_INVALID_REQUEST, $result['body']['error']['code'] );
 	}
 
 	public function test_unauthenticated_notification_for_tools_enforces_authorization_boundary(): void {
@@ -553,7 +512,7 @@ class McpProtocolTest extends TestCase {
 			$tool_def,
 			array(
 				'limit' => 50,
-				'sort'  => 'created_at',
+				'sort'  => 'createdAt',
 				'order' => 'desc',
 			)
 		);

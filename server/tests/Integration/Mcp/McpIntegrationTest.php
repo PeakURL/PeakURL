@@ -14,6 +14,7 @@ use PHPUnit\Framework\TestCase;
 use PeakURL\Api\LinksApi;
 use PeakURL\Api\SettingsApi;
 use PeakURL\Api\UsersApi;
+use PeakURL\Core\Application;
 use PeakURL\Core\Auth\Authorization as CoreAuthorization;
 use PeakURL\Core\Auth\Roles;
 use PeakURL\Core\Config\Configuration;
@@ -71,7 +72,7 @@ class McpIntegrationTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->config       = Configuration::get_current();
+		$this->config       = array_merge( Configuration::get_current(), array( CoreConstants::SITE_URL => 'https://peakurl.dev' ) );
 		$this->connection   = Connection::get_instance( $this->config );
 		$this->pdo          = $this->connection->get_connection();
 		$this->table_prefix = $this->connection->get_table_prefix();
@@ -292,13 +293,48 @@ class McpIntegrationTest extends TestCase {
 		);
 	}
 
+	public function test_discovery_follows_bearer_challenge_on_nested_installations(): void {
+		$origin = 'https://peakurl.dev:8443';
+		$issuer = $origin . '/org/team';
+		$config = array_merge( $this->config, array( CoreConstants::SITE_URL => $issuer . '/' ) );
+		$router = ( new Application( $this->connection, $config ) )->get_router();
+
+		$request = $this->create_request(
+			'POST',
+			'/mcp',
+			array(
+				'jsonrpc' => '2.0',
+				'method'  => 'tools/list',
+				'id'      => 1,
+			),
+			array( 'HTTP_HOST' => 'peakurl.dev:8443' )
+		);
+		$result  = $router->dispatch( $request );
+		$this->assertSame( 401, $result['status'] );
+		$resource_path = '/.well-known/oauth-protected-resource/org/team/mcp';
+		$this->assertStringContainsString( 'resource_metadata="' . $origin . $resource_path . '"', $result['headers']['WWW-Authenticate'] );
+
+		$resource = $router->dispatch( $this->create_request( 'GET', $resource_path ) );
+		$this->assertSame( 200, $resource['status'] );
+		$this->assertSame( $issuer . '/mcp', $resource['body']['resource'] );
+		$this->assertSame( array( $issuer ), $resource['body']['authorization_servers'] );
+
+		$server = $router->dispatch( $this->create_request( 'GET', '/.well-known/oauth-authorization-server/org/team' ) );
+		$this->assertSame( 200, $server['status'] );
+		$this->assertSame( $issuer, $server['body']['issuer'] );
+		$this->assertSame( $issuer . '/oauth/token', $server['body']['token_endpoint'] );
+
+		$other = $router->dispatch( $this->create_request( 'GET', '/.well-known/oauth-authorization-server/org/other' ) );
+		$this->assertSame( 404, $other['status'] );
+	}
+
 	public function test_oauth_pkce_full_flow_and_protocol_execution(): void {
 		$code_verifier  = 'mcp-test-verifier-abcdef0123456789-safe-entropy-sample';
 		$code_challenge = rtrim( strtr( base64_encode( hash( 'sha256', $code_verifier, true ) ), '+/', '-_' ), '=' );
 
 		$code = $this->mcp_authorization->create_authorization_code(
 			(string) $this->admin_user['id'],
-			'test-client',
+			'chatgpt',
 			self::TEST_REDIRECT_URI,
 			$code_challenge,
 			'S256',
@@ -312,7 +348,7 @@ class McpIntegrationTest extends TestCase {
 			array(
 				'grant_type'    => 'authorization_code',
 				'code'          => $code,
-				'client_id'     => 'test-client',
+				'client_id'     => 'chatgpt',
 				'redirect_uri'  => self::TEST_REDIRECT_URI,
 				'code_verifier' => $code_verifier,
 			)
@@ -374,12 +410,12 @@ class McpIntegrationTest extends TestCase {
 	}
 
 	public function test_mcp_create_link_and_query_flow(): void {
-		$code_verifier  = 'verifier-for-link-crud-test-1234567890';
+		$code_verifier  = bin2hex( random_bytes( 32 ) );
 		$code_challenge = rtrim( strtr( base64_encode( hash( 'sha256', $code_verifier, true ) ), '+/', '-_' ), '=' );
 
 		$code = $this->mcp_authorization->create_authorization_code(
 			(string) $this->admin_user['id'],
-			'link-creator-bot',
+			'chatgpt',
 			self::TEST_REDIRECT_URI,
 			$code_challenge,
 			'S256',
@@ -393,7 +429,7 @@ class McpIntegrationTest extends TestCase {
 			array(
 				'grant_type'    => 'authorization_code',
 				'code'          => $code,
-				'client_id'     => 'link-creator-bot',
+				'client_id'     => 'chatgpt',
 				'redirect_uri'  => self::TEST_REDIRECT_URI,
 				'code_verifier' => $code_verifier,
 			)
@@ -402,86 +438,62 @@ class McpIntegrationTest extends TestCase {
 		$token_response = $this->mcp_controller->oauth_token( $token_request );
 		$access_token   = $token_response['body']['access_token'];
 
-		// Create a link via MCP tool call.
-		$create_request = $this->create_request(
-			'POST',
-			'/mcp',
-			array(
-				'jsonrpc' => '2.0',
-				'id'      => 10,
-				'method'  => 'tools/call',
-				'params'  => array(
-					'name'      => 'create_link',
-					'arguments' => array(
-						'url'   => 'https://example.com/test-mcp-integration-link',
-						'title' => 'MCP Integration Test Link',
+		$call_tool = function ( string $name, array $arguments ) use ( $access_token ): array {
+			$request  = $this->create_request(
+				'POST',
+				'/mcp',
+				array(
+					'jsonrpc' => '2.0',
+					'id'      => 1,
+					'method'  => 'tools/call',
+					'params'  => array(
+						'name'      => $name,
+						'arguments' => $arguments,
 					),
 				),
-			),
+				array( 'HTTP_AUTHORIZATION' => "Bearer {$access_token}" )
+			);
+			$response = $this->mcp_controller->handle_mcp( $request );
+			$this->assertSame( 200, $response['status'] );
+			$result = $response['body']['result'];
+			$this->assertFalse( $result['isError'], $result['content'][0]['text'] );
+			return json_decode( $result['content'][0]['text'], true, 512, JSON_THROW_ON_ERROR );
+		};
+
+		$url     = 'https://example.com/test-mcp-integration-link';
+		$created = $call_tool(
+			'create_link',
 			array(
-				'HTTP_AUTHORIZATION' => "Bearer {$access_token}",
+				'url'   => $url,
+				'title' => 'MCP Integration Test Link',
 			)
 		);
+		$link_id = $created['id'];
+		$this->assertSame( $url, $created['destinationUrl'] );
+		$this->assertNotEmpty( $created['shortUrl'] );
+		$this->assertSame( $link_id, $call_tool( 'get_link', array( 'id' => $link_id ) )['id'] );
 
-		$create_response = $this->mcp_controller->handle_mcp( $create_request );
-
-		$this->assertSame( 200, $create_response['status'] );
-		if ( ! empty( $create_response['body']['result']['isError'] ) ) {
-			$this->fail( 'Create link tool failed: ' . $create_response['body']['result']['content'][0]['text'] );
-		}
-		$this->assertFalse( $create_response['body']['result']['isError'] ?? false );
-		$created_json = json_decode( $create_response['body']['result']['content'][0]['text'], true );
-		$this->assertIsArray( $created_json );
-		$this->assertSame( 'https://example.com/test-mcp-integration-link', $created_json['destinationUrl'] );
-		$this->assertNotEmpty( $created_json['shortUrl'] );
-
-		$link_id = $created_json['id'];
-
-		// Retrieve via get_link tool.
-		$get_request = $this->create_request(
-			'POST',
-			'/mcp',
-			array(
-				'jsonrpc' => '2.0',
-				'id'      => 11,
-				'method'  => 'tools/call',
-				'params'  => array(
-					'name'      => 'get_link',
-					'arguments' => array( 'id' => $link_id ),
-				),
-			),
-			array(
-				'HTTP_AUTHORIZATION' => "Bearer {$access_token}",
-			)
+		$query = array(
+			'search' => 'test-mcp-integration',
+			'limit'  => 1,
 		);
+		$first = $call_tool( 'list_links', $query );
+		$this->assertSame( $url, $first['links'][0]['originalUrl'] );
+		$next = $call_tool( 'list_links', $query + array( 'page' => 2 ) );
+		$this->assertSame( 1, $next['total'] );
+		$this->assertSame( array(), $next['links'] );
 
-		$get_response = $this->mcp_controller->handle_mcp( $get_request );
-		$this->assertSame( 200, $get_response['status'] );
-		$retrieved_json = json_decode( $get_response['body']['result']['content'][0]['text'], true );
-		$this->assertSame( $link_id, $retrieved_json['id'] );
-
-		// Retrieve via list_links tool.
-		$list_links_request = $this->create_request(
-			'POST',
-			'/mcp',
-			array(
-				'jsonrpc' => '2.0',
-				'id'      => 12,
-				'method'  => 'tools/call',
-				'params'  => array(
-					'name'      => 'list_links',
-					'arguments' => array( 'search' => 'test-mcp-integration' ),
-				),
-			),
-			array(
-				'HTTP_AUTHORIZATION' => "Bearer {$access_token}",
-			)
+		$insert = $this->pdo->prepare( "INSERT INTO {$this->table_prefix}clicks (id, url_id, clicked_at) VALUES (?, ?, ?)" );
+		$insert->execute( array( 'mcp-recent-click', $link_id, gmdate( 'Y-m-d H:i:s' ) ) );
+		$insert->execute( array( 'mcp-older-click', $link_id, gmdate( 'Y-m-d H:i:s', strtotime( '-4 days' ) ) ) );
+		$args = array(
+			'id'   => $link_id,
+			'days' => 2,
 		);
-
-		$list_links_response = $this->mcp_controller->handle_mcp( $list_links_request );
-		$this->assertSame( 200, $list_links_response['status'] );
-		$list_json = json_decode( $list_links_response['body']['result']['content'][0]['text'], true );
-		$this->assertNotEmpty( $list_json['links'] );
+		$this->assertSame( 2, $call_tool( 'get_link_stats', $args )['range']['days'] );
+		$this->assertSame( 1, $call_tool( 'get_link_locations', $args )['totalClicks'] );
+		$args['days'] = 7;
+		$this->assertSame( 2, $call_tool( 'get_link_locations', $args )['totalClicks'] );
 	}
 
 	public function test_refresh_token_rotation_and_revocation(): void {
@@ -490,7 +502,7 @@ class McpIntegrationTest extends TestCase {
 
 		$code = $this->mcp_authorization->create_authorization_code(
 			(string) $this->admin_user['id'],
-			'rotating-client',
+			'chatgpt',
 			self::TEST_REDIRECT_URI,
 			$code_challenge,
 			'S256',
@@ -504,7 +516,7 @@ class McpIntegrationTest extends TestCase {
 			array(
 				'grant_type'    => 'authorization_code',
 				'code'          => $code,
-				'client_id'     => 'rotating-client',
+				'client_id'     => 'chatgpt',
 				'redirect_uri'  => self::TEST_REDIRECT_URI,
 				'code_verifier' => $code_verifier,
 			)
@@ -521,7 +533,7 @@ class McpIntegrationTest extends TestCase {
 			array(
 				'grant_type'    => 'refresh_token',
 				'refresh_token' => $refresh_token,
-				'client_id'     => 'rotating-client',
+				'client_id'     => 'chatgpt',
 			)
 		);
 
@@ -556,7 +568,7 @@ class McpIntegrationTest extends TestCase {
 			'/oauth/revoke',
 			array(
 				'token'     => $new_access,
-				'client_id' => 'rotating-client',
+				'client_id' => 'chatgpt',
 			)
 		);
 
@@ -608,12 +620,12 @@ class McpIntegrationTest extends TestCase {
 	}
 
 	public function test_mcp_bearer_token_cannot_access_unrelated_rest_endpoints(): void {
-		$code_verifier  = 'iso_verifier_test_12345678901234567890';
+		$code_verifier  = bin2hex( random_bytes( 32 ) );
 		$code_challenge = rtrim( strtr( base64_encode( hash( 'sha256', $code_verifier, true ) ), '+/', '-_' ), '=' );
 
 		$code = $this->mcp_authorization->create_authorization_code(
 			(string) $this->admin_user['id'],
-			'isolation-client',
+			'chatgpt',
 			self::TEST_REDIRECT_URI,
 			$code_challenge,
 			'S256',
@@ -627,7 +639,7 @@ class McpIntegrationTest extends TestCase {
 			array(
 				'grant_type'    => 'authorization_code',
 				'code'          => $code,
-				'client_id'     => 'isolation-client',
+				'client_id'     => 'chatgpt',
 				'redirect_uri'  => self::TEST_REDIRECT_URI,
 				'code_verifier' => $code_verifier,
 			)

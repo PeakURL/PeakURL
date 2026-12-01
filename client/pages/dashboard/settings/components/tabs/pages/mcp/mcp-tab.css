@@ -321,9 +321,6 @@
 	}
 
 	/* Guide Modal */
-	.mcp-guide-container {
-		@apply space-y-4 max-h-[70vh] overflow-y-auto px-1;
-	}
 
 	.mcp-guide-banner {
 		@apply flex items-start gap-2.5 rounded-lg border p-3;
@@ -331,30 +328,6 @@
 
 	.mcp-guide-banner-warning {
 		@apply border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300;
-	}
-
-	.mcp-guide-tabs {
-		@apply flex items-center gap-1.5 border-b border-stroke pb-2 overflow-x-auto;
-	}
-
-	.mcp-guide-tab {
-		@apply flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-text-muted transition-colors hover:bg-surface-alt hover:text-heading shrink-0;
-	}
-
-	.mcp-guide-tab-active {
-		@apply bg-surface-alt text-heading shadow-2xs font-semibold;
-	}
-
-	.mcp-guide-tab-body {
-		@apply pt-2;
-	}
-
-	.mcp-guide-section {
-		@apply space-y-3;
-	}
-
-	.mcp-guide-instruction {
-		@apply text-xs text-heading font-medium m-0;
 	}
 
 	.mcp-guide-code-box {
@@ -365,10 +338,6 @@
 		@apply flex items-center justify-between px-3 py-1.5 border-b border-stroke bg-surface text-xs;
 	}
 
-	.mcp-guide-code-title {
-		@apply font-mono text-[11px] text-text-muted;
-	}
-
 	.mcp-guide-copy-btn {
 		@apply inline-flex items-center gap-1 text-[11px] font-medium text-text-muted hover:text-heading transition-colors;
 	}
@@ -377,48 +346,6 @@
 		@apply p-3 text-xs text-heading m-0 overflow-x-auto;
 		direction: ltr;
 		unicode-bidi: plaintext;
-	}
-
-	.mcp-guide-tip {
-		@apply flex items-start gap-2 rounded-lg border border-stroke/60 bg-surface-alt/40 p-2.5 text-xs text-text-muted;
-	}
-
-	.mcp-guide-steps {
-		@apply space-y-3;
-	}
-
-	.mcp-guide-step {
-		@apply flex items-start gap-3 rounded-lg border border-stroke bg-surface p-3;
-	}
-
-	.mcp-guide-step-num {
-		@apply flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-action-foreground shrink-0 mt-0.5;
-	}
-
-	.mcp-guide-step-body {
-		@apply space-y-1.5 min-w-0 flex-1;
-	}
-
-	.mcp-guide-oauth-fields {
-		@apply space-y-1.5 pt-1.5 border-t border-stroke/60;
-	}
-
-	.mcp-guide-field-row {
-		@apply flex items-center justify-between gap-2 text-xs rounded border border-stroke/50 bg-surface-alt/50 px-2.5 py-1;
-	}
-
-	.mcp-guide-field-label {
-		@apply font-semibold text-heading shrink-0;
-	}
-
-	.mcp-guide-field-value {
-		@apply text-[11px] text-text-muted truncate select-all flex-1 text-end;
-		direction: ltr;
-		unicode-bidi: plaintext;
-	}
-
-	.mcp-guide-field-text {
-		@apply text-[11px] text-text-muted text-end flex-1;
 	}
 
 	/* ─── MCP Slide-Over Drawers (Matching Webhooks & Scheduled Jobs Drawers) ─── */
@@ -452,45 +379,5 @@
 
 	.mcp-guide-nav-tab-active {
 		@apply bg-surface-alt text-heading shadow-2xs font-semibold;
-	}
-
-	.mcp-guide-tab-content {
-		@apply space-y-4 pt-1;
-	}
-
-	.mcp-guide-tab-title {
-		@apply text-sm font-semibold text-heading m-0;
-	}
-
-	.mcp-guide-tab-desc {
-		@apply text-xs text-text-muted m-0 leading-relaxed;
-	}
-
-	.mcp-guide-path-list {
-		@apply space-y-1 mt-1 pl-4 list-disc text-xs;
-	}
-
-	.mcp-guide-code-block {
-		@apply rounded-lg border border-stroke bg-surface-alt p-3 font-mono text-xs text-heading overflow-x-auto m-0;
-		direction: ltr;
-		unicode-bidi: plaintext;
-	}
-
-	.mcp-guide-fields-grid {
-		@apply grid grid-cols-1 sm:grid-cols-2 gap-3;
-	}
-
-	.mcp-guide-field-card {
-		@apply rounded-lg border border-stroke bg-surface-alt/60 p-3 space-y-1;
-	}
-
-	.mcp-guide-field-code {
-		@apply block rounded bg-surface border border-stroke px-2 py-1 text-xs text-text-muted truncate select-all;
-		direction: ltr;
-		unicode-bidi: plaintext;
-	}
-
-	.mcp-guide-note {
-		@apply flex items-start gap-2.5 rounded-lg border border-stroke bg-surface-alt/40 p-3 text-text-muted;
 	}
 }

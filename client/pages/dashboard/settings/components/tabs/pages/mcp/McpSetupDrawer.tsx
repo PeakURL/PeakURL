@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
-import { AlertCircle, Check, Copy, ShieldCheck, X } from "lucide-react";
+import { AlertCircle, Check, Copy, X } from "lucide-react";
 
 import { DrawerDialog, Button } from "@/components";
 import { useTemporaryState } from "@/hooks";
@@ -16,7 +16,7 @@ interface McpSetupDrawerProps {
 	isHttps: boolean;
 }
 
-type GuideTab = "claude" | "chatgpt" | "cursor" | "vscode";
+type GuideTab = "claude" | "chatgpt" | "gemini" | "custom";
 
 export function McpSetupDrawer({
 	isOpen,
@@ -28,10 +28,6 @@ export function McpSetupDrawer({
 	const [activeTab, setActiveTab] = useState<GuideTab>("claude");
 	const [copiedKey, setCopiedKey] = useTemporaryState<string | null>(null);
 
-	const siteUrl = endpoint.replace(/\/mcp$/, "");
-	const authUrl = `${siteUrl}/oauth/authorize`;
-	const tokenUrl = `${siteUrl}/oauth/token`;
-
 	const handleCopy = async (key: string, text: string) => {
 		try {
 			await writeToClipboard(text);
@@ -41,42 +37,12 @@ export function McpSetupDrawer({
 		}
 	};
 
-	const claudeConfig = JSON.stringify(
-		{
-			mcpServers: {
-				peakurl: {
-					url: endpoint,
-				},
-			},
-		},
-		null,
-		2
-	);
-
-	const cursorConfig = JSON.stringify(
-		{
-			mcpServers: {
-				peakurl: {
-					url: endpoint,
-				},
-			},
-		},
-		null,
-		2
-	);
-
-	const vsCodeConfig = JSON.stringify(
-		{
-			"mcp.servers": {
-				peakurl: {
-					url: endpoint,
-					type: "streamable-http",
-				},
-			},
-		},
-		null,
-		2
-	);
+	const tabs = {
+		claude: __("Claude"),
+		chatgpt: __("ChatGPT"),
+		gemini: __("Gemini"),
+		custom: __("Other clients"),
+	};
 
 	return (
 		<DrawerDialog open={isOpen} onClose={onClose}>
@@ -149,540 +115,134 @@ export function McpSetupDrawer({
 									</div>
 								)}
 
-								{/* Client Selection Tabs */}
 								<div className="mcp-guide-nav">
-									<button
-										type="button"
-										onClick={() => setActiveTab("claude")}
-										className={cn(
-											"mcp-guide-nav-tab",
-											activeTab === "claude" &&
-												"mcp-guide-nav-tab-active"
-										)}
-									>
-										{__("Claude Desktop")}
-									</button>
-									<button
-										type="button"
-										onClick={() => setActiveTab("chatgpt")}
-										className={cn(
-											"mcp-guide-nav-tab",
-											activeTab === "chatgpt" &&
-												"mcp-guide-nav-tab-active"
-										)}
-									>
-										{__("ChatGPT")}
-									</button>
-									<button
-										type="button"
-										onClick={() => setActiveTab("cursor")}
-										className={cn(
-											"mcp-guide-nav-tab",
-											activeTab === "cursor" &&
-												"mcp-guide-nav-tab-active"
-										)}
-									>
-										{__("Cursor / Windsurf")}
-									</button>
-									<button
-										type="button"
-										onClick={() => setActiveTab("vscode")}
-										className={cn(
-											"mcp-guide-nav-tab",
-											activeTab === "vscode" &&
-												"mcp-guide-nav-tab-active"
-										)}
-									>
-										{__("VS Code")}
-									</button>
+									{(Object.keys(tabs) as GuideTab[]).map(
+										(tab) => (
+											<button
+												type="button"
+												key={tab}
+												aria-pressed={activeTab === tab}
+												onClick={() =>
+													setActiveTab(tab)
+												}
+												className={cn(
+													"mcp-guide-nav-tab",
+													activeTab === tab &&
+														"mcp-guide-nav-tab-active"
+												)}
+											>
+												{tabs[tab]}
+											</button>
+										)
+									)}
 								</div>
-
-								{/* Claude Desktop Guide */}
-								{activeTab === "claude" && (
-									<div className="mcp-guide-tab-content">
-										<h4 className="mcp-guide-tab-title">
-											{__(
-												"Configuring Claude Desktop for PeakURL"
+								<div className="mcp-guide-code-box">
+									<div className="mcp-guide-code-header">
+										<span>{__("MCP Endpoint URL")}</span>
+										<button
+											type="button"
+											disabled={!endpoint}
+											className="mcp-guide-copy-btn"
+											onClick={() =>
+												handleCopy("endpoint", endpoint)
+											}
+										>
+											{copiedKey === "endpoint" ? (
+												<Check size={12} />
+											) : (
+												<Copy size={12} />
 											)}
-										</h4>
-										<p className="mcp-guide-tab-desc">
-											{__(
-												"Add PeakURL's streamable HTTP endpoint to your Claude Desktop configuration file."
-											)}
-										</p>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												1
-											</span>
-											<div className="mcp-guide-step-body">
-												<p className="font-medium text-xs text-heading">
-													{__(
-														"Open Claude Desktop configuration:"
-													)}
-												</p>
-												<ul className="mcp-guide-path-list font-mono text-[11px] text-text-muted">
-													<li>
-														macOS:{" "}
-														<code>
-															~/Library/Application
-															Support/Claude/claude_desktop_config.json
-														</code>
-													</li>
-													<li>
-														Windows:{" "}
-														<code>
-															%APPDATA%\Claude\claude_desktop_config.json
-														</code>
-													</li>
-												</ul>
-											</div>
-										</div>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												2
-											</span>
-											<div className="mcp-guide-step-body">
-												<div className="flex items-center justify-between mb-1.5">
-													<p className="font-medium text-xs text-heading">
-														{__(
-															"Add this server definition:"
-														)}
-													</p>
-													<button
-														type="button"
-														onClick={() =>
-															handleCopy(
-																"claude",
-																claudeConfig
-															)
-														}
-														className="mcp-guide-copy-btn"
-													>
-														{copiedKey ===
-														"claude" ? (
-															<>
-																<Check
-																	size={12}
-																/>
-																{__("Copied")}
-															</>
-														) : (
-															<>
-																<Copy
-																	size={12}
-																/>
-																{__(
-																	"Copy JSON"
-																)}
-															</>
-														)}
-													</button>
-												</div>
-												<pre className="mcp-guide-code-block font-mono">
-													{claudeConfig}
-												</pre>
-											</div>
-										</div>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												3
-											</span>
-											<div className="mcp-guide-step-body">
-												<p className="font-medium text-xs text-heading">
-													{__(
-														"Restart Claude Desktop"
-													)}
-												</p>
-												<p className="text-xs text-text-muted mt-0.5">
-													{__(
-														"Claude will discover registered PeakURL tools and request approval before calling actions."
-													)}
-												</p>
-											</div>
-										</div>
+											{copiedKey === "endpoint"
+												? __("Copied")
+												: __("Copy")}
+										</button>
 									</div>
-								)}
-
-								{/* ChatGPT MCP Connector Guide */}
-								{activeTab === "chatgpt" && (
-									<div className="mcp-guide-tab-content">
-										<h4 className="mcp-guide-tab-title">
-											{__(
-												"Connecting ChatGPT via MCP Connector"
-											)}
-										</h4>
-										<p className="mcp-guide-tab-desc">
-											{__(
-												"Connect ChatGPT directly to PeakURL using OpenAI's MCP Connector over Streamable HTTP with RFC 8414 OAuth discovery."
-											)}
-										</p>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												1
-											</span>
-											<div className="mcp-guide-step-body">
-												<div className="flex items-center justify-between mb-1">
-													<p className="font-medium text-xs text-heading">
-														{__(
-															"Streamable MCP Endpoint URL:"
-														)}
-													</p>
-													<button
-														type="button"
-														onClick={() =>
-															handleCopy(
-																"endpoint",
-																endpoint
-															)
-														}
-														className="mcp-guide-copy-btn"
-													>
-														{copiedKey ===
-														"endpoint" ? (
-															<>
-																<Check
-																	size={12}
-																/>
-																{__("Copied")}
-															</>
-														) : (
-															<>
-																<Copy
-																	size={12}
-																/>
-																{__("Copy")}
-															</>
-														)}
-													</button>
-												</div>
-												<code className="mcp-guide-field-code font-mono">
-													{endpoint}
-												</code>
-												<p className="text-xs text-text-muted mt-1">
-													{__(
-														"In ChatGPT, navigate to Settings > Connected Apps > Add MCP Server and enter this endpoint URL. ChatGPT will use RFC 8414 metadata discovery automatically."
-													)}
-												</p>
-											</div>
-										</div>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												2
-											</span>
-											<div className="mcp-guide-step-body">
-												<p className="font-medium text-xs text-heading mb-1.5">
-													{__(
-														"OAuth 2.0 PKCE Parameters (if manual entry is prompted):"
-													)}
-												</p>
-												<div className="mcp-guide-fields-grid">
-													<div className="mcp-guide-field-card">
-														<div className="flex items-center justify-between mb-1">
-															<span className="text-xs font-medium text-heading">
-																{__(
-																	"Authorization URL"
-																)}
-															</span>
-															<button
-																type="button"
-																onClick={() =>
-																	handleCopy(
-																		"authUrl",
-																		authUrl
-																	)
-																}
-																className="mcp-guide-copy-btn"
-															>
-																{copiedKey ===
-																"authUrl" ? (
-																	<Check
-																		size={
-																			12
-																		}
-																	/>
-																) : (
-																	<Copy
-																		size={
-																			12
-																		}
-																	/>
-																)}
-															</button>
-														</div>
-														<code className="mcp-guide-field-code font-mono">
-															{authUrl}
-														</code>
-													</div>
-
-													<div className="mcp-guide-field-card">
-														<div className="flex items-center justify-between mb-1">
-															<span className="text-xs font-medium text-heading">
-																{__(
-																	"Token URL"
-																)}
-															</span>
-															<button
-																type="button"
-																onClick={() =>
-																	handleCopy(
-																		"tokenUrl",
-																		tokenUrl
-																	)
-																}
-																className="mcp-guide-copy-btn"
-															>
-																{copiedKey ===
-																"tokenUrl" ? (
-																	<Check
-																		size={
-																			12
-																		}
-																	/>
-																) : (
-																	<Copy
-																		size={
-																			12
-																		}
-																	/>
-																)}
-															</button>
-														</div>
-														<code className="mcp-guide-field-code font-mono">
-															{tokenUrl}
-														</code>
-													</div>
-
-													<div className="mcp-guide-field-card">
-														<div className="flex items-center justify-between mb-1">
-															<span className="text-xs font-medium text-heading">
-																{__("Scope")}
-															</span>
-															<button
-																type="button"
-																onClick={() =>
-																	handleCopy(
-																		"scope",
-																		"links:read analytics:read links:write"
-																	)
-																}
-																className="mcp-guide-copy-btn"
-															>
-																{copiedKey ===
-																"scope" ? (
-																	<Check
-																		size={
-																			12
-																		}
-																	/>
-																) : (
-																	<Copy
-																		size={
-																			12
-																		}
-																	/>
-																)}
-															</button>
-														</div>
-														<code className="mcp-guide-field-code font-mono">
-															links:read
-															analytics:read
-															links:write
-														</code>
-													</div>
-
-													<div className="mcp-guide-field-card">
-														<div className="flex items-center justify-between mb-1">
-															<span className="text-xs font-medium text-heading">
-																{__(
-																	"Client Authentication"
-																)}
-															</span>
-														</div>
-														<code className="mcp-guide-field-code font-mono">
-															None (PKCE with
-															S256)
-														</code>
-													</div>
-												</div>
-											</div>
-										</div>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												3
-											</span>
-											<div className="mcp-guide-step-body">
-												<div className="mcp-guide-note mt-0">
-													<ShieldCheck
-														size={16}
-														className="shrink-0 text-accent"
-													/>
-													<div className="text-xs">
-														<strong>
-															{__(
-																"Callback URI Registration:"
-															)}
-														</strong>{" "}
-														{__(
-															"ChatGPT's standard MCP connector callback is https://chatgpt.com/connector_platform_oauth_redirect (pre-registered by default). If prompted with an alternate redirect URI, ensure it is added to the Allowed OAuth Redirect URIs list in PeakURL Settings."
-														)}
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								)}
-
-								{/* Cursor / Windsurf Guide */}
-								{activeTab === "cursor" && (
-									<div className="mcp-guide-tab-content">
-										<h4 className="mcp-guide-tab-title">
-											{__(
-												"Configuring Cursor or Windsurf"
-											)}
-										</h4>
-										<p className="mcp-guide-tab-desc">
-											{__(
-												"Add PeakURL to your project's .cursor/mcp.json file for context-aware link management directly inside your editor."
-											)}
-										</p>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												1
-											</span>
-											<div className="mcp-guide-step-body">
-												<p className="font-medium text-xs text-heading">
-													{__(
-														"Create or open .cursor/mcp.json in your workspace root:"
-													)}
-												</p>
-											</div>
-										</div>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												2
-											</span>
-											<div className="mcp-guide-step-body">
-												<div className="flex items-center justify-between mb-1.5">
-													<p className="font-medium text-xs text-heading">
-														{__(
-															"Paste the MCP configuration:"
-														)}
-													</p>
-													<button
-														type="button"
-														onClick={() =>
-															handleCopy(
-																"cursor",
-																cursorConfig
-															)
-														}
-														className="mcp-guide-copy-btn"
-													>
-														{copiedKey ===
-														"cursor" ? (
-															<>
-																<Check
-																	size={12}
-																/>
-																{__("Copied")}
-															</>
-														) : (
-															<>
-																<Copy
-																	size={12}
-																/>
-																{__(
-																	"Copy JSON"
-																)}
-															</>
-														)}
-													</button>
-												</div>
-												<pre className="mcp-guide-code-block font-mono">
-													{cursorConfig}
-												</pre>
-											</div>
-										</div>
-									</div>
-								)}
-
-								{/* VS Code Guide */}
-								{activeTab === "vscode" && (
-									<div className="mcp-guide-tab-content">
-										<h4 className="mcp-guide-tab-title">
-											{__(
-												"Configuring Visual Studio Code"
-											)}
-										</h4>
-										<p className="mcp-guide-tab-desc">
-											{__(
-												"Add PeakURL to your VS Code settings.json under the mcp.servers configuration block."
-											)}
-										</p>
-
-										<div className="mcp-guide-step">
-											<span className="mcp-guide-step-num">
-												1
-											</span>
-											<div className="mcp-guide-step-body">
-												<div className="flex items-center justify-between mb-1.5">
-													<p className="font-medium text-xs text-heading">
-														{__(
-															"Add to settings.json:"
-														)}
-													</p>
-													<button
-														type="button"
-														onClick={() =>
-															handleCopy(
-																"vscode",
-																vsCodeConfig
-															)
-														}
-														className="mcp-guide-copy-btn"
-													>
-														{copiedKey ===
-														"vscode" ? (
-															<>
-																<Check
-																	size={12}
-																/>
-																{__("Copied")}
-															</>
-														) : (
-															<>
-																<Copy
-																	size={12}
-																/>
-																{__(
-																	"Copy JSON"
-																)}
-															</>
-														)}
-													</button>
-												</div>
-												<pre className="mcp-guide-code-block font-mono">
-													{vsCodeConfig}
-												</pre>
-											</div>
-										</div>
-									</div>
-								)}
+									<pre className="mcp-guide-pre">
+										{endpoint}
+									</pre>
+								</div>
+								<ol className="list-decimal space-y-2 ps-5 text-sm text-heading">
+									{activeTab === "claude" && (
+										<>
+											<li>
+												{__(
+													"In Claude, open Customize → Connectors and add a custom web connector using this endpoint."
+												)}
+											</li>
+											<li>
+												{__(
+													"Choose “Use your own OAuth client”, enter claude as the client ID, and leave the client secret empty."
+												)}
+											</li>
+											<li>
+												{__(
+													"In PeakURL, check that client claude has the callback https://claude.ai/api/mcp/auth_callback. Connect in Claude and approve the requested permissions."
+												)}
+											</li>
+										</>
+									)}
+									{activeTab === "chatgpt" && (
+										<>
+											<li>
+												{__(
+													"In ChatGPT Plugins, add a custom MCP server and enter this endpoint."
+												)}
+											</li>
+											<li>
+												{__(
+													"Choose OAuth with a predefined public client. Enter chatgpt as the client ID, leave the secret empty, and register the callback URL shown by ChatGPT under that client ID in PeakURL."
+												)}
+											</li>
+											<li>
+												{__(
+													"Create and install the plugin, sign in to PeakURL, and ask ChatGPT to list your links."
+												)}
+											</li>
+										</>
+									)}
+									{activeTab === "gemini" && (
+										<>
+											<li>
+												{__(
+													"In Gemini web, open Settings → Connected Apps and add a custom app using this endpoint. For Gemini CLI, set httpUrl in the MCP server configuration."
+												)}
+											</li>
+											<li>
+												{__(
+													"Use a pre-registered OAuth client ID such as gemini. Register that ID in PeakURL with each exact callback URL Google shows. For Gemini CLI, set a fixed oauth.redirectUri and register that URL."
+												)}
+											</li>
+											<li>
+												{__(
+													"Select the public OAuth client in the host, sign in to PeakURL, and confirm the tools it discovers."
+												)}
+											</li>
+										</>
+									)}
+									{activeTab === "custom" && (
+										<>
+											<li>
+												{__(
+													"Choose Streamable HTTP and enter this endpoint in your MCP client. Use a client that supports a pre-registered public OAuth client with S256 PKCE."
+												)}
+											</li>
+											<li>
+												{__(
+													"Register a client ID and the exact callback URL in PeakURL. Enter the same ID in your client. Cursor uses auth.CLIENT_ID, and VS Code and DeepSeek Harness use oauth.clientId."
+												)}
+											</li>
+											<li>
+												{__(
+													"Keep the secret empty, connect the server, and sign in to PeakURL."
+												)}
+											</li>
+										</>
+									)}
+								</ol>
 							</div>
 
 							{/* Drawer Footer */}
 							<div className="drawer-footer">
-								<span className="text-xs text-text-muted">
-									{endpoint}
-								</span>
 								<Button
 									type="button"
 									variant="secondary"

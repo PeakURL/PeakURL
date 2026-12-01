@@ -6,7 +6,6 @@ import { getPeakURLData } from "@/data";
 import { usePageTransition } from "@/hooks";
 import { isDocumentRtl } from "@/i18n/direction";
 import { __, sprintf } from "@/i18n";
-import { cn } from "@/shared/formatting";
 
 import Sidebar from "../Sidebar";
 import { Header } from "../Header";
@@ -49,18 +48,13 @@ export const Layout = ({ children }: LayoutProps) => {
 	});
 
 	const handleToggleSidebarCollapse = () => {
-		setIsSidebarCollapsed((prev) => {
-			const nextState = !prev;
-			try {
-				localStorage.setItem(
-					SIDEBAR_COLLAPSED_STORAGE_KEY,
-					String(nextState)
-				);
-			} catch {
-				// Ignore storage write exceptions
-			}
-			return nextState;
-		});
+		const next = !isSidebarCollapsed;
+		setIsSidebarCollapsed(next);
+		try {
+			localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(next));
+		} catch {
+			// Storage can be disabled in a private browsing context.
+		}
 	};
 
 	const isRtl = isDocumentRtl();
@@ -85,12 +79,7 @@ export const Layout = ({ children }: LayoutProps) => {
 		footerCopy.split("__PEAKURL_NAME__");
 
 	return (
-		<div
-			className={cn(
-				"dashboard-layout",
-				isSidebarCollapsed && "dashboard-layout-collapsed"
-			)}
-		>
+		<div className="dashboard-layout">
 			<a href={skipHref} className="dashboard-skip-link">
 				{__("Skip to content")}
 			</a>

@@ -80,6 +80,9 @@ export default defineConfig({
 			],
 		},
 		proxy: {
+			"^/(?:mcp$|oauth/|\\.well-known/oauth-)": {
+				target: devProxyTarget,
+			},
 			"/api": {
 				target: devProxyTarget,
 				changeOrigin: true,

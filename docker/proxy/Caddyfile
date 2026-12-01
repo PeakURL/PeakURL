@@ -19,7 +19,7 @@ http://peakurl.dev {
 https://peakurl.dev {
 	import local_tls
 
-	@api path /api/*
+	@api path /api/* /mcp /oauth/* /.well-known/oauth-*
 	handle @api {
 		reverse_proxy server:8000 {
 			header_up X-Server "Caddy"

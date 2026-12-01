@@ -17,6 +17,7 @@
 declare(strict_types=1);
 
 use PeakURL\Api\SettingsApi;
+use PeakURL\Http\Request;
 use PeakURL\Services\Database\Connection;
 use PeakURL\Core\Config\Constants;
 use PeakURL\Services\Database\PeakURL_DB;
@@ -33,59 +34,11 @@ require_once ABSPATH . 'load.php';
 
 $environment = \PeakURL\Core\Config\Environment::get_instance();
 require_once $environment->get_runtime_root() . '/utils/string.php';
+require_once $environment->get_runtime_root() . '/http/request.php';
 
 // ────────────────────────────────────────────────────────────────
 // Helper functions
 // ────────────────────────────────────────────────────────────────
-
-/**
- * Derive the URL base path from the PHP SCRIPT_NAME.
- *
- * Returns an empty string when running at the document root.
- *
- * @param string $script_name Value of $_SERVER['SCRIPT_NAME'].
- * @return string Base path without trailing slash, or ''.
- * @since 1.0.0
- */
-$base_path_from = static function ( string $script_name ): string {
-	$base_path = str_replace( '\\', '/', dirname( $script_name ) );
-
-	if ( '.' === $base_path || '/' === $base_path ) {
-		return '';
-	}
-
-	return rtrim( $base_path, '/' );
-};
-
-/**
- * Strip the base path prefix to produce a root-relative request path.
- *
- * @param string $request_path Raw request path from parse_url().
- * @param string $base_path    Base path (may be empty).
- * @return string Relative path starting with '/'.
- * @since 1.0.0
- */
-$request_path_from = static function (
-	string $request_path,
-	string $base_path
-): string {
-	if (
-		'' !== $base_path &&
-		Str::starts_with( $request_path, $base_path . '/' )
-	) {
-		$relative_path = substr( $request_path, strlen( $base_path ) );
-
-		return false !== $relative_path && '' !== $relative_path
-			? $relative_path
-			: '/';
-	}
-
-	if ( $request_path === $base_path ) {
-		return '/';
-	}
-
-	return $request_path;
-};
 
 /**
  * Build a full URL path by combining the base path and a suffix.
@@ -118,7 +71,7 @@ $is_maintenance = static fn(): bool => file_exists( $maintenance_file() );
  *
  * API requests receive JSON; browser requests receive an HTML page.
  *
- * @param bool                       $is_api_request        Whether the inbound request targets /api/*.
+ * @param bool                       $is_api_request        Whether the inbound route needs a machine-readable response.
  * @param array<string, string>|null $maintenance_view_data Optional localized maintenance data.
  * @since 1.0.0
  */
@@ -545,10 +498,11 @@ if ( ! is_string( $path ) || '' === $path ) {
 	$path = '/';
 }
 
-$base_path                      = $base_path_from(
+$base_path                      = Request::get_script_base_path(
 	(string) ( $_SERVER['SCRIPT_NAME'] ?? '/index.php' ),
 );
-$relative_path                  = $request_path_from( $path, $base_path );
+$relative_path                  = Request::normalize_path( $path, $base_path );
+$is_api_request                 = Request::is_api_path( $relative_path );
 $setup_path                     = $app_url( $base_path, '/setup-config.php' );
 $install_path                   = $app_url( $base_path, '/install.php' );
 $database_connection_error_path = $app_url( $base_path, '/database-error.php' );
@@ -574,16 +528,21 @@ if ( $is_maintenance() ) {
 	}
 
 	$send_maintenance(
-		Str::starts_with( $relative_path, '/api/' ),
+		$is_api_request,
 		$maintenance_view_data,
 	);
 }
 
 if ( ! file_exists( $autoload ) ) {
 	http_response_code( 500 );
-	if ( Str::starts_with( $relative_path, '/api/' ) ) {
-		header( 'Content-Type: text/plain; charset=utf-8' );
-		echo "PeakURL dependencies are missing. Upload the complete release package before continuing.\n";
+	if ( $is_api_request ) {
+		header( 'Content-Type: application/json; charset=utf-8' );
+		echo json_encode(
+			array(
+				'success' => false,
+				'message' => 'PeakURL dependencies are missing. Upload the complete release package before continuing.',
+			)
+		);
 		exit();
 	}
 	header( 'Content-Type: text/html; charset=utf-8' );
@@ -673,7 +632,7 @@ if ( $is_favicon( $relative_path ) ) {
 	);
 }
 
-if ( Str::starts_with( $relative_path, '/api/' ) ) {
+if ( $is_api_request ) {
 	if ( InstallationState::READY !== $install_state ) {
 		http_response_code( 503 );
 		header( 'Content-Type: application/json; charset=utf-8' );

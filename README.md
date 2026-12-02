@@ -21,7 +21,7 @@ _Dashboard preview with illustrative demo data._
 
 - **Global Dashboard Search**: Use the header search icon or Cmd/Ctrl+K to find links, people, settings, and tools, with results limited to your permissions.
 - **Branded Short Links**: Create custom, memorable short URLs with customized slugs, titles, and social share metadata.
-- **Microsecond Redirection**: Multi-tier in-memory caching with Redis, APCu, and Filesystem drivers delivering redirects in `< 0.1ms`.
+- **High-throughput redirects** use multi-tier caching with Redis, APCu, and filesystem drivers. Warm links can skip the database lookup for their destination and rules.
 - **Data Safeguards & Trash Protection**: Built-in soft-delete safety net with configurable retention windows (7–90 days or indefinite) and 1-click link restoration.
 - **Chronological Activity & Audit Logging**: Searchable audit trail logging administrative link updates, status toggles, user logins, and security events.
 - **One-Click In-App Updates**: Effortless maintenance with automated SHA-256 release checksum verification and hands-free database migrations.
@@ -29,7 +29,7 @@ _Dashboard preview with illustrative demo data._
 - **Detailed Click Analytics**: Track total clicks, unique visitors, referrers, devices, operating systems, and browsers in real time.
 - **Comprehensive Security & 2FA**: Two-factor authentication (TOTP), Cloudflare Turnstile & Google reCAPTCHA v3 bot defense, and hashed secrets.
 - **Global Localization**: Native multi-language dashboard translated into [26 languages](https://go.peakurl.org/p1855) with full bidirectional (LTR & RTL) support.
-- **Site Health & Diagnostics**: Real-time diagnostic dashboard monitoring PHP environment, database status, cache hit-rates, and directory write permissions.
+- **Site Health & Diagnostics**: Real-time diagnostic dashboard monitoring PHP environment, database status, active cache driver, and directory write permissions.
 - **Flexible Root Domain Routing**: Configure your homepage to display a customizable landing page, redirect to a marketing URL, or show the login screen.
 - **Developer-Ready API & Webhooks**: Clean RESTful endpoints, user-owned API keys, real-time webhook event dispatching, and terminal CLI automation.
 - **Seamless Bulk Import & Portability**: Animated progress tracking for bulk uploads, 1-click YOURLS migration, and full CSV/JSON/XML data export.
@@ -51,71 +51,70 @@ _Dashboard preview with illustrative demo data._
 
 ## Performance & Caching
 
-PeakURL includes a built-in, multi-tier caching engine that keeps link redirects fast and your database protected — even during traffic spikes.
-
-Instead of querying the database on every click, PeakURL resolves short links from in-memory cache in **under 0.1 milliseconds**. The database is only touched once to warm the cache; every subsequent redirect is served straight from memory.
+PeakURL’s multi-tier caching engine supports high-throughput redirection on shared hosting, single-server installs, and deployments with several web servers. Each request uses one active driver. A warm lookup by case-sensitive short code or alias supplies the destination and link rules without repeating the link-table query.
 
 ```mermaid
 flowchart TD
-    Req["Incoming Visitor Click<br/><code>https://brand.com/promo</code>"] --> Cache{"In-Memory Cache Check<br/>(Redis / APCu / File)"}
-
-    Cache -- "Cache Hit (< 0.1ms)" --> FastPath["Retrieve Destination URL &amp; Rules"]
-    FastPath --> Redir["Emit HTTP 301 / 302 / 307 Redirect Header"]
-    Redir -.-> Async["Async Telemetry &amp; Local GeoIP Logging"]
-
-    Cache -- "Cache Miss" --> DB[("Origin MariaDB / MySQL")]
-    DB --> Found{"Record Found &amp; Active?"}
-
-    Found -- "Yes" --> Warm["Populate In-Memory Cache Store"]
-    Warm --> FastPath
-
-    Found -- "No (404)" --> NegCache["Write Negative Cache Entry<br/>(Configurable TTL)<br/>Shields Database from Bot Floods"]
-    NegCache --> NotFound["Emit HTTP 404 Not Found"]
+    Req["Visitor opens a short link"] --> Driver{"Cache available and enabled?"}
+    Driver -->|Yes| Cache{"Look up this installation's code or alias"}
+    Driver -->|No| DB[("MySQL / MariaDB link lookup")]
+    Cache -->|Cached link| Rules["Check status, expiration, and access rules"]
+    Cache -->|Cached miss| Missing["Handle missing link"]
+    Cache -->|Miss or invalidated entry| DB
+    DB -->|Found| Warm["Cache link when enabled and within TTL"]
+    DB -->|Missing| Negative["Cache miss when negative TTL is enabled"]
+    Warm --> Rules
+    Negative --> Missing
+    Rules -->|Allowed| Redirect["Redirect to destination"]
+    Rules -->|Restricted or expired| Restricted["Apply the link's access or expiration policy"]
 ```
 
 ### Cache Drivers
 
-PeakURL ships with four cache drivers that cover everything from budget shared hosting to enterprise-scale clusters:
+In **Settings → Performance**, Automatic tries Redis, APCu, then filesystem storage. If none is usable, PeakURL reads links directly from the database.
 
-| Driver              | Best For                                          | Retrieval Latency |
-| :------------------ | :------------------------------------------------ | :---------------- |
-| **Redis**           | Production VPS, containers, multi-server clusters | ~ 0.09 ms         |
-| **APCu**            | Single-server VPS and dedicated PHP-FPM hosts     | ~ 0.05 ms         |
-| **Filesystem**      | Shared hosting and cPanel environments            | ~ 0.18 ms         |
-| **Direct Database** | Local development and debugging                   | ~ 0.27 ms         |
+| Driver              | Best for                                                | Storage scope                                                                                   |
+| :------------------ | :------------------------------------------------------ | :---------------------------------------------------------------------------------------------- |
+| **Redis**           | Production VPS and multi-server deployments             | Installation-specific keys in the configured Redis database. Sites can safely share a database. |
+| **APCu**            | Single-server PHP-FPM deployments                       | Installation-specific keys in the PHP worker pool’s shared memory.                              |
+| **Filesystem**      | Shared hosting and cPanel                               | An installation-specific directory under `content/cache/` or `PEAKURL_CACHE_PATH`.              |
+| **Direct Database** | Development, debugging, or hosts without a usable cache | MySQL or MariaDB serves each link lookup.                                                       |
 
-When set to `Automatic` (the default), PeakURL selects the fastest available driver on your server. If a preferred driver becomes unavailable at runtime, PeakURL falls back through the hierarchy automatically.
+### Grafana k6 Stress Test
 
-### Benchmark Highlights
+PeakURL ran [Grafana k6](https://k6.io/) against a Redis-backed cloud VPS with 5,000 seeded short links, ramping from 50 to more than 100 concurrent virtual users. The run predates installation-scoped cache keys. [Benchmark setup and results](https://peakurl.org/blog/peakurl-caching-engine-architecture-performance#3-high-concurrency-stress-testing-benchmark-results)
 
-Stress-tested with [Grafana k6](https://k6.io/) across thousands of seeded links on a standard cloud VPS:
+- **100% redirect success.** All 6,535 requests returned HTTP 302 with a `Location` header pointing to the expected destination.
+- **Zero failed checks or dropped requests.** All 19,605 k6 checks passed. [Published k6 output](https://cms.peakurl.org/assets/uploads/2026/09/live-load-test-results.webp)
 
-- **100% redirect success rate** — zero dropped requests under sustained concurrent load
-- **Redis retrieval is ~3x faster** than direct database reads
-- **Peak throughput exceeds 8,000 requests/second** with Redis enabled
-- **100% of database read traffic offloaded** — the origin database stays idle during redirect serving
+### Cache Latency and Throughput
+
+The published benchmark also timed 25,000 retrievals inside PHP and reported peak HTTP throughput by driver. Redis retrieved records about **3× faster than direct database reads** and reached **approximately 8,400 requests per second**.
+
+| Driver          | Raw retrieval |    Peak throughput |
+| :-------------- | ------------: | -----------------: |
+| Direct Database |      0.265 ms |    ~420 requests/s |
+| Filesystem      |      0.180 ms |  ~2,850 requests/s |
+| Redis           |      0.090 ms |  ~8,400 requests/s |
+| APCu            |      0.045 ms | ~12,200 requests/s |
 
 ### Memory Footprint
 
-PeakURL's caching layer is designed to stay lean:
+The same benchmark reported the following cache storage estimates. Allow separately for the PHP workers, database, and web server when sizing a host.
 
-| Active Links | Redis RAM | APCu RAM | Filesystem Disk |
-| :----------- | :-------- | :------- | :-------------- |
-| 1,000        | ~ 1.4 MB  | ~ 0.4 MB | ~ 0.3 MB        |
-| 10,000       | ~ 4.5 MB  | ~ 3.8 MB | ~ 3.0 MB        |
-| 100,000      | ~ 35 MB   | ~ 34 MB  | ~ 28 MB         |
-| 1,000,000    | ~ 320 MB  | ~ 310 MB | ~ 260 MB        |
-
-A standard 1 GB VPS can comfortably cache over **one million active short links** in Redis with room to spare for PHP, the web server, and the database.
+| Active links | Redis RAM | APCu RAM | Filesystem disk |
+| :----------- | --------: | -------: | --------------: |
+| 1,000        |   ~1.4 MB |  ~0.4 MB |         ~0.3 MB |
+| 10,000       |   ~4.5 MB |  ~3.8 MB |         ~3.0 MB |
+| 100,000      |    ~35 MB |   ~34 MB |          ~28 MB |
+| 1,000,000    |   ~320 MB |  ~310 MB |         ~260 MB |
 
 ### Additional Cache Features
 
-- **Negative caching** shields the database from 404 bot-scanning floods
-- **Instant invalidation** on link updates, deletions, and bulk operations — no stale redirects
-- **Dashboard management** through `Settings → Performance` with one-click cache purge
-- **System status monitoring** through `Tools → System Status` with live driver health, memory footprint, and hit-rate metrics
-
-Cache configuration can be managed entirely from the dashboard under `Settings → Performance` or through environment variables. For the full architectural deep-dive, see [High-Throughput Link Redirection: Inside the PeakURL Caching Engine](https://go.peakurl.org/p1934).
+- **Negative caching** avoids repeated link-table lookups for the same missing code. Found links default to one hour and misses to one minute. Set either lifetime to zero to disable caching for that result.
+- **Link invalidation** covers old and new identifiers when links change, including across workers using different cache drivers.
+- **Dashboard management** under **Settings → Performance** lets admins set the preferred driver, adjust lifetimes, and purge the installation’s active backend and disk cache.
+- **System status monitoring** under **Tools → System Status** shows the active driver, fallback status, and available installation-level storage metrics.
 
 ## Administrative & Operational Safeguards
 
@@ -151,7 +150,7 @@ Ensure full operational accountability with a transparent, searchable event log 
 Proactively monitor server performance and identify potential bottlenecks from the diagnostic dashboard (`Tools → System Status`):
 
 - **Runtime Environment**: Verifies PHP version, Zend OPcache acceleration, and active PHP extensions.
-- **Database & Cache Health**: Reports active database connection status, table prefix details, and Redis/APCu hit rates and memory usage.
+- **Database & Cache Health**: Reports the database connection, table prefix, active cache driver, and storage metrics available for this installation.
 - **Storage & GeoIP Freshness**: Confirms directory write permissions and tracks the currency of your local MaxMind GeoLite2 City database.
 
 ### 5. Authentication Hardening & Abuse Defense
@@ -313,7 +312,7 @@ flowchart TD
     end
 
     subgraph Storage["Storage &amp; Acceleration Layer"]
-        Cache["In-Memory Cache<br/>(Redis / APCu / Filesystem)"]
+        Cache["Active cache driver<br/>(Redis / APCu / Filesystem)"]
         Database[("MariaDB / MySQL<br/>(Versioned Schema)")]
         GeoIP["Local MaxMind GeoIP<br/>(Zero Third-Party Tracking)"]
     end
@@ -353,14 +352,14 @@ Preview the PeakURL CLI help and supported commands below:
 
 Explore our in-depth engineering breakdowns, deployment walkthroughs, and operational guides from the [PeakURL Blog](https://peakurl.org/blog):
 
-| Guide / Architecture Article                                                                                     | Focus Area            | Overview                                                                                                                                                   |
-| :--------------------------------------------------------------------------------------------------------------- | :-------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[High-Throughput Link Redirection: Inside the PeakURL Caching Engine](https://go.peakurl.org/p1934)**          | Caching & Performance | Architectural deep-dive into multi-tier Redis and APCu caching, sub-millisecond redirect benchmarks, and negative caching against 404 bot stampedes.       |
-| **[Run PeakURL with Docker: A Guide to Self-Hosting Your URL Shortener](https://go.peakurl.org/p1920)**          | Container Deployment  | Step-by-step tutorial on containerized deployment, configuring Redis & MariaDB with Docker Compose, and managing persistent volumes.                       |
-| **[PeakURL Extensions: Create Short Links in Chrome & Firefox](https://go.peakurl.org/p1923)**                   | Browser Productivity  | Comprehensive setup and feature guide for the official browser extensions, enabling one-click link shortening and QR code generation.                      |
-| **[PeakURL CLI: Supercharge Your Link Management & Automation from the Terminal](https://go.peakurl.org/p1894)** | Developer Automation  | Complete CLI guide covering terminal-based link creation, JSON output parsing, and integrating PeakURL into CI/CD pipelines.                               |
-| **[How to Use PeakURL for WordPress: Complete Setup and URL Shortening Guide](https://go.peakurl.org/p1800)**    | CMS Integration       | Step-by-step walkthrough on integrating the official WordPress plugin to automatically shorten URLs for published posts and pages on your branded domain.  |
-| **[PeakURL Is Now Available in 26 Languages](https://go.peakurl.org/p1855)**                                     | Internationalization  | Overview of PeakURL's localization infrastructure, supporting 26 native languages, bidirectional (LTR/RTL) rendering, and community translation workflows. |
+| Guide / Architecture Article                                                                                     | Focus Area            | Overview                                                                                                                                                               |
+| :--------------------------------------------------------------------------------------------------------------- | :-------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[High-Throughput Link Redirection: Inside the PeakURL Caching Engine](https://go.peakurl.org/p1934)**          | Caching & Performance | Architectural deep-dive into multi-tier Redis and APCu caching, raw lookup latency and redirect throughput benchmarks, and negative caching against 404 bot stampedes. |
+| **[Run PeakURL with Docker: A Guide to Self-Hosting Your URL Shortener](https://go.peakurl.org/p1920)**          | Container Deployment  | Step-by-step tutorial on containerized deployment, configuring Redis & MariaDB with Docker Compose, and managing persistent volumes.                                   |
+| **[PeakURL Extensions: Create Short Links in Chrome & Firefox](https://go.peakurl.org/p1923)**                   | Browser Productivity  | Comprehensive setup and feature guide for the official browser extensions, enabling one-click link shortening and QR code generation.                                  |
+| **[PeakURL CLI: Supercharge Your Link Management & Automation from the Terminal](https://go.peakurl.org/p1894)** | Developer Automation  | Complete CLI guide covering terminal-based link creation, JSON output parsing, and integrating PeakURL into CI/CD pipelines.                                           |
+| **[How to Use PeakURL for WordPress: Complete Setup and URL Shortening Guide](https://go.peakurl.org/p1800)**    | CMS Integration       | Step-by-step walkthrough on integrating the official WordPress plugin to automatically shorten URLs for published posts and pages on your branded domain.              |
+| **[PeakURL Is Now Available in 26 Languages](https://go.peakurl.org/p1855)**                                     | Internationalization  | Overview of PeakURL's localization infrastructure, supporting 26 native languages, bidirectional (LTR/RTL) rendering, and community translation workflows.             |
 
 ## Open Source
 

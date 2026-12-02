@@ -940,7 +940,7 @@ function SystemStatusPage() {
 		},
 		{
 			label: __("Cache Size"),
-			value: formatByteSize(status?.cache?.sizeBytes, __("0 B")),
+			value: formatByteSize(status?.cache?.sizeBytes, __("Unavailable")),
 			helperText:
 				status?.cache?.fileCount && Number(status.cache.fileCount) > 0
 					? sprintf(

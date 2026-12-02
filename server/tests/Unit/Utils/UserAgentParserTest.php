@@ -509,9 +509,10 @@ function get_peakurl_config() {
 $adapter = new \\PeakURL\\Utils\\UserAgentCacheAdapter();
 $adapter->save("write_fail_key", ["data" => 123]);
 
-// Make directory non-writable so peakurl_cache_set fails when persisting the generation bump.
-chmod("%s/cache/general", 0555);
-chmod("%s/cache", 0555);
+// Substitute a regular file for the initialized directory to force a write failure, including as root.
+$directory = peakurl_cache()->get_cache_dir();
+rename($directory, $directory . ".saved");
+file_put_contents($directory, "blocked");
 
 $flushed = $adapter->flushAll();
 echo json_encode(["flushed" => $flushed]);
@@ -522,8 +523,6 @@ echo json_encode(["flushed" => $flushed]);
 				$root_dir,
 				$root_dir,
 				$root_dir,
-				$temp_dir,
-				$temp_dir,
 				$temp_dir
 			);
 
@@ -540,8 +539,6 @@ echo json_encode(["flushed" => $flushed]);
 			$this->assertIsArray( $res );
 			$this->assertFalse( $res['flushed'], 'flushAll() must return false when generation persistence fails.' );
 		} finally {
-			chmod( $temp_dir . '/cache/general', 0755 );
-			chmod( $temp_dir . '/cache', 0755 );
 			exec( 'rm -rf ' . escapeshellarg( $temp_dir ) );
 		}
 	}

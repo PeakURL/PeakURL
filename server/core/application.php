@@ -138,14 +138,13 @@ class Application {
 		$schema_path    = Environment::get_instance()->get_database_schema_path();
 		$crypto_service = new Crypto( $config );
 		$schema         = new DatabaseSchema( $connection, $schema_path );
-		$content_dir    = (string) ( $config[ Constants::CONTENT_DIR ] ?? Environment::get_instance()->get_content_path() );
 
 		$settings_api = new SettingsApi( $db );
 		\PeakURL\Core\Plugins\Loader::bootstrap( $this->config, $this->connection, $settings_api );
-		$users_api     = new UsersApi( $db );
-		$links_api     = new LinksApi( $db, null, $settings_api );
-		$cache_service = CacheManager::resolve( $config, $content_dir );
-		$links_api->set_cache( $cache_service );
+		$users_api              = new UsersApi( $db );
+		$cache                  = CacheManager::current( $config, $settings_api );
+		$cache_service          = $cache->driver;
+		$links_api              = new LinksApi( $db, $cache->links );
 		$this->i18n_service     = new I18n( $config, $settings_api );
 		$geoip_service          = new Geoip( $config, $settings_api, $crypto_service );
 		$mailer_service         = new Mailer( $config, $settings_api, $crypto_service );

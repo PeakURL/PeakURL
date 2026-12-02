@@ -30,6 +30,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Validator {
 
 	/**
+	 * Validate cache preferences before storing any part of a settings change.
+	 *
+	 * @param array<string, mixed> $payload Submitted cache settings.
+	 * @return array<string, string> Validated setting names and values.
+	 * @throws ApiException When a submitted preference is invalid.
+	 */
+	public function validate_cache_settings( array $payload ): array {
+		$options = array();
+		if ( array_key_exists( 'enabled', $payload ) ) {
+			$enabled = filter_var( $payload['enabled'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
+			if ( null === $enabled ) {
+				throw new ApiException( __( 'Invalid cache enabled setting.', 'peakurl' ), 422 );
+			}
+			$options[ Constants::SETTING_CACHE_ENABLED ] = $enabled ? '1' : '0';
+		}
+		if ( array_key_exists( 'driver', $payload ) ) {
+			$driver = is_string( $payload['driver'] ) ? strtolower( trim( $payload['driver'] ) ) : '';
+			if ( ! in_array( $driver, array( 'auto', 'redis', 'apcu', 'file', 'filesystem', 'null', 'none' ), true ) ) {
+				throw new ApiException( __( 'Unknown cache driver.', 'peakurl' ), 422 );
+			}
+			$options[ Constants::SETTING_CACHE_DRIVER ] = $driver;
+		}
+		foreach ( array(
+			'defaultTtl'  => Constants::SETTING_CACHE_DEFAULT_TTL,
+			'negativeTtl' => Constants::SETTING_CACHE_NEGATIVE_TTL,
+		) as $field => $setting ) {
+			if ( ! array_key_exists( $field, $payload ) ) {
+				continue;
+			}
+			$ttl = filter_var( $payload[ $field ], FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 0 ) ) );
+			if ( false === $ttl ) {
+				throw new ApiException( __( 'Cache lifetimes must be non-negative whole seconds.', 'peakurl' ), 422 );
+			}
+			$options[ $setting ] = (string) $ttl;
+		}
+
+		return $options;
+	}
+
+	/**
 	 * Normalize the site tagline used by default link previews.
 	 *
 	 * @param mixed $value Submitted tagline value.

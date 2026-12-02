@@ -931,17 +931,6 @@ class Service {
 	}
 
 	/**
-	 * Invalidate object cache entries associated with a link.
-	 *
-	 * @param mixed $link Row array, short code string, or ID.
-	 * @return void
-	 * @since 1.6.0
-	 */
-	private function invalidate_link_cache( $link ): void {
-		$this->repository->get_links_api()->invalidate_link_cache( $link );
-	}
-
-	/**
 	 * Format a database row into an API-ready link item.
 	 *
 	 * @param array<string, mixed>|null $row Raw link row.
@@ -1178,12 +1167,12 @@ class Service {
 			)
 		);
 
+		$this->repository->get_links_api()->invalidate_link_cache( ...$confirmed_rows );
 		$this->social_preview->delete_link_images(
 			array_column( $confirmed_rows, 'social_image_path' ),
 		);
 
 		foreach ( $confirmed_rows as $deleted_row ) {
-			$this->invalidate_link_cache( $deleted_row );
 			try {
 				\do_action( 'link_deleted', $deleted_row, null, null );
 			} catch ( \Throwable $e ) {
@@ -1209,9 +1198,9 @@ class Service {
 			return 0;
 		}
 
+		$this->repository->get_links_api()->invalidate_link_cache( ...$due_links );
 		foreach ( $due_links as $link ) {
 			$link['status'] = 'expired';
-			$this->invalidate_link_cache( $link );
 			\do_action( 'link_expired', $link );
 			try {
 				\do_action( 'link_status_changed', $this->format_url( $link ), 'active', 'expired', null, null );

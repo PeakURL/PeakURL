@@ -265,28 +265,12 @@ class Creator {
 			),
 		);
 
+		$this->repository->get_links_api()->invalidate_link_cache( $alias );
 		$row = $this->repository->find_url_row( $id );
 		if ( ! $row ) {
 			throw new ApiException( __( 'Failed to create link record.', 'peakurl' ), 500 );
 		}
 
-		$this->invalidate_link_cache( (string) ( $row['short_code'] ?? '' ) );
-		$this->invalidate_link_cache( (string) ( $row['alias'] ?? '' ) );
-		$this->invalidate_link_cache( (string) ( $row['id'] ?? '' ) );
-
 		return $row;
-	}
-
-	/**
-	 * Invalidate link cache for a specific key.
-	 *
-	 * @param string $key Cache key.
-	 * @return void
-	 * @since 1.7.0
-	 */
-	public function invalidate_link_cache( string $key ): void {
-		if ( '' !== $key ) {
-			$this->repository->get_links_api()->invalidate_link_cache( $key );
-		}
 	}
 }

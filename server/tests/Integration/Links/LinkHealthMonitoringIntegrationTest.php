@@ -1509,7 +1509,7 @@ class LinkHealthMonitoringIntegrationTest extends TestCase {
 	}
 
 	public function test_save_link_health_strict_boolean_return_contract(): void {
-		$links_api = new \PeakURL\Api\LinksApi( $this->db, new \PeakURL\Services\Cache\Drivers\NullCache() );
+		$links_api = new \PeakURL\Api\LinksApi( $this->db );
 		$repo      = new \PeakURL\Features\Links\Repository( $this->db, $links_api );
 
 		// Normal valid save succeeds
@@ -1559,7 +1559,7 @@ class LinkHealthMonitoringIntegrationTest extends TestCase {
 		$mock_db->method( 'upsert' )->willReturn( -1 );
 		$mock_db->method( 'delete' )->willReturn( -1 );
 
-		$links_api = new \PeakURL\Api\LinksApi( $this->db, new \PeakURL\Services\Cache\Drivers\NullCache() );
+		$links_api = new \PeakURL\Api\LinksApi( $this->db );
 		$repo      = new \PeakURL\Features\Links\Repository( $mock_db, $links_api );
 
 		$saved = $repo->save_link_health(

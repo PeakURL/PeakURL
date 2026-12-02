@@ -446,6 +446,7 @@ class Lifecycle {
 		$params['updated_at'] = Date::now();
 
 		$this->repository->update_url_fields( $id, $updates, $params );
+		$this->repository->get_links_api()->invalidate_link_cache( $existing, (string) ( $params['alias'] ?? '' ) );
 
 		if ( '' !== $delete_social_image ) {
 			$this->social_preview->delete_link_image(
@@ -492,9 +493,6 @@ class Lifecycle {
 				? ( $this->health_formatter )( $health_row )
 				: null;
 		}
-
-		$this->invalidate_link_cache( $existing );
-		$this->invalidate_link_cache( $updated_row );
 
 		/**
 		 * Fires after a short link has been updated.
@@ -622,7 +620,7 @@ class Lifecycle {
 		$deleted = $this->repository->delete_url_permanently( $id );
 
 		if ( $deleted ) {
-			$this->invalidate_link_cache( $row );
+			$this->repository->get_links_api()->invalidate_link_cache( $row );
 
 			$this->social_preview->delete_link_image(
 				(string) ( $row['social_image_path'] ?? '' ),
@@ -1118,6 +1116,8 @@ class Lifecycle {
 			return false;
 		}
 
+		$this->repository->get_links_api()->invalidate_link_cache( $row );
+
 		$this->record_link_activity(
 			'link_trashed',
 			'Moved link "' . $link_title . '" to trash',
@@ -1125,8 +1125,6 @@ class Lifecycle {
 			$row,
 			$row_id
 		);
-
-		$this->invalidate_link_cache( $row );
 
 		try {
 			\do_action( 'link_trashed', $row, $request, $user );
@@ -1176,6 +1174,8 @@ class Lifecycle {
 		$row['status']     = 'active';
 		$row['updated_at'] = $now;
 
+		$this->repository->get_links_api()->invalidate_link_cache( $row );
+
 		$this->record_link_activity(
 			'link_restored',
 			'Restored link "' . $link_title . '"',
@@ -1183,8 +1183,6 @@ class Lifecycle {
 			$row,
 			$row_id
 		);
-
-		$this->invalidate_link_cache( $row );
 
 		try {
 			\do_action( 'link_restored', $row, $request, $user );
@@ -1240,6 +1238,7 @@ class Lifecycle {
 			)
 		);
 
+		$this->repository->get_links_api()->invalidate_link_cache( ...$confirmed_rows );
 		$this->social_preview->delete_link_images(
 			array_column( $confirmed_rows, 'social_image_path' ),
 		);
@@ -1255,8 +1254,6 @@ class Lifecycle {
 				null
 			);
 
-			$this->invalidate_link_cache( $deleted_row );
-
 			try {
 				\do_action( 'link_deleted', $deleted_row, $request, $user );
 			} catch ( \Throwable $e ) {
@@ -1271,17 +1268,6 @@ class Lifecycle {
 	}
 
 
-
-	/**
-	 * Invalidate object cache entries associated with a link.
-	 *
-	 * @param mixed $link Row array, short code string, or ID.
-	 * @return void
-	 * @since 1.7.2
-	 */
-	private function invalidate_link_cache( $link ): void {
-		$this->repository->get_links_api()->invalidate_link_cache( $link );
-	}
 
 	/**
 	 * Apply a link payload filter hook.

@@ -14,7 +14,8 @@ declare(strict_types=1);
 namespace PeakURL\Services\Cache\Drivers;
 
 use PeakURL\Core\Config\Constants;
-use PeakURL\Services\Cache\CacheInterface;
+use PeakURL\Services\Cache\CacheDriver;
+use PeakURL\Services\Cache\CacheKey;
 
 // If this file is called directly, abort.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,7 +27,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.6.0
  */
-class RedisCache implements CacheInterface {
+class RedisCache extends CacheDriver {
+
+	/** Bound the delay a stalled cache can add to a request. */
+	private const float TIMEOUT_SECONDS = 1.0;
 
 	/**
 	 * Connected Redis instance.
@@ -44,19 +48,8 @@ class RedisCache implements CacheInterface {
 	 */
 	private array $config;
 
-	/**
-	 * In-memory operational metrics for the current request cycle.
-	 *
-	 * @var array<string, int>
-	 * @since 1.6.0
-	 */
-	private array $stats = array(
-		'hits'    => 0,
-		'misses'  => 0,
-		'sets'    => 0,
-		'deletes' => 0,
-		'errors'  => 0,
-	);
+	/** Physical key prefix for this installation. */
+	private string $prefix;
 
 	/**
 	 * Create a new Redis cache instance.
@@ -66,120 +59,45 @@ class RedisCache implements CacheInterface {
 	 */
 	public function __construct( array $config ) {
 		$this->config = $config;
+		$this->prefix = CacheKey::installation( $config ) . ':';
 		$this->connect();
 	}
 
 	/**
-	 * Check whether Redis is installed, reachable, and usable.
-	 *
-	 * @param array<string, mixed> $config Application configuration map.
-	 * @return bool True if Redis passes connection and read/write tests.
-	 * @since 1.6.0
+	 * Connect to the selected database and verify this connection can serve cache traffic.
 	 */
-	public static function is_usable( array $config ): bool {
-		if ( ! extension_loaded( 'redis' ) || ! class_exists( '\Redis' ) ) {
-			return false;
+	private function connect(): void {
+		if ( ! class_exists( \Redis::class ) ) {
+			return;
 		}
 
-		$host     = ! empty( $config[ Constants::REDIS_HOST ] ) ? (string) $config[ Constants::REDIS_HOST ] : '127.0.0.1';
-		$port     = ! empty( $config[ Constants::REDIS_PORT ] ) ? (int) $config[ Constants::REDIS_PORT ] : Constants::DEFAULT_REDIS_PORT;
-		$database = isset( $config[ Constants::REDIS_DATABASE ] ) ? (int) $config[ Constants::REDIS_DATABASE ] : Constants::DEFAULT_REDIS_DATABASE;
-		$password = ! empty( $config[ Constants::REDIS_PASSWORD ] ) ? (string) $config[ Constants::REDIS_PASSWORD ] : '';
+		$host     = (string) ( $this->config[ Constants::REDIS_HOST ] ?? '' );
+		$port     = (int) ( $this->config[ Constants::REDIS_PORT ] ?? Constants::DEFAULT_REDIS_PORT );
+		$database = (int) ( $this->config[ Constants::REDIS_DATABASE ] ?? Constants::DEFAULT_REDIS_DATABASE );
+		$password = (string) ( $this->config[ Constants::REDIS_PASSWORD ] ?? '' );
 
 		try {
 			$redis = new \Redis();
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Probing connection safely.
-			$ok = @$redis->connect( $host, $port, 1.0 );
-			if ( ! $ok ) {
-				return false;
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Connection failures trigger driver fallback.
+			if ( ! @$redis->connect( '' === $host ? '127.0.0.1' : $host, $port, self::TIMEOUT_SECONDS ) ) {
+				return;
+			}
+			$redis->setOption( \Redis::OPT_READ_TIMEOUT, self::TIMEOUT_SECONDS );
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Authentication failures trigger driver fallback.
+			if ( '' !== $password && ! @$redis->auth( $password ) ) {
+				return;
+			}
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Reject an unavailable database without using database zero.
+			if ( 0 !== $database && ! @$redis->select( $database ) ) {
+				return;
 			}
 
-			if ( '' !== $password ) {
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Probing password safely.
-				if ( ! @$redis->auth( $password ) ) {
-					// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe close.
-					@$redis->close();
-					return false;
-				}
+			$test_key = $this->prefix . 'probe:' . bin2hex( random_bytes( 12 ) );
+			if ( $redis->setex( $test_key, 5, 'ok' ) && 'ok' === $redis->get( $test_key ) && 1 === $redis->del( $test_key ) ) {
+				$this->client = $redis;
 			}
-
-			if ( $database > 0 ) {
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe select.
-				@$redis->select( $database );
-			}
-
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe ping.
-			$pong = @$redis->ping();
-			if ( ! $pong ) {
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe close.
-				@$redis->close();
-				return false;
-			}
-
-			// Test read/write/delete.
-			$test_key = 'peakurl:test:' . bin2hex( random_bytes( 4 ) );
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe test write.
-			@$redis->setex( $test_key, 5, 'ok' );
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe test read.
-			$val = @$redis->get( $test_key );
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe test delete.
-			@$redis->del( $test_key );
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe close.
-			@$redis->close();
-
-			return 'ok' === $val;
-		} catch ( \Throwable ) {
-			return false;
-		}
-	}
-
-	/**
-	 * Establish connection to the Redis server.
-	 *
-	 * @return bool True on success.
-	 * @since 1.6.0
-	 */
-	private function connect(): bool {
-		if ( null !== $this->client ) {
-			return true;
-		}
-
-		if ( ! extension_loaded( 'redis' ) || ! class_exists( '\Redis' ) ) {
-			return false;
-		}
-
-		$host     = ! empty( $this->config[ Constants::REDIS_HOST ] ) ? (string) $this->config[ Constants::REDIS_HOST ] : '127.0.0.1';
-		$port     = ! empty( $this->config[ Constants::REDIS_PORT ] ) ? (int) $this->config[ Constants::REDIS_PORT ] : Constants::DEFAULT_REDIS_PORT;
-		$database = isset( $this->config[ Constants::REDIS_DATABASE ] ) ? (int) $this->config[ Constants::REDIS_DATABASE ] : Constants::DEFAULT_REDIS_DATABASE;
-		$password = ! empty( $this->config[ Constants::REDIS_PASSWORD ] ) ? (string) $this->config[ Constants::REDIS_PASSWORD ] : '';
-
-		try {
-			$redis = new \Redis();
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe connection.
-			$ok = @$redis->connect( $host, $port, 1.0 );
-			if ( ! $ok ) {
-				return false;
-			}
-
-			if ( '' !== $password ) {
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe auth.
-				if ( ! @$redis->auth( $password ) ) {
-					// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe close.
-					@$redis->close();
-					return false;
-				}
-			}
-
-			if ( $database > 0 ) {
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe select.
-				@$redis->select( $database );
-			}
-
-			$this->client = $redis;
-			return true;
-		} catch ( \Throwable ) {
-			$this->client = null;
-			return false;
+		} catch ( \RedisException | \ValueError ) {
+			// The resolver will try the next driver.
 		}
 	}
 
@@ -187,26 +105,21 @@ class RedisCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function get( string $key ): mixed {
-		if ( ! $this->connect() || null === $this->client ) {
+		if ( null === $this->client ) {
 			++$this->stats['misses'];
 			return null;
 		}
 
 		try {
-			$raw = $this->client->get( $key );
+			$raw = $this->client->get( $this->prefix . $key );
 			if ( false === $raw || null === $raw ) {
 				++$this->stats['misses'];
 				return null;
 			}
 
-			$data = json_decode( (string) $raw, true, 512, JSON_THROW_ON_ERROR );
-			if ( ! is_array( $data ) || ! isset( $data['value'] ) ) {
-				++$this->stats['misses'];
-				return null;
-			}
-
+			$value = json_decode( (string) $raw, true, 512, JSON_THROW_ON_ERROR );
 			++$this->stats['hits'];
-			return $data['value'];
+			return $value;
 		} catch ( \Throwable ) {
 			++$this->stats['errors'];
 			++$this->stats['misses'];
@@ -218,22 +131,16 @@ class RedisCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function set( string $key, mixed $value, int $ttl = 3600 ): bool {
-		if ( ! $this->connect() || null === $this->client ) {
+		if ( null === $this->client ) {
 			++$this->stats['errors'];
 			return false;
 		}
 
-		$envelope = array(
-			'version'    => Constants::CACHE_VERSION,
-			'created_at' => time(),
-			'value'      => $value,
-		);
-
 		try {
-			$encoded = json_encode( $envelope, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR );
+			$encoded = json_encode( $value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR );
 			$res     = $ttl > 0
-				? (bool) $this->client->setex( $key, $ttl, $encoded )
-				: (bool) $this->client->set( $key, $encoded );
+				? (bool) $this->client->setex( $this->prefix . $key, $ttl, $encoded )
+				: (bool) $this->client->set( $this->prefix . $key, $encoded );
 
 			if ( $res ) {
 				++$this->stats['sets'];
@@ -251,12 +158,14 @@ class RedisCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function delete( string $key ): bool {
-		if ( ! $this->connect() || null === $this->client ) {
+		if ( null === $this->client ) {
 			return false;
 		}
 
 		try {
-			$this->client->del( $key );
+			if ( false === $this->client->del( $this->prefix . $key ) ) {
+				return false;
+			}
 			++$this->stats['deletes'];
 			return true;
 		} catch ( \Throwable ) {
@@ -269,44 +178,54 @@ class RedisCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function has( string $key ): bool {
-		if ( ! $this->connect() || null === $this->client ) {
+		if ( null === $this->client ) {
 			return false;
 		}
 
 		try {
-			return (bool) $this->client->exists( $key );
+			return (bool) $this->client->exists( $this->prefix . $key );
 		} catch ( \Throwable ) {
 			return false;
 		}
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function remember( string $key, int $ttl, callable $callback ): mixed {
-		$cached = $this->get( $key );
-		if ( null !== $cached ) {
-			return $cached;
-		}
-
-		$value = $callback();
-		$this->set( $key, $value, $ttl );
-		return $value;
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function clear(): bool {
-		if ( ! $this->connect() || null === $this->client ) {
+		if ( null === $this->client ) {
 			return false;
 		}
 
 		try {
-			return (bool) $this->client->flushDB();
+			foreach ( $this->key_batches() as $keys ) {
+				if ( false === $this->client->del( $keys ) ) {
+					return false;
+				}
+			}
+			return true;
 		} catch ( \Throwable ) {
 			return false;
 		}
+	}
+
+	/**
+	 * Iterate over this installation's keys in the configured Redis database.
+	 *
+	 * @return \Generator<int, array<int, string>>
+	 */
+	private function key_batches(): \Generator {
+		$cursor = null;
+		$this->client->clearLastError();
+		do {
+			$keys = $this->client->scan( $cursor, $this->prefix . '*', 256 );
+			if ( false === $keys && null !== $this->client->getLastError() ) {
+				throw new \RedisException( 'Could not scan cache keys.' );
+			}
+			if ( ! empty( $keys ) ) {
+				yield $keys;
+			}
+		} while ( 0 !== $cursor && null !== $cursor );
 	}
 
 	/**
@@ -320,12 +239,17 @@ class RedisCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function get_stats(): array {
-		$info = null;
-		if ( $this->connect() && null !== $this->client ) {
+		$info  = null;
+		$count = null;
+		if ( null !== $this->client ) {
 			try {
-				$info = $this->client->info();
+				$info  = $this->client->info( 'server' );
+				$count = 0;
+				foreach ( $this->key_batches() as $keys ) {
+					$count += count( $keys );
+				}
 			} catch ( \Throwable ) {
-				$info = null;
+				$count = null;
 			}
 		}
 
@@ -337,6 +261,7 @@ class RedisCache implements CacheInterface {
 				'host'       => ! empty( $this->config[ Constants::REDIS_HOST ] ) ? (string) $this->config[ Constants::REDIS_HOST ] : '127.0.0.1',
 				'port'       => ! empty( $this->config[ Constants::REDIS_PORT ] ) ? (int) $this->config[ Constants::REDIS_PORT ] : Constants::DEFAULT_REDIS_PORT,
 				'redis_info' => $info,
+				'items'      => $count,
 			),
 			$this->stats
 		);
@@ -346,6 +271,6 @@ class RedisCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function is_available(): bool {
-		return $this->connect() && null !== $this->client;
+		return null !== $this->client;
 	}
 }

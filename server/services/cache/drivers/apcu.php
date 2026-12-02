@@ -12,7 +12,8 @@ declare(strict_types=1);
 
 namespace PeakURL\Services\Cache\Drivers;
 
-use PeakURL\Services\Cache\CacheInterface;
+use PeakURL\Services\Cache\CacheDriver;
+use PeakURL\Services\Cache\CacheKey;
 
 // If this file is called directly, abort.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,21 +25,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.6.0
  */
-class ApcuCache implements CacheInterface {
+class ApcuCache extends CacheDriver {
 
-	/**
-	 * In-memory operational metrics for the current request cycle.
-	 *
-	 * @var array<string, int>
-	 * @since 1.6.0
-	 */
-	private array $stats = array(
-		'hits'    => 0,
-		'misses'  => 0,
-		'sets'    => 0,
-		'deletes' => 0,
-		'errors'  => 0,
-	);
+	/** Physical key prefix for this installation. */
+	private string $prefix;
+
+	/** @param array<string, mixed> $config Runtime configuration. */
+	public function __construct( array $config ) {
+		$this->prefix = CacheKey::installation( $config ) . ':';
+	}
 
 	/**
 	 * Determine if APCu is installed, enabled, and functioning.
@@ -47,29 +42,7 @@ class ApcuCache implements CacheInterface {
 	 * @since 1.6.0
 	 */
 	public static function is_usable(): bool {
-		if ( ! extension_loaded( 'apcu' ) ) {
-			return false;
-		}
-
-		if ( ! filter_var( ini_get( 'apc.enabled' ), FILTER_VALIDATE_BOOLEAN ) ) {
-			return false;
-		}
-
-		if ( 'cli' === PHP_SAPI && ! filter_var( ini_get( 'apc.enable_cli' ), FILTER_VALIDATE_BOOLEAN ) ) {
-			return false;
-		}
-
-		// Perform real store/fetch/delete test.
-		$test_key = 'peakurl:test:' . bin2hex( random_bytes( 4 ) );
-		if ( ! apcu_store( $test_key, 'ok', 5 ) ) {
-			return false;
-		}
-
-		$success = false;
-		$value   = apcu_fetch( $test_key, $success );
-		apcu_delete( $test_key );
-
-		return $success && 'ok' === $value;
+		return function_exists( 'apcu_enabled' ) && apcu_enabled();
 	}
 
 	/**
@@ -77,7 +50,7 @@ class ApcuCache implements CacheInterface {
 	 */
 	public function get( string $key ): mixed {
 		$success = false;
-		$value   = apcu_fetch( $key, $success );
+		$value   = apcu_fetch( $this->prefix . $key, $success );
 
 		if ( ! $success ) {
 			++$this->stats['misses'];
@@ -92,7 +65,7 @@ class ApcuCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function set( string $key, mixed $value, int $ttl = 3600 ): bool {
-		$result = apcu_store( $key, $value, $ttl );
+		$result = apcu_store( $this->prefix . $key, $value, $ttl );
 		if ( $result ) {
 			++$this->stats['sets'];
 		} else {
@@ -105,37 +78,23 @@ class ApcuCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function delete( string $key ): bool {
-		$result = apcu_delete( $key );
+		$result = apcu_delete( $this->prefix . $key );
 		++$this->stats['deletes'];
-		return $result;
+		return $result || ! $this->has( $key );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function has( string $key ): bool {
-		return apcu_exists( $key );
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	public function remember( string $key, int $ttl, callable $callback ): mixed {
-		$cached = $this->get( $key );
-		if ( null !== $cached ) {
-			return $cached;
-		}
-
-		$value = $callback();
-		$this->set( $key, $value, $ttl );
-		return $value;
+		return apcu_exists( $this->prefix . $key );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function clear(): bool {
-		return apcu_clear_cache();
+		return apcu_delete( $this->entries() );
 	}
 
 	/**
@@ -149,21 +108,22 @@ class ApcuCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function get_stats(): array {
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe APCu memory inspection.
-		$memory_info = function_exists( 'apcu_sma_info' ) ? @apcu_sma_info( true ) : null;
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Safe APCu cache inspection.
-		$cache_info = function_exists( 'apcu_cache_info' ) ? @apcu_cache_info( true ) : null;
-
+		$entries = $this->entries();
 		return array_merge(
 			array(
-				'driver'      => 'apcu',
-				'available'   => self::is_usable(),
-				'enabled'     => true,
-				'memory_info' => $memory_info,
-				'cache_info'  => $cache_info,
+				'driver'    => 'apcu',
+				'available' => self::is_usable(),
+				'enabled'   => true,
+				'sizeBytes' => $entries->getTotalSize(),
+				'items'     => $entries->getTotalCount(),
 			),
 			$this->stats
 		);
+	}
+
+	/** Select only keys owned by this installation. */
+	private function entries(): \APCUIterator {
+		return new \APCUIterator( '/^' . preg_quote( $this->prefix, '/' ) . '/', APC_ITER_KEY );
 	}
 
 	/**

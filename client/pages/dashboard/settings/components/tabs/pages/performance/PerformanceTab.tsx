@@ -122,7 +122,8 @@ export function PerformanceTab({
 	const isRtl = isDocumentRtl();
 	const direction = isRtl ? "rtl" : "ltr";
 
-	const configuredDriver = status?.configuredDriver || "auto";
+	const configuredDriver =
+		status?.enabled === false ? "none" : status?.configuredDriver || "auto";
 	const defaultTtl = status?.defaultTtl ?? 3600;
 	const negativeTtl = status?.negativeTtl ?? 60;
 
@@ -178,7 +179,7 @@ export function PerformanceTab({
 				disabled: !isFileAvailable,
 			},
 			{
-				value: "null",
+				value: "none",
 				label: __("Disabled (Direct Database Queries)"),
 			},
 		],
@@ -207,12 +208,12 @@ export function PerformanceTab({
 
 	const effectiveDefaultTtl =
 		"custom" === selectedTtlPreset
-			? Math.max(0, parseInt(customTtl, 10) || 3600)
+			? Math.max(0, Number(customTtl || 3600))
 			: parseInt(selectedTtlPreset, 10) || 3600;
 
 	const effectiveNegativeTtl =
 		"custom" === selectedNegativePreset
-			? Math.max(0, parseInt(customNegativeTtl, 10) || 60)
+			? Math.max(0, Number(customNegativeTtl || 60))
 			: parseInt(selectedNegativePreset, 10) || 60;
 
 	const hasUnsavedChanges =
@@ -248,7 +249,7 @@ export function PerformanceTab({
 
 	const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const enabled = "null" !== driver && "none" !== driver;
+		const enabled = "none" !== driver;
 		await onSave({
 			enabled,
 			driver,
@@ -292,13 +293,19 @@ export function PerformanceTab({
 											: __("%s cached files"),
 										formatCount(status.fileCount)
 									)
-								: formatByteSize(status?.sizeBytes, __("0 B"))
+								: formatByteSize(
+										status?.sizeBytes,
+										__("Unavailable")
+									)
 						}
 						helperText={
 							status?.fileCount !== undefined &&
 							status?.fileCount !== null &&
 							status?.sizeBytes
-								? formatByteSize(status?.sizeBytes, __("0 B"))
+								? formatByteSize(
+										status?.sizeBytes,
+										__("Unavailable")
+									)
 								: undefined
 						}
 						valueDirection="ltr"
@@ -407,7 +414,7 @@ export function PerformanceTab({
 								<div>
 									<Input
 										type="number"
-										min={1}
+										min={0}
 										max={31536000}
 										label={__(
 											"Custom Redirect TTL (seconds)"
@@ -417,7 +424,7 @@ export function PerformanceTab({
 											setCustomTtl(e.target.value)
 										}
 										helperText={__(
-											"Enter the redirect destination cache lifetime in seconds."
+											"Enter the lifetime in seconds. Use 0 to disable redirect caching."
 										)}
 										disabled={isSaving}
 									/>
@@ -442,7 +449,7 @@ export function PerformanceTab({
 								<div>
 									<Input
 										type="number"
-										min={1}
+										min={0}
 										max={86400}
 										label={__(
 											"Custom Negative TTL (seconds)"
@@ -452,7 +459,7 @@ export function PerformanceTab({
 											setCustomNegativeTtl(e.target.value)
 										}
 										helperText={__(
-											"Enter the 404 negative lookup cache lifetime in seconds."
+											"Enter the lifetime in seconds. Use 0 to disable caching of missing links."
 										)}
 										disabled={isSaving}
 									/>

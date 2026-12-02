@@ -18,12 +18,12 @@ use PeakURL\Core\Auth\Authorization;
 use PeakURL\Core\Auth\Roles;
 use PeakURL\Core\Config\Constants;
 use PeakURL\Core\Config\Configuration;
-use PeakURL\Core\Config\Environment;
 use PeakURL\Core\Errors\ApiException;
 use PeakURL\Features\Auth\Service as AuthService;
 use PeakURL\Http\Request;
 use PeakURL\Services\Cache\CacheInterface;
 use PeakURL\Services\Cache\CacheManager;
+use PeakURL\Services\Cache\Drivers\FileCache;
 use PeakURL\Services\Captcha;
 use PeakURL\Services\Crypto;
 use PeakURL\Services\Database\Connection;
@@ -1000,52 +1000,35 @@ class Service {
 	public function save_cache_configuration( Request $request, array $payload ): array {
 		$this->get_performance_user( $request );
 
-		if ( array_key_exists( 'enabled', $payload ) ) {
-			$enabled = (bool) $payload['enabled'];
-			$this->settings_api->update_option(
-				Constants::SETTING_CACHE_ENABLED,
-				$enabled ? '1' : '0',
-				Date::now(),
-				true,
-			);
+		$options = $this->validator->validate_cache_settings( $payload );
+		if ( empty( $options ) ) {
+			return $this->get_cache_status( $request );
 		}
 
-		if ( ! empty( $payload['driver'] ) && is_string( $payload['driver'] ) ) {
-			$driver        = strtolower( trim( $payload['driver'] ) );
-			$valid_drivers = array( 'auto', 'redis', 'apcu', 'file', 'filesystem', 'null', 'none' );
-			if ( in_array( $driver, $valid_drivers, true ) ) {
-				$this->settings_api->update_option(
-					Constants::SETTING_CACHE_DRIVER,
-					$driver,
-					Date::now(),
-					true,
-				);
+		$now = Date::now();
+		$this->db->begin_transaction();
+		try {
+			foreach ( $options as $key => $value ) {
+				$this->settings_api->update_option( $key, $value, $now );
 			}
+			$this->db->commit();
+		} catch ( \Throwable $exception ) {
+			$this->db->roll_back();
+			throw $exception;
 		}
 
-		if ( isset( $payload['defaultTtl'] ) && is_numeric( $payload['defaultTtl'] ) ) {
-			$ttl = max( 0, (int) $payload['defaultTtl'] );
-			$this->settings_api->update_option(
-				Constants::SETTING_CACHE_DEFAULT_TTL,
-				(string) $ttl,
-				Date::now(),
-				true,
-			);
-		}
+		$previous            = $this->cache_service;
+		$manager             = CacheManager::current( $this->config, $this->settings_api, true );
+		$this->cache_service = $manager->driver;
+		$this->links_api?->set_cache( $manager->links );
 
-		if ( isset( $payload['negativeTtl'] ) && is_numeric( $payload['negativeTtl'] ) ) {
-			$ttl = max( 0, (int) $payload['negativeTtl'] );
-			$this->settings_api->update_option(
-				Constants::SETTING_CACHE_NEGATIVE_TTL,
-				(string) $ttl,
-				Date::now(),
-				true,
-			);
+		$cleared = $this->cache_service->clear();
+		if ( $previous->get_driver_name() !== $this->cache_service->get_driver_name() ) {
+			$cleared = $previous->clear() && $cleared;
 		}
-
-		// Clear active cache driver on setting update and refresh active driver.
-		$this->cache_service->clear();
-		$this->reload_cache_service();
+		if ( ! $cleared ) {
+			throw new ApiException( __( 'Cache settings were saved, but the cache could not be fully cleared.', 'peakurl' ), 500 );
+		}
 
 		return $this->get_cache_status( $request );
 	}
@@ -1060,60 +1043,27 @@ class Service {
 	public function clear_cache( Request $request ): array {
 		$this->get_performance_user( $request );
 
-		// Clear active cache driver.
-		$this->cache_service->clear();
-
-		// Clean disk files if content/cache exists.
-		$content_dir = (string) ( $this->config[ Constants::CONTENT_DIR ] ?? Environment::get_instance()->get_content_path() );
-		$custom_path = (string) ( $this->config[ Constants::CACHE_PATH ] ?? '' );
-		$cache_dir   = ! empty( $custom_path )
-			? rtrim( $custom_path, '/\\' )
-			: rtrim( $content_dir, '/\\' ) . '/' . Constants::CACHE_DIRECTORY;
-
-		if ( is_dir( $cache_dir ) ) {
-			$file_driver = new \PeakURL\Services\Cache\Drivers\FileCache( $content_dir, $custom_path );
-			$file_driver->clear();
+		$this->purge_driver( $this->cache_service );
+		if ( ! $this->cache_service instanceof FileCache ) {
+			$config      = CacheManager::current( $this->config, $this->settings_api )->config;
+			$content_dir = $config[ Constants::CONTENT_DIR ];
+			if ( is_dir( FileCache::directory( $config, $content_dir ) ) ) {
+				$this->purge_driver( new FileCache( $config, $content_dir ) );
+			}
 		}
 
 		return $this->get_cache_status( $request );
 	}
 
 	/**
-	 * Re-initialize the active cache driver instance when settings change.
+	 * Surface a failed purge to the administrator.
 	 *
-	 * @return CacheInterface
-	 * @since 1.6.0
+	 * @param CacheInterface $driver Installation-scoped cache.
+	 * @throws ApiException When the backend cannot purge its entries.
 	 */
-	public function reload_cache_service(): CacheInterface {
-		$content_dir         = (string) ( $this->config[ Constants::CONTENT_DIR ] ?? Environment::get_instance()->get_content_path() );
-		$effective_config    = $this->merge_cache_settings( $this->config );
-		$this->cache_service = CacheManager::resolve( $effective_config, $content_dir );
-		if ( $this->links_api ) {
-			$this->links_api->set_cache( $this->cache_service );
+	private function purge_driver( CacheInterface $driver ): void {
+		if ( ! $driver->clear() ) {
+			throw new ApiException( __( 'Could not clear the object cache.', 'peakurl' ), 500 );
 		}
-		return $this->cache_service;
-	}
-
-	/**
-	 * Merge settings table overrides into the runtime cache configuration map.
-	 *
-	 * @param array<string, mixed> $config Configuration map.
-	 * @return array<string, mixed>
-	 * @since 1.6.0
-	 */
-	private function merge_cache_settings( array $config ): array {
-		$effective = $config;
-
-		$stored_enabled = $this->settings_api->get_option( Constants::SETTING_CACHE_ENABLED );
-		if ( null !== $stored_enabled && '' !== trim( $stored_enabled ) ) {
-			$effective[ Constants::CACHE_ENABLED ] = filter_var( $stored_enabled, FILTER_VALIDATE_BOOLEAN );
-		}
-
-		$stored_driver = $this->settings_api->get_option( Constants::SETTING_CACHE_DRIVER );
-		if ( null !== $stored_driver && '' !== trim( $stored_driver ) ) {
-			$effective[ Constants::CACHE_DRIVER ] = $stored_driver;
-		}
-
-		return $effective;
 	}
 }

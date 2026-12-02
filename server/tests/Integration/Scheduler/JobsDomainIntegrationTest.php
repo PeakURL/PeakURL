@@ -81,8 +81,7 @@ class JobsDomainIntegrationTest extends TestCase {
 		$this->geoip_service = $geoip;
 		$roles               = new Roles();
 		$authorization       = new Authorization( $roles );
-		$cache               = new NullCache();
-		$links_api           = new LinksApi( $this->db, $cache );
+		$links_api           = new LinksApi( $this->db );
 
 		$this->auth_service = new AuthService(
 			$this->db,
@@ -187,7 +186,7 @@ class JobsDomainIntegrationTest extends TestCase {
 			VALUES ('{$link_id}', 1, '{$code}', '{$code}', 'Expired Test', 'https://example.com', 'active', '{$past}', '{$now}', '{$now}')"
 		);
 
-		$job     = new ExpiredLinksJob( $this->db, null, 100, null, $this->links_service );
+		$job     = new ExpiredLinksJob( $this->db, new LinksApi( $this->db ), $this->links_service );
 		$context = new ExecutionContext( 'peakurl_expired_links', 'run_test_1', 1, false, $now );
 		$result  = $job->execute( $context );
 
@@ -316,24 +315,22 @@ class JobsDomainIntegrationTest extends TestCase {
 		$cache_base = sys_get_temp_dir() . '/peakurl_test_cache_' . bin2hex( random_bytes( 4 ) );
 		mkdir( $cache_base, 0777, true );
 
-		$file_cache = new FileCache( $cache_base, $cache_base );
+		$file_cache = new FileCache( array(), $cache_base );
 		$file_cache->set( 'active_key', 'active_value', 3600 );
 
-		// Manually create an expired cache file.
-		$expired_file = $cache_base . '/expired_item.cache';
+		$file_cache->set( 'expired_key', 'expired_value', 60 );
+		$hash         = hash( 'sha256', 'expired_key' );
+		$expired_file = $file_cache->get_cache_dir() . '/' . substr( $hash, 0, 2 ) . '/' . $hash . '.cache';
 		file_put_contents(
 			$expired_file,
-			peakurl_json_encode(
+			json_encode(
 				array(
 					'value'      => 'expired_value',
-					'expires_at' => time() - 3600,
+					'expires_at' => time() - 1,
 				)
 			)
 		);
-
-		// Create protected security file.
-		$htaccess_file = $cache_base . '/.htaccess';
-		file_put_contents( $htaccess_file, 'Deny from all' );
+		$htaccess_file = $file_cache->get_cache_dir() . '/.htaccess';
 
 		$job     = new CacheCleanupJob( $file_cache );
 		$context = new ExecutionContext( 'peakurl_cache_cleanup', 'run_test_file_cache', 1, false, Date::now() );
@@ -346,9 +343,7 @@ class JobsDomainIntegrationTest extends TestCase {
 		$this->assertSame( 'active_value', $file_cache->get( 'active_key' ) );
 
 		// Clean up.
-		$file_cache->clear();
-		@unlink( $htaccess_file );
-		@rmdir( $cache_base );
+		\PeakURL\Tests\Support\FilesystemHelper::recursive_delete( $cache_base );
 	}
 
 	public function test_import_export_cleanup_job_cleans_scratch_files_and_preserves_protected(): void {

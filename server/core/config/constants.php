@@ -238,8 +238,6 @@ class Constants {
 	public const string SETTING_CACHE_DEFAULT_TTL = 'cache_default_ttl';
 	/** Settings key storing negative cache TTL in seconds. */
 	public const string SETTING_CACHE_NEGATIVE_TTL = 'cache_negative_ttl';
-	/** Cache format generation version. */
-	public const int CACHE_VERSION = 1;
 	/** Default cache driver selection mode. */
 	public const string CACHE_DEFAULT_DRIVER = 'auto';
 	/** Default cache enabled status. */
@@ -248,8 +246,6 @@ class Constants {
 	public const int CACHE_LINK_TTL = 3600;
 	/** Default negative lookup TTL in seconds (60 seconds). */
 	public const int CACHE_NEGATIVE_TTL = 60;
-	/** Default dashboard query TTL in seconds (60 seconds). */
-	public const int CACHE_DASHBOARD_TTL = 60;
 	/** Default cache directory relative to content root. */
 	public const string CACHE_DIRECTORY = 'cache';
 	/** Default Redis port. */

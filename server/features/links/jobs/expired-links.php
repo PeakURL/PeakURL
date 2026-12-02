@@ -15,8 +15,6 @@ use PeakURL\Core\Scheduler\ExecutionContext;
 use PeakURL\Core\Scheduler\ExecutionResult;
 use PeakURL\Core\Scheduler\JobHandlerInterface;
 use PeakURL\Features\Links\Service as LinksService;
-use PeakURL\Services\Cache\CacheInterface;
-use PeakURL\Services\Cache\CacheKey;
 use PeakURL\Services\Database\PeakURL_DB;
 use PeakURL\Utils\Date;
 
@@ -44,20 +42,12 @@ class ExpiredLinksJob implements JobHandlerInterface {
 	private PeakURL_DB $db;
 
 	/**
-	 * Optional cache driver for invalidation.
+	 * Links API for link cache invalidation.
 	 *
-	 * @var CacheInterface|null
+	 * @var LinksApi
 	 * @since 1.7.0
 	 */
-	private ?CacheInterface $cache;
-
-	/**
-	 * Optional LinksApi for link cache invalidation.
-	 *
-	 * @var LinksApi|null
-	 * @since 1.7.0
-	 */
-	private ?LinksApi $links_api;
+	private LinksApi $links_api;
 
 	/**
 	 * Optional Links domain service.
@@ -79,21 +69,18 @@ class ExpiredLinksJob implements JobHandlerInterface {
 	 * Create a new expired links processing job.
 	 *
 	 * @param PeakURL_DB         $db            Database wrapper.
-	 * @param CacheInterface|null $cache         Optional cache service.
 	 * @param int                $batch_limit   Batch processing limit.
-	 * @param LinksApi|null      $links_api     Optional links API dependency.
+	 * @param LinksApi           $links_api     Links API dependency.
 	 * @param LinksService|null  $links_service Optional links domain service.
 	 * @since 1.7.0
 	 */
 	public function __construct(
 		PeakURL_DB $db,
-		?CacheInterface $cache = null,
-		int $batch_limit = 100,
-		?LinksApi $links_api = null,
-		?LinksService $links_service = null
+		LinksApi $links_api,
+		?LinksService $links_service = null,
+		int $batch_limit = 100
 	) {
 		$this->db            = $db;
-		$this->cache         = $cache;
 		$this->batch_limit   = max( 1, min( 500, $batch_limit ) );
 		$this->links_api     = $links_api;
 		$this->links_service = $links_service;
@@ -160,28 +147,7 @@ class ExpiredLinksJob implements JobHandlerInterface {
 			$ids
 		);
 
-		if ( null !== $this->links_api ) {
-			foreach ( $due_links as $link ) {
-				$this->links_api->invalidate_link_cache( $link );
-			}
-		} elseif ( null !== $this->cache ) {
-			foreach ( $due_links as $link ) {
-				$id    = (string) ( $link['id'] ?? '' );
-				$code  = (string) ( $link['short_code'] ?? '' );
-				$alias = (string) ( $link['alias'] ?? '' );
-				if ( '' !== $id ) {
-					$this->cache->delete( CacheKey::link_id( $id ) );
-				}
-				if ( '' !== $code ) {
-					$this->cache->delete( CacheKey::link_lookup( $code ) );
-					$this->cache->delete( CacheKey::link_missing( $code ) );
-				}
-				if ( '' !== $alias && $alias !== $code ) {
-					$this->cache->delete( CacheKey::link_lookup( $alias ) );
-					$this->cache->delete( CacheKey::link_missing( $alias ) );
-				}
-			}
-		}
+		$this->links_api->invalidate_link_cache( ...$due_links );
 
 		$due_count = count( $ids );
 		$message   = 1 === $due_count

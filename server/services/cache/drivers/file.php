@@ -14,7 +14,8 @@ declare(strict_types=1);
 namespace PeakURL\Services\Cache\Drivers;
 
 use PeakURL\Core\Config\Constants;
-use PeakURL\Services\Cache\CacheInterface;
+use PeakURL\Services\Cache\CacheDriver;
+use PeakURL\Services\Cache\CacheKey;
 
 // If this file is called directly, abort.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.6.0
  */
-class FileCache implements CacheInterface {
+class FileCache extends CacheDriver {
 
 	/**
 	 * Absolute base directory for file cache storage.
@@ -37,70 +38,29 @@ class FileCache implements CacheInterface {
 	private string $cache_dir;
 
 	/**
-	 * In-memory operational metrics for the current request cycle.
-	 *
-	 * @var array<string, int>
-	 * @since 1.6.0
-	 */
-	private array $stats = array(
-		'hits'    => 0,
-		'misses'  => 0,
-		'sets'    => 0,
-		'deletes' => 0,
-		'errors'  => 0,
-	);
-
-	/**
 	 * Create a new filesystem cache instance.
 	 *
-	 * @param string $content_dir Base content directory path.
-	 * @param string $custom_path Optional custom directory override.
-	 * @since 1.6.0
+	 * @param array<string, mixed> $config      Runtime configuration.
+	 * @param string               $content_dir Installation content directory.
 	 */
-	public function __construct( string $content_dir, string $custom_path = '' ) {
-		$this->cache_dir = ! empty( $custom_path )
-			? rtrim( $custom_path, '/\\' )
-			: rtrim( $content_dir, '/\\' ) . '/' . Constants::CACHE_DIRECTORY;
-
+	public function __construct( array $config, string $content_dir ) {
+		$this->cache_dir = self::directory( $config, $content_dir );
 		$this->ensure_directory_structure();
 	}
 
 	/**
-	 * Check whether the filesystem cache is usable in the current environment.
+	 * Locate the install-owned directory, including when several sites share a custom root.
 	 *
-	 * @param string $content_dir Base content directory path.
-	 * @param string $custom_path Optional custom directory override.
-	 * @return bool True if directory is writable and read/write test passes.
-	 * @since 1.6.0
+	 * @param array<string, mixed> $config      Runtime configuration.
+	 * @param string               $content_dir Installation content directory.
 	 */
-	public static function is_usable( string $content_dir, string $custom_path = '' ): bool {
-		$dir = ! empty( $custom_path )
-			? rtrim( $custom_path, '/\\' )
-			: rtrim( $content_dir, '/\\' ) . '/' . Constants::CACHE_DIRECTORY;
-
-		if ( ! is_dir( $dir ) ) {
-			if ( ! @mkdir( $dir, 0755, true ) && ! is_dir( $dir ) ) {
-				return false;
-			}
+	public static function directory( array $config, string $content_dir ): string {
+		$config[ Constants::CONTENT_DIR ] ??= $content_dir;
+		$root                               = (string) ( $config[ Constants::CACHE_PATH ] ?? '' );
+		if ( '' === $root ) {
+			$root = rtrim( $content_dir, '/\\' ) . '/' . Constants::CACHE_DIRECTORY;
 		}
-
-		if ( ! is_writable( $dir ) ) {
-			return false;
-		}
-
-		// Perform read/write/delete test.
-		$test_file = $dir . '/.peakurl_test_' . bin2hex( random_bytes( 4 ) );
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Probing writability.
-		if ( false === @file_put_contents( $test_file, 'test' ) ) {
-			return false;
-		}
-
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Probing readability.
-		$read_back = @file_get_contents( $test_file );
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Cleaning test file.
-		@unlink( $test_file );
-
-		return 'test' === $read_back;
+		return rtrim( $root, '/\\' ) . '/' . CacheKey::installation( $config );
 	}
 
 	/**
@@ -109,7 +69,7 @@ class FileCache implements CacheInterface {
 	public function get( string $key ): mixed {
 		$path = $this->get_cache_file_path( $key );
 
-		if ( ! file_exists( $path ) ) {
+		if ( ! $this->is_owned_path( $path ) || ! is_file( $path ) ) {
 			++$this->stats['misses'];
 			return null;
 		}
@@ -117,7 +77,6 @@ class FileCache implements CacheInterface {
 		$raw = @file_get_contents( $path );
 		if ( false === $raw || '' === $raw ) {
 			++$this->stats['misses'];
-			@unlink( $path );
 			return null;
 		}
 
@@ -126,26 +85,17 @@ class FileCache implements CacheInterface {
 		} catch ( \Throwable ) {
 			++$this->stats['errors'];
 			++$this->stats['misses'];
-			@unlink( $path );
 			return null;
 		}
 
-		if ( ! is_array( $data ) || ! isset( $data['version'], $data['expires_at'], $data['value'] ) ) {
+		if ( ! is_array( $data ) || ! isset( $data['expires_at'], $data['value'] ) ) {
 			++$this->stats['misses'];
-			@unlink( $path );
-			return null;
-		}
-
-		if ( Constants::CACHE_VERSION !== (int) $data['version'] ) {
-			++$this->stats['misses'];
-			@unlink( $path );
 			return null;
 		}
 
 		$expires_at = (int) $data['expires_at'];
-		if ( $expires_at > 0 && time() > $expires_at ) {
+		if ( $expires_at > 0 && time() >= $expires_at ) {
 			++$this->stats['misses'];
-			@unlink( $path );
 			return null;
 		}
 
@@ -160,14 +110,12 @@ class FileCache implements CacheInterface {
 		$path = $this->get_cache_file_path( $key );
 		$dir  = dirname( $path );
 
-		if ( ! is_dir( $dir ) && ! @mkdir( $dir, 0755, true ) && ! is_dir( $dir ) ) {
+		if ( ! $this->is_owned_path( $path ) || ( ! is_dir( $dir ) && ! @mkdir( $dir, 0755, true ) && ! is_dir( $dir ) ) ) {
 			++$this->stats['errors'];
 			return false;
 		}
 
 		$envelope = array(
-			'version'    => Constants::CACHE_VERSION,
-			'created_at' => time(),
 			'expires_at' => $ttl > 0 ? time() + $ttl : 0,
 			'value'      => $value,
 		);
@@ -189,14 +137,9 @@ class FileCache implements CacheInterface {
 		}
 
 		if ( ! @rename( $tmp_path, $path ) ) {
-			// Fallback copy on systems where cross-device renames might fail.
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Fallback copy.
-			if ( ! @copy( $tmp_path, $path ) ) {
-				++$this->stats['errors'];
-				@unlink( $tmp_path );
-				return false;
-			}
+			++$this->stats['errors'];
 			@unlink( $tmp_path );
+			return false;
 		}
 
 		++$this->stats['sets'];
@@ -208,8 +151,9 @@ class FileCache implements CacheInterface {
 	 */
 	public function delete( string $key ): bool {
 		$path = $this->get_cache_file_path( $key );
-		if ( file_exists( $path ) ) {
-			@unlink( $path );
+		if ( ! $this->is_owned_path( $path ) || ( is_file( $path ) && ! @unlink( $path ) && file_exists( $path ) ) ) {
+			++$this->stats['errors'];
+			return false;
 		}
 		++$this->stats['deletes'];
 		return true;
@@ -225,24 +169,18 @@ class FileCache implements CacheInterface {
 	/**
 	 * {@inheritDoc}
 	 */
-	public function remember( string $key, int $ttl, callable $callback ): mixed {
-		$cached = $this->get( $key );
-		if ( null !== $cached ) {
-			return $cached;
-		}
-
-		$value = $callback();
-		$this->set( $key, $value, $ttl );
-		return $value;
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
 	public function clear(): bool {
-		$this->recursive_delete_files( $this->cache_dir );
-		$this->ensure_directory_structure();
-		return true;
+		$success = true;
+		try {
+			foreach ( $this->files() as $path ) {
+				if ( ! @unlink( $path ) && file_exists( $path ) ) {
+					$success = false;
+				}
+			}
+		} catch ( \UnexpectedValueException ) {
+			return false;
+		}
+		return $success && $this->is_available();
 	}
 
 	/**
@@ -272,7 +210,7 @@ class FileCache implements CacheInterface {
 	 * {@inheritDoc}
 	 */
 	public function is_available(): bool {
-		return is_dir( $this->cache_dir ) && is_writable( $this->cache_dir );
+		return ! is_link( $this->cache_dir ) && is_dir( $this->cache_dir ) && is_readable( $this->cache_dir ) && is_writable( $this->cache_dir ) && is_file( $this->cache_dir . '/.htaccess' ) && ! is_link( $this->cache_dir . '/.htaccess' );
 	}
 
 	/**
@@ -292,81 +230,64 @@ class FileCache implements CacheInterface {
 	 * @since 1.7.0
 	 */
 	public function purge_expired(): int {
-		if ( ! is_dir( $this->cache_dir ) ) {
-			return 0;
+		$deleted = 0;
+		$now     = time();
+		foreach ( $this->files() as $path ) {
+			$envelope = json_decode( (string) @file_get_contents( $path ), true );
+			if ( isset( $envelope['expires_at'], $envelope['value'] ) &&
+				( 0 === $envelope['expires_at'] || $envelope['expires_at'] > $now ) ) {
+				continue;
+			}
+			if ( @unlink( $path ) ) {
+				++$deleted;
+			}
 		}
+		return $deleted;
+	}
 
-		return $this->sweep_expired_directory( $this->cache_dir );
+	/** Yield only filenames and partitions generated by this driver. */
+	private function files(): \Generator {
+		if ( ! $this->is_available() ) {
+			return;
+		}
+		foreach ( new \FilesystemIterator( $this->cache_dir ) as $partition ) {
+			if ( $partition->isLink() || ! $partition->isDir() || ! preg_match( '/^[0-9a-f]{2}$/D', $partition->getFilename() ) ) {
+				continue;
+			}
+			foreach ( new \FilesystemIterator( $partition->getPathname() ) as $file ) {
+				if ( ! $file->isLink() && $file->isFile() && preg_match( '/^[0-9a-f]{64}\.cache$/D', $file->getFilename() ) ) {
+					yield $file->getPathname();
+				}
+			}
+		}
+	}
+
+	/** Return this installation's filesystem footprint for dashboard diagnostics. */
+	public function get_metrics(): array {
+		$size  = 0;
+		$count = 0;
+		try {
+			foreach ( $this->files() as $path ) {
+				$size += (int) @filesize( $path );
+				++$count;
+			}
+		} catch ( \UnexpectedValueException ) {
+			$size  = null;
+			$count = null;
+		}
+		return array(
+			'sizeBytes' => $size,
+			'fileCount' => $count,
+		);
 	}
 
 	/**
-	 * Recursively sweep and delete expired cache files in a directory.
+	 * Reject symbolic links within the cache tree.
 	 *
-	 * @param string $dir Directory to scan.
-	 * @return int Number of deleted expired files.
-	 * @since 1.7.0
+	 * @param string $path Generated cache path.
 	 */
-	private function sweep_expired_directory( string $dir ): int {
-		$deleted = 0;
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Scanning cache tree.
-		$items = @scandir( $dir );
-
-		if ( false === $items ) {
-			return 0;
-		}
-
-		$now = time();
-
-		foreach ( $items as $item ) {
-			if ( '.' === $item || '..' === $item || '.htaccess' === $item || 'index.html' === $item || 'index.php' === $item ) {
-				continue;
-			}
-
-			$path = $dir . '/' . $item;
-
-			if ( is_dir( $path ) ) {
-				$deleted += $this->sweep_expired_directory( $path );
-				// Remove subdirectory if empty.
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Checking if directory empty.
-				$remaining = @scandir( $path );
-				if ( is_array( $remaining ) && count( $remaining ) <= 2 ) {
-					// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Removing empty directory.
-					@rmdir( $path );
-				}
-				continue;
-			}
-
-			if ( ! str_ends_with( $item, '.cache' ) ) {
-				continue;
-			}
-
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Reading cache file safely.
-			$raw = @file_get_contents( $path );
-			if ( false === $raw || '' === $raw ) {
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Deleting corrupt cache file.
-				@unlink( $path );
-				++$deleted;
-				continue;
-			}
-
-			try {
-				$data = json_decode( $raw, true, 512, JSON_THROW_ON_ERROR );
-				if ( is_array( $data ) && isset( $data['expires_at'] ) ) {
-					$expires_at = (int) $data['expires_at'];
-					if ( $expires_at > 0 && $now > $expires_at ) {
-						// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Deleting expired cache file.
-						@unlink( $path );
-						++$deleted;
-					}
-				}
-			} catch ( \Throwable ) {
-				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Deleting corrupt cache file.
-				@unlink( $path );
-				++$deleted;
-			}
-		}
-
-		return $deleted;
+	private function is_owned_path( string $path ): bool {
+		return ! is_link( $this->cache_dir ) && ! is_link( dirname( $path ) ) && ! is_link( $path );
 	}
 
 	/**
@@ -377,20 +298,8 @@ class FileCache implements CacheInterface {
 	 * @since 1.6.0
 	 */
 	private function get_cache_file_path( string $key ): string {
-		$hash      = md5( $key );
-		$partition = substr( $hash, 0, 2 );
-
-		// Determine subsystem subdirectory based on key prefix.
-		$subsystem = 'general';
-		if ( str_contains( $key, ':link:' ) ) {
-			$subsystem = 'links';
-		} elseif ( str_contains( $key, ':dashboard:' ) ) {
-			$subsystem = 'dashboard';
-		} elseif ( str_contains( $key, ':transient:' ) ) {
-			$subsystem = 'transients';
-		}
-
-		return $this->cache_dir . '/' . $subsystem . '/' . $partition . '/' . $hash . '.cache';
+		$hash = hash( 'sha256', $key );
+		return $this->cache_dir . '/' . substr( $hash, 0, 2 ) . '/' . $hash . '.cache';
 	}
 
 	/**
@@ -400,6 +309,9 @@ class FileCache implements CacheInterface {
 	 * @since 1.6.0
 	 */
 	private function ensure_directory_structure(): void {
+		if ( is_link( $this->cache_dir ) ) {
+			return;
+		}
 		if ( ! is_dir( $this->cache_dir ) ) {
 			@mkdir( $this->cache_dir, 0755, true );
 		}
@@ -407,7 +319,7 @@ class FileCache implements CacheInterface {
 		if ( is_dir( $this->cache_dir ) ) {
 			// Web server access deny policy.
 			$htaccess = $this->cache_dir . '/.htaccess';
-			if ( ! file_exists( $htaccess ) ) {
+			if ( ! file_exists( $htaccess ) && ! is_link( $htaccess ) ) {
 				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Writing htaccess guard.
 				@file_put_contents(
 					$htaccess,
@@ -417,41 +329,9 @@ class FileCache implements CacheInterface {
 
 			// Empty index.html for servers ignoring .htaccess.
 			$index = $this->cache_dir . '/index.html';
-			if ( ! file_exists( $index ) ) {
+			if ( ! file_exists( $index ) && ! is_link( $index ) ) {
 				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Writing index guard.
 				@file_put_contents( $index, "<!DOCTYPE html><html><head><title>403 Forbidden</title></head><body><p>Directory access is forbidden.</p></body></html>\n" );
-			}
-		}
-	}
-
-	/**
-	 * Recursively delete cache files while preserving root security files.
-	 *
-	 * @param string $dir Directory to clean.
-	 * @return void
-	 * @since 1.6.0
-	 */
-	private function recursive_delete_files( string $dir ): void {
-		if ( ! is_dir( $dir ) ) {
-			return;
-		}
-
-		$items = scandir( $dir );
-		if ( false === $items ) {
-			return;
-		}
-
-		foreach ( $items as $item ) {
-			if ( '.' === $item || '..' === $item || '.htaccess' === $item || 'index.html' === $item || 'index.php' === $item ) {
-				continue;
-			}
-
-			$path = $dir . '/' . $item;
-			if ( is_dir( $path ) ) {
-				$this->recursive_delete_files( $path );
-				@rmdir( $path );
-			} else {
-				@unlink( $path );
 			}
 		}
 	}

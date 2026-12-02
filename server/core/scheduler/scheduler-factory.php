@@ -28,6 +28,7 @@ use PeakURL\Features\System\Jobs\VersionCheckJob;
 use PeakURL\Features\Webhooks\Jobs\WebhookDeliveryJob;
 use PeakURL\Features\Webhooks\Service as WebhooksService;
 use PeakURL\Services\Cache\CacheInterface;
+use PeakURL\Services\Cache\LinkCache;
 use PeakURL\Services\Database\PeakURL_DB;
 use PeakURL\Services\Geoip;
 use PeakURL\Services\Update\Manager as UpdateManager;
@@ -102,12 +103,13 @@ class SchedulerFactory {
 		);
 
 		// 3. Expired links processing (Hourly).
+		$links_api ??= new LinksApi( $db, new LinkCache( $cache_service, $settings_api ) );
 		$registry->register(
 			new JobDefinition(
 				'peakurl_expired_links',
 				'Expired Links Processing',
 				3600,
-				new ExpiredLinksJob( $db, $cache_service, 100, $links_api, $links_service )
+				new ExpiredLinksJob( $db, $links_api, $links_service )
 			)
 		);
 

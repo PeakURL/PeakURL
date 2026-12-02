@@ -2,8 +2,7 @@
 /**
  * Standardised cache key generator for PeakURL.
  *
- * Provides version-namespaced, collision-free cache keys for link resolution,
- * dashboard queries, and transients.
+ * Separates physical installation namespaces from logical application keys.
  *
  * @package PeakURL\Services\Cache
  * @since 1.6.0
@@ -27,63 +26,41 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class CacheKey {
 
-	/**
-	 * Cache version prefix (e.g. 'peakurl:v1').
-	 *
-	 * @var string
-	 * @since 1.6.0
-	 */
-	public const PREFIX = 'peakurl:v' . Constants::CACHE_VERSION;
-
-	/**
-	 * Prevent instantiation.
-	 *
-	 * @since 1.6.0
-	 */
+	/** Prevent instantiation. */
 	private function __construct() {}
 
 	/**
-	 * Normalise a route identifier (short code or alias) for cache lookups.
+	 * Identify an installation across web workers, CLI processes and cache drivers.
 	 *
-	 * @param string $identifier Candidate short code or alias.
-	 * @return string Normalised lowercase string.
-	 * @since 1.6.0
+	 * Use installed configuration only. The installation key distinguishes sites
+	 * with identical container paths and local database connection names.
+	 *
+	 * @param array<string, mixed> $config Runtime configuration.
+	 * @return string Filesystem- and Redis-pattern-safe namespace.
 	 */
-	public static function normalize_identifier( string $identifier ): string {
-		return strtolower( trim( $identifier ) );
+	public static function installation( array $config ): string {
+		$identity = array(
+			rtrim( (string) ( $config[ Constants::SITE_URL ] ?? '' ), '/' ),
+			(string) ( $config[ Constants::DB_HOST ] ?? '' ),
+			(string) ( $config[ Constants::DB_PORT ] ?? '' ),
+			(string) ( $config[ Constants::DB_DATABASE ] ?? '' ),
+			(string) ( $config[ Constants::DB_PREFIX ] ?? '' ),
+			(string) ( $config[ Constants::AUTH_KEY ] ?? '' ),
+		);
+		if ( empty( $config[ Constants::AUTH_KEY ] ) ) {
+			$identity[] = $config[ Constants::CONTENT_DIR ] ?? ABSPATH;
+		}
+		return 'peakurl-' . hash( 'sha256', serialize( $identity ) );
 	}
 
 	/**
-	 * Build public link resolution lookup key.
+	 * Build a lookup key preserving the database's binary code/alias collation.
 	 *
-	 * @param string $code_or_alias Short code or custom alias.
-	 * @return string Cache key.
-	 * @since 1.6.0
+	 * @param string $identifier Public short code or alias.
+	 * @return string Logical cache key.
 	 */
-	public static function link_lookup( string $code_or_alias ): string {
-		return self::PREFIX . ':link:lookup:' . self::normalize_identifier( $code_or_alias );
-	}
-
-	/**
-	 * Build canonical link record key by database ID.
-	 *
-	 * @param string $id URL UUID/hex identifier.
-	 * @return string Cache key.
-	 * @since 1.6.0
-	 */
-	public static function link_id( string $id ): string {
-		return self::PREFIX . ':link:id:' . trim( $id );
-	}
-
-	/**
-	 * Build negative cache key for non-existent public codes.
-	 *
-	 * @param string $code_or_alias Candidate short code or alias.
-	 * @return string Cache key.
-	 * @since 1.6.0
-	 */
-	public static function link_missing( string $code_or_alias ): string {
-		return self::PREFIX . ':link:missing:' . self::normalize_identifier( $code_or_alias );
+	public static function link_lookup( string $identifier ): string {
+		return 'link:lookup:' . $identifier;
 	}
 
 	/**
@@ -94,6 +71,6 @@ final class CacheKey {
 	 * @since 1.6.0
 	 */
 	public static function transient( string $name ): string {
-		return self::PREFIX . ':transient:' . trim( $name );
+		return 'transient:' . trim( $name );
 	}
 }

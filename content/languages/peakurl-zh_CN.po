@@ -8,10 +8,10 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-11-29 23:18+0000\n"
-"POT-Creation-Date: 2026-11-29 23:18+0000\n"
+"PO-Revision-Date: 2026-12-02 23:26+0000\n"
+"POT-Creation-Date: 2026-12-02 23:21+0000\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Project-Id-Version: PeakURL 1.9.1\n"
+"Project-Id-Version: PeakURL 1.9.2\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
 "X-Domain: peakurl\n"
 "X-Generator: PeakURL i18n Tools\n"
@@ -118,48 +118,47 @@ msgstr "DB_PREFIX 必须以字母或下划线开头，且只能包含字母、�
 msgid "Database name may contain only letters, numbers, and underscores."
 msgstr "数据库名称只能包含字母、数字和下划线。"
 
-#: server/core/auth/roles.php:416
-#: server/core/auth/roles.php:424
-#: server/core/auth/roles.php:433
-#: server/core/auth/roles.php:443
-#: server/core/auth/roles.php:453
-#: server/core/auth/roles.php:460
-#: server/core/auth/roles.php:469
-#: server/core/auth/roles.php:483
-#: server/core/auth/roles.php:493
-#: server/core/auth/roles.php:500
-#: server/core/auth/roles.php:509
-#: server/core/auth/roles.php:516
-#: server/core/auth/roles.php:524
-#: server/core/auth/roles.php:533
-#: server/core/auth/roles.php:540
-#: server/core/auth/roles.php:548
-#: server/core/auth/roles.php:555
-#: server/core/auth/roles.php:566
-#: server/core/auth/roles.php:573
-#: server/core/auth/roles.php:582
+#: server/core/auth/roles.php:418
+#: server/core/auth/roles.php:426
+#: server/core/auth/roles.php:435
+#: server/core/auth/roles.php:445
+#: server/core/auth/roles.php:456
+#: server/core/auth/roles.php:466
+#: server/core/auth/roles.php:473
+#: server/core/auth/roles.php:482
+#: server/core/auth/roles.php:489
+#: server/core/auth/roles.php:497
+#: server/core/auth/roles.php:506
+#: server/core/auth/roles.php:513
+#: server/core/auth/roles.php:521
+#: server/core/auth/roles.php:528
+#: server/core/auth/roles.php:558
 msgid "Invalid or corrupted role capabilities configuration in storage."
 msgstr "存储中的角色权限配置无效或已损坏。"
 
-#: server/core/auth/roles.php:910
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:132
+#: server/core/auth/roles.php:685
+msgid "%1$s requires %2$s."
+msgstr "%1$s 需要 %2$s。"
+
+#: server/core/auth/roles.php:813
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:135
 msgid "Reserved for administrators."
 msgstr "仅保留给管理员。"
 
-#: server/core/auth/roles.php:1039
-#: server/core/auth/roles.php:1048
-#: server/core/auth/roles.php:1363
-#: server/core/auth/roles.php:1493
-#: server/core/auth/roles.php:1512
+#: server/core/auth/roles.php:861
+#: server/core/auth/roles.php:865
+#: server/core/auth/roles.php:1181
+#: server/core/auth/roles.php:1304
+#: server/core/auth/roles.php:1323
 msgid "Role not found."
 msgstr "未找到角色。"
 
-#: server/core/auth/roles.php:1060
+#: server/core/auth/roles.php:905
 #: server/services/install/templates/administrator.php:43
 msgid "Administrator"
 msgstr "管理员"
 
-#: server/core/auth/roles.php:1064
+#: server/core/auth/roles.php:909
 #: client/pages/layout/dashboard/Header/Header.tsx:70
 #: client/pages/dashboard/activity/lib/formatters.ts:83
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:47
@@ -168,49 +167,49 @@ msgstr "管理员"
 msgid "Editor"
 msgstr "编辑者"
 
-#: server/core/auth/roles.php:1094
+#: server/core/auth/roles.php:939
 msgid "Role ID must be between 1 and 32 lowercase letters, numbers, and single underscores, starting with a letter."
 msgstr "角色 ID 必须为 1 到 32 个字符，以字母开头，且仅包含小写字母、数字和单个下划线。"
 
-#: server/core/auth/roles.php:1101
+#: server/core/auth/roles.php:946
 msgid "The role ID is reserved."
 msgstr "该角色 ID 已被保留。"
 
-#: server/core/auth/roles.php:1108
-#: server/core/auth/roles.php:1288
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:60
+#: server/core/auth/roles.php:953
+#: server/core/auth/roles.php:1133
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:58
 msgid "Role name must be between 1 and 100 characters."
 msgstr "角色名称必须介于 1 到 100 个字符之间。"
 
-#: server/core/auth/roles.php:1115
-#: server/core/auth/roles.php:1312
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:79
+#: server/core/auth/roles.php:960
+#: server/core/auth/roles.php:1157
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:77
 msgid "Role description must not exceed 500 characters."
 msgstr "角色描述不得超过 500 个字符。"
 
-#: server/core/auth/roles.php:1122
-#: server/core/auth/roles.php:1216
-#: server/core/auth/roles.php:1434
+#: server/core/auth/roles.php:967
+#: server/core/auth/roles.php:1061
+#: server/core/auth/roles.php:1245
 #: server/features/system/service.php:1512
 #: server/features/system/service.php:1778
 msgid "Settings storage is unavailable."
 msgstr "设置存储不可用。"
 
-#: server/core/auth/roles.php:1137
+#: server/core/auth/roles.php:982
 msgid "Maximum number of custom roles reached (50)."
 msgstr "已达到自定义角色的最大数量限制 (50)。"
 
-#: server/core/auth/roles.php:1146
+#: server/core/auth/roles.php:991
 msgid "A custom role with identifier \"%s\" already exists."
 msgstr "标识符为 \"%s\" 的自定义角色已存在。"
 
-#: server/core/auth/roles.php:1202
-#: server/core/auth/roles.php:1420
+#: server/core/auth/roles.php:1047
+#: server/core/auth/roles.php:1231
 msgid "Administrator capabilities are immutable."
 msgstr "管理员权限不可变更。"
 
-#: server/core/auth/roles.php:1209
-#: server/core/auth/roles.php:1427
+#: server/core/auth/roles.php:1054
+#: server/core/auth/roles.php:1238
 #: server/features/users/service.php:383
 #: server/features/users/service.php:390
 #: server/features/users/service.php:563
@@ -218,49 +217,49 @@ msgstr "管理员权限不可变更。"
 msgid "Invalid role identifier."
 msgstr "无效的角色标识符。"
 
-#: server/core/auth/roles.php:1225
+#: server/core/auth/roles.php:1070
 msgid "Capabilities payload must be an object with boolean values."
 msgstr "权限载荷必须是包含布尔值的对象。"
 
-#: server/core/auth/roles.php:1237
+#: server/core/auth/roles.php:1082
 msgid "Unknown capability: %s"
 msgstr "未知权限：%s"
 
-#: server/core/auth/roles.php:1248
+#: server/core/auth/roles.php:1093
 msgid "Capability value for %s must be a boolean."
 msgstr "%s 的权限值必须为布尔值。"
 
-#: server/core/auth/roles.php:1262
+#: server/core/auth/roles.php:1107
 msgid "Capability \"%s\" is reserved for administrators and cannot be assigned to editors."
 msgstr "权限 \"%s\" 为管理员专属，不能分配给编辑者。"
 
-#: server/core/auth/roles.php:1275
+#: server/core/auth/roles.php:1120
 msgid "Built-in role name cannot be modified."
 msgstr "无法修改内置角色名称。"
 
-#: server/core/auth/roles.php:1281
+#: server/core/auth/roles.php:1126
 #: server/features/roles/service.php:118
 msgid "Role name must be a string."
 msgstr "角色名称必须为字符串。"
 
-#: server/core/auth/roles.php:1299
+#: server/core/auth/roles.php:1144
 msgid "Built-in role description cannot be modified."
 msgstr "无法修改内置角色描述。"
 
-#: server/core/auth/roles.php:1305
+#: server/core/auth/roles.php:1150
 #: server/features/roles/service.php:127
 msgid "Role description must be a string."
 msgstr "角色描述必须为字符串。"
 
-#: server/core/auth/roles.php:1486
+#: server/core/auth/roles.php:1297
 msgid "Built-in roles cannot be deleted."
 msgstr "无法删除内置角色。"
 
-#: server/core/auth/roles.php:1500
+#: server/core/auth/roles.php:1311
 msgid "Required storage or user services are unavailable."
 msgstr "所需存储或用户服务不可用。"
 
-#: server/core/auth/roles.php:1522
+#: server/core/auth/roles.php:1333
 msgid "Cannot delete role \"%1$s\" because it is assigned to %2$d user(s). Reassign them first."
 msgstr "无法删除角色 \"%1$s\"，因为已有 %2$d 位用户被分配了该角色。请先重新分配这些用户。"
 
@@ -422,7 +421,19 @@ msgstr "UI 扩展标签为必填项。"
 msgid "UI extension action_id is required."
 msgstr "UI 扩展 action_id 为必填项。"
 
-#: server/features/settings/validator.php:43
+#: server/features/settings/validator.php:44
+msgid "Invalid cache enabled setting."
+msgstr "缓存启用设置无效。"
+
+#: server/features/settings/validator.php:51
+msgid "Unknown cache driver."
+msgstr "未知的缓存驱动。"
+
+#: server/features/settings/validator.php:64
+msgid "Cache lifetimes must be non-negative whole seconds."
+msgstr "缓存有效期必须为非负整数秒。"
+
+#: server/features/settings/validator.php:83
 #: server/features/settings/service.php:488
 #: server/features/settings/service.php:665
 #: server/features/links/service.php:894
@@ -430,11 +441,11 @@ msgstr "UI 扩展 action_id 为必填项。"
 msgid "Shorten, track, and own every link - PeakURL"
 msgstr "缩短、追踪并掌控每一个链接 - PeakURL"
 
-#: server/features/settings/validator.php:103
+#: server/features/settings/validator.php:143
 msgid "PeakURL could not find that timezone."
 msgstr "PeakURL 找不到该时区。"
 
-#: server/features/settings/validator.php:166
+#: server/features/settings/validator.php:206
 msgid "PeakURL could not find that language pack."
 msgstr "PeakURL 找不到该语言包。"
 
@@ -512,6 +523,14 @@ msgstr "您没有管理集成的权限。"
 #: server/features/settings/service.php:763
 msgid "Save a complete mail configuration before sending a test email."
 msgstr "在发送测试邮件之前，请先保存完整的邮件配置。"
+
+#: server/features/settings/service.php:1030
+msgid "Cache settings were saved, but the cache could not be fully cleared."
+msgstr "缓存设置已保存，但未能完全清除缓存。"
+
+#: server/features/settings/service.php:1066
+msgid "Could not clear the object cache."
+msgstr "无法清除对象缓存。"
 
 #: server/features/auth/validator.php:40
 #: server/features/users/validator.php:42
@@ -740,11 +759,11 @@ msgstr "下载备用验证码需要提供当前密码。"
 msgid "PeakURL could not identify the current session."
 msgstr "PeakURL 无法识别当前会话。"
 
-#: server/features/auth/service.php:1549
+#: server/features/auth/service.php:1541
 msgid "Authentication required."
 msgstr "需要身份验证。"
 
-#: server/features/auth/service.php:1569
+#: server/features/auth/service.php:1561
 msgid "Administrator privileges required."
 msgstr "需要管理员权限。"
 
@@ -776,117 +795,108 @@ msgstr "角色 ID 必须为字符串。"
 msgid "PeakURL MCP Server is disabled on this instance."
 msgstr "PeakURL MCP 服务器在此实例上已被禁用。"
 
-#: server/features/mcp/controller.php:201
-#: server/features/mcp/controller.php:276
+#: server/features/mcp/controller.php:202
+#: server/features/mcp/controller.php:285
 msgid "PeakURL MCP Server is currently disabled."
 msgstr "PeakURL MCP 服务器当前已被禁用。"
 
-#: server/features/mcp/controller.php:213
+#: server/features/mcp/controller.php:214
 msgid "Unsupported response_type. Expected \"code\"."
 msgstr "不支持的 response_type。应为 \"code\"。"
 
-#: server/features/mcp/controller.php:217
+#: server/features/mcp/controller.php:218
 msgid "PKCE code_challenge with method S256 is required."
 msgstr "必须使用 S256 方法的 PKCE code_challenge。"
 
-#: server/features/mcp/controller.php:221
+#: server/features/mcp/controller.php:222
 msgid "client_id is required."
 msgstr "client_id 为必填项。"
 
-#: server/features/mcp/controller.php:225
+#: server/features/mcp/controller.php:226
 msgid "The requested redirect_uri is not allowed."
 msgstr "请求的 redirect_uri 不被允许。"
 
-#: server/features/mcp/controller.php:281
+#: server/features/mcp/controller.php:290
 msgid "Session expired. Please sign in again."
 msgstr "会话已过期。请重新登录。"
 
-#: server/features/mcp/controller.php:462
+#: server/features/mcp/controller.php:446
 msgid "MCP settings retrieved."
 msgstr "已获取 MCP 设置。"
 
-#: server/features/mcp/controller.php:485
+#: server/features/mcp/controller.php:469
 msgid "The \"enabled\" setting must be a boolean."
 msgstr "\"enabled\" 设置必须是布尔值。"
 
-#: server/features/mcp/controller.php:496
+#: server/features/mcp/controller.php:480
 msgid "The \"writeEnabled\" setting must be a boolean."
 msgstr "\"writeEnabled\" 设置必须是布尔值。"
 
-#: server/features/mcp/controller.php:508
-msgid "The \"allowedRedirectUris\" setting must be an array of URL strings."
-msgstr "\"allowedRedirectUris\" 设置必须是 URL 字符串数组。"
+#: server/features/mcp/controller.php:489
+msgid "Expected a list of OAuth clients."
+msgstr "需要提供 OAuth 客户端列表。"
 
-#: server/features/mcp/controller.php:515
-msgid "The \"allowedRedirectUris\" setting must be a sequential list of URL strings."
-msgstr "\"allowedRedirectUris\" 设置必须是 URL 字符串的连续列表。"
+#: server/features/mcp/controller.php:497
+msgid "Each OAuth registration needs a client ID and a callback URL."
+msgstr "每项 OAuth 注册都需要提供客户端 ID 和回调 URL。"
 
-#: server/features/mcp/controller.php:524
-msgid "Each redirect URI must be a URL string."
-msgstr "每个重定向 URI 必须是 URL 字符串。"
-
-#: server/features/mcp/controller.php:532
-msgid "Invalid redirect URI."
-msgstr "重定向 URI 无效。"
-
-#: server/features/mcp/controller.php:558
+#: server/features/mcp/controller.php:527
 msgid "Failed to persist MCP settings."
 msgstr "保存 MCP 设置失败。"
 
-#: server/features/mcp/controller.php:583
+#: server/features/mcp/controller.php:552
 msgid "Connected clients retrieved."
 msgstr "已获取已连接的客户端。"
 
-#: server/features/mcp/controller.php:601
+#: server/features/mcp/controller.php:570
 msgid "Connection not found or already revoked."
 msgstr "未找到连接或该连接已被撤销。"
 
-#: server/features/mcp/controller.php:606
+#: server/features/mcp/controller.php:575
 msgid "Connection grant revoked."
 msgstr "连接授权已撤销。"
 
-#: server/features/mcp/controller.php:626
+#: server/features/mcp/controller.php:595
 msgid "%d active connection(s) revoked."
 msgstr "已撤销 %d 个活动连接。"
 
-#: server/features/mcp/controller.php:656
+#: server/features/mcp/controller.php:625
 msgid "Registered MCP tools retrieved."
 msgstr "已获取注册的 MCP 工具。"
 
-#: server/features/mcp/controller.php:672
+#: server/features/mcp/controller.php:641
 msgid "You do not have permission to manage MCP server."
 msgstr "您没有管理 MCP 服务器的权限。"
 
-#: server/features/mcp/authorization.php:199
+#: server/features/mcp/authorization.php:183
 msgid "Redirect URI cannot be empty."
 msgstr "重定向 URI 不能为空。"
 
-#: server/features/mcp/authorization.php:206
-#: server/features/mcp/authorization.php:225
+#: server/features/mcp/authorization.php:190
 msgid "Redirect URI cannot contain a fragment identifier: \"%s\"."
 msgstr "重定向 URI 不能包含片段标识符：\"%s\"。"
 
-#: server/features/mcp/authorization.php:216
+#: server/features/mcp/authorization.php:200
 msgid "Invalid redirect URI: \"%s\"."
 msgstr "重定向 URI 无效：\"%s\"。"
 
-#: server/features/mcp/authorization.php:234
+#: server/features/mcp/authorization.php:209
 msgid "Redirect URI cannot contain user information: \"%s\"."
 msgstr "重定向 URI 不能包含用户信息：\"%s\"。"
 
-#: server/features/mcp/authorization.php:246
+#: server/features/mcp/authorization.php:221
 msgid "Redirect URI must be an absolute URL with scheme and host: \"%s\"."
 msgstr "重定向 URI 必须是包含协议和主机的绝对 URL：\"%s\"。"
 
-#: server/features/mcp/authorization.php:255
+#: server/features/mcp/authorization.php:230
 msgid "Unsupported protocol for redirect URI: \"%s\". Only HTTP and HTTPS are permitted."
 msgstr "不支持的重定向 URI 协议：\"%s\"。仅允许 HTTP 和 HTTPS。"
 
-#: server/features/mcp/authorization.php:266
+#: server/features/mcp/authorization.php:241
 msgid "Invalid port for redirect URI: \"%s\"."
 msgstr "重定向 URI 的端口无效：\"%s\"。"
 
-#: server/features/mcp/authorization.php:278
+#: server/features/mcp/authorization.php:253
 msgid "Remote redirect URIs must use HTTPS: \"%s\"."
 msgstr "远程重定向 URI 必须使用 HTTPS：\"%s\"。"
 
@@ -1685,7 +1695,7 @@ msgid "You do not have permission to view this link."
 msgstr "您没有权限查看此链接。"
 
 #: server/features/links/service.php:472
-#: server/features/links/lifecycle.php:660
+#: server/features/links/lifecycle.php:658
 msgid "That short link does not exist."
 msgstr "该短链接不存在。"
 
@@ -1803,75 +1813,75 @@ msgstr "您没有编辑链接的权限。"
 msgid "You do not have permission to edit this link."
 msgstr "您没有权限编辑此链接。"
 
-#: server/features/links/lifecycle.php:579
-#: server/features/links/lifecycle.php:724
-#: server/features/links/lifecycle.php:766
-#: server/features/links/lifecycle.php:1035
+#: server/features/links/lifecycle.php:577
+#: server/features/links/lifecycle.php:722
+#: server/features/links/lifecycle.php:764
+#: server/features/links/lifecycle.php:1033
 msgid "You do not have permission to permanently delete links."
 msgstr "您没有永久删除链接的权限。"
 
-#: server/features/links/lifecycle.php:585
+#: server/features/links/lifecycle.php:583
 msgid "You do not have permission to permanently delete this link."
 msgstr "您没有永久删除此链接的权限。"
 
-#: server/features/links/lifecycle.php:594
-#: server/features/links/lifecycle.php:730
-#: server/features/links/lifecycle.php:798
-#: server/features/links/lifecycle.php:1041
+#: server/features/links/lifecycle.php:592
+#: server/features/links/lifecycle.php:728
+#: server/features/links/lifecycle.php:796
+#: server/features/links/lifecycle.php:1039
 msgid "You do not have permission to delete links."
 msgstr "您没有权限删除链接。"
 
-#: server/features/links/lifecycle.php:599
+#: server/features/links/lifecycle.php:597
 msgid "You do not have permission to move this link to trash."
 msgstr "您没有将此链接移入回收站的权限。"
 
-#: server/features/links/lifecycle.php:667
+#: server/features/links/lifecycle.php:665
 msgid "This link is already active."
 msgstr "此链接已处于活动状态。"
 
-#: server/features/links/lifecycle.php:675
-#: server/features/links/lifecycle.php:684
+#: server/features/links/lifecycle.php:673
+#: server/features/links/lifecycle.php:682
 msgid "You do not have permission to restore this link."
 msgstr "您没有权限恢复此链接。"
 
-#: server/features/links/lifecycle.php:692
+#: server/features/links/lifecycle.php:690
 #: client/pages/dashboard/activity/ActivityPage.tsx:119
 #: client/pages/dashboard/links/LinksPage.tsx:198
 msgid "Failed to restore link."
 msgstr "恢复链接失败。"
 
-#: server/features/links/lifecycle.php:754
+#: server/features/links/lifecycle.php:752
 msgid "Cannot perform bulk delete on a mixed selection of active and trashed links without force."
 msgstr "在未启用强制选项的情况下，无法对同时包含活跃链接和回收站链接的混合选择执行批量删除。"
 
-#: server/features/links/lifecycle.php:780
-#: server/features/links/lifecycle.php:788
+#: server/features/links/lifecycle.php:778
+#: server/features/links/lifecycle.php:786
 msgid "You do not have permission to permanently delete one or more of the selected links."
 msgstr "您没有永久删除所选一个或多个链接的权限。"
 
-#: server/features/links/lifecycle.php:810
-#: server/features/links/lifecycle.php:818
+#: server/features/links/lifecycle.php:808
+#: server/features/links/lifecycle.php:816
 msgid "You do not have permission to move one or more of the selected links to trash."
 msgstr "您没有将所选一个或多个链接移至回收站的权限。"
 
-#: server/features/links/lifecycle.php:896
+#: server/features/links/lifecycle.php:894
 msgid "You do not have permission to restore links."
 msgstr "您没有权限恢复链接。"
 
-#: server/features/links/lifecycle.php:915
-#: server/features/links/lifecycle.php:923
+#: server/features/links/lifecycle.php:913
+#: server/features/links/lifecycle.php:921
 msgid "You do not have permission to restore one or more of the selected links."
 msgstr "您没有恢复所选一个或多个链接的权限。"
 
-#: server/features/links/lifecycle.php:990
+#: server/features/links/lifecycle.php:988
 msgid "Administrator access required to empty trash."
 msgstr "清空回收站需要管理员权限。"
 
-#: server/features/links/lifecycle.php:995
+#: server/features/links/lifecycle.php:993
 msgid "You do not have permission to empty trash."
 msgstr "您没有清空回收站的权限。"
 
-#: server/features/links/lifecycle.php:1026
+#: server/features/links/lifecycle.php:1024
 msgid "Invalid delete mode."
 msgstr "无效的删除模式。"
 
@@ -1881,7 +1891,7 @@ msgstr "无效的删除模式。"
 msgid "You do not have permission to sort by analytics metrics."
 msgstr "您没有按分析指标排序的权限。"
 
-#: server/features/links/creator.php:270
+#: server/features/links/creator.php:271
 msgid "Failed to create link record."
 msgstr "创建链接记录失败。"
 
@@ -4012,12 +4022,12 @@ msgstr "确认"
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:564
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:832
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:63
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:499
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:506
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:48
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:886
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:972
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:885
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:971
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:502
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:525
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:532
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1584
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:415
 #: client/pages/dashboard/plugins/components/PluginAdminPageView/PluginAdminPageView.tsx:516
@@ -4025,11 +4035,11 @@ msgstr "确认"
 #: client/pages/dashboard/links/components/DeleteAllModal/DeleteAllModal.tsx:125
 #: client/pages/dashboard/links/components/DeleteLinkModal/DeleteLinkModal.tsx:199
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:18
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:591
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:623
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:165
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:544
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:576
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:157
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:60
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:143
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:133
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:307
 msgid "Cancel"
 msgstr "取消"
@@ -4507,12 +4517,12 @@ msgstr "展开侧边栏"
 msgid "Collapse sidebar"
 msgstr "收起侧边栏"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:290
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:306
 msgid "Close sidebar"
 msgstr "关闭侧边栏"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:297
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:512
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:313
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:528
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:81
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:84
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:116
@@ -4520,9 +4530,9 @@ msgstr "关闭侧边栏"
 msgid "Dashboard"
 msgstr "仪表盘"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:437
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:487
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:494
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:453
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:503
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:510
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:132
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:137
 #: client/pages/layout/dashboard/Header/getBreadcrumbs.ts:54
@@ -4531,24 +4541,24 @@ msgstr "仪表盘"
 msgid "About PeakURL"
 msgstr "关于 PeakURL"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:452
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:468
 #: client/pages/layout/dashboard/Search/useSearchResults.ts:99
 msgid "Sponsor"
 msgstr "赞助"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:471
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:487
 msgid "Buy Me a Coffee"
 msgstr "请我喝杯咖啡"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:81
+#: client/pages/layout/dashboard/Layout/Layout.tsx:75
 msgid "Thank you for choosing %s."
 msgstr "感谢您选择 %s。"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:95
+#: client/pages/layout/dashboard/Layout/Layout.tsx:84
 msgid "Skip to content"
 msgstr "跳至正文"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:149
+#: client/pages/layout/dashboard/Layout/Layout.tsx:138
 #: client/pages/layout/dashboard/AdminNotices/UpdateDetailsModal.tsx:42
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:594
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:772
@@ -4656,12 +4666,12 @@ msgid "Open"
 msgstr "打开"
 
 #: client/pages/layout/dashboard/Search/SearchDialog.tsx:171
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:691
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:251
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:337
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:1039
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:950
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:598
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:944
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:597
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:943
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:460
 #: client/pages/dashboard/links/components/BulkDeleteModal/BulkDeleteModal.tsx:111
 #: client/pages/dashboard/links/components/HealthDetailModal/HealthDetailModal.tsx:49
@@ -4873,7 +4883,7 @@ msgstr "导出"
 
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:359
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:364
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:213
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:220
 #: client/pages/dashboard/navigation/groups.ts:21
 #: client/router/pageTitle.ts:133
 msgid "Scheduled Jobs"
@@ -5124,11 +5134,8 @@ msgid "API key copied to clipboard"
 msgstr "API 密钥已复制到剪贴板"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:475
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:269
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:350
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:595
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:658
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:299
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:317
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:288
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1094
 msgid "Copied"
@@ -5866,7 +5873,7 @@ msgid "Display Name"
 msgstr "显示名称"
 
 #: client/pages/dashboard/settings/components/tabs/pages/general/GeneralTab.tsx:388
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:111
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:101
 msgid "Cannot be changed"
 msgstr "无法更改"
 
@@ -6020,10 +6027,10 @@ msgstr "访问根域名的访客将被重定向到此 URL。"
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:597
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:575
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:593
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:912
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:911
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:28
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:150
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:140
 msgid "Saving..."
 msgstr "正在保存..."
 
@@ -6031,7 +6038,7 @@ msgstr "正在保存..."
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:600
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:33
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:150
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:140
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:312
 msgid "Save Changes"
 msgstr "保存更改"
@@ -6222,89 +6229,51 @@ msgstr "清除 MaxMind 凭据？"
 msgid "The saved account ID and license key will be removed. Your downloaded location database and existing analytics will remain available. Future updates will automatically use PeakURL's verified database archive."
 msgstr "保存的账户 ID 和许可证密钥将被移除。已下载的位置数据库和现有分析数据将保持可用。未来的更新将自动使用 PeakURL 经过验证的数据库归档。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:112
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:41
+msgid "Claude"
+msgstr "Claude"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:42
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:43
+msgid "Gemini"
+msgstr "Gemini"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:44
+msgid "Other clients"
+msgstr "其他客户端"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:78
 msgid "PeakURL MCP Server Setup"
 msgstr "PeakURL MCP 服务器设置"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:115
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:81
 msgid "Connect AI clients and development tools."
 msgstr "连接 AI 客户端和开发工具。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:125
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:91
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:92
 #: client/pages/dashboard/links/components/StatsDrawer/StatsDrawer.tsx:409
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Header.tsx:28
 msgid "Close panel"
 msgstr "关闭面板"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:141
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:107
 msgid "HTTP Connection Detected:"
 msgstr "检测到 HTTP 连接："
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:145
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:111
 msgid "Local development works over plain HTTP. For production deployments and OAuth 2.0 PKCE integrations (such as ChatGPT), your PeakURL domain must use HTTPS."
 msgstr "本地开发支持通过普通 HTTP 运行。对于生产部署和 OAuth 2.0 PKCE 集成（例如 ChatGPT），您的 PeakURL 域名必须使用 HTTPS。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:163
-msgid "Claude Desktop"
-msgstr "Claude Desktop"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:141
+msgid "MCP Endpoint URL"
+msgstr "MCP 端点 URL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:174
-msgid "ChatGPT"
-msgstr "ChatGPT"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:185
-msgid "Cursor / Windsurf"
-msgstr "Cursor / Windsurf"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:196
-msgid "VS Code"
-msgstr "VS Code"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:204
-msgid "Configuring Claude Desktop for PeakURL"
-msgstr "为 PeakURL 配置 Claude Desktop"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:209
-msgid "Add PeakURL's streamable HTTP endpoint to your Claude Desktop configuration file."
-msgstr "将 PeakURL 的可流式传输 HTTP 端点添加到您的 Claude Desktop 配置文件中。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:220
-msgid "Open Claude Desktop configuration:"
-msgstr "打开 Claude Desktop 配置："
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:249
-msgid "Add this server definition:"
-msgstr "添加此服务器定义："
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:276
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:602
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:665
-msgid "Copy JSON"
-msgstr "复制 JSON"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:295
-msgid "Restart Claude Desktop"
-msgstr "重启 Claude Desktop"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:300
-msgid "Claude will discover registered PeakURL tools and request approval before calling actions."
-msgstr "Claude 将自动发现已注册的 PeakURL 工具，并在调用操作前请求批准。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:313
-msgid "Connecting ChatGPT via MCP Connector"
-msgstr "通过 MCP 连接器连接 ChatGPT"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:318
-msgid "Connect ChatGPT directly to PeakURL using OpenAI's MCP Connector over Streamable HTTP with RFC 8414 OAuth discovery."
-msgstr "使用 OpenAI 的 MCP 连接器通过支持 RFC 8414 OAuth 发现的 Streamable HTTP 将 ChatGPT 直接连接到 PeakURL。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:330
-msgid "Streamable MCP Endpoint URL:"
-msgstr "可流式传输 MCP 端点 URL："
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:357
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:304
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:157
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:322
 #: client/pages/dashboard/links/components/LinksTable/parts/LinkRow.tsx:169
 #: client/pages/dashboard/links/components/StatsDrawer/ShareTab.tsx:62
 #: client/pages/dashboard/links/components/StatsDrawer/ShareTab.tsx:106
@@ -6312,250 +6281,243 @@ msgstr "可流式传输 MCP 端点 URL："
 msgid "Copy"
 msgstr "复制"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:366
-msgid "In ChatGPT, navigate to Settings > Connected Apps > Add MCP Server and enter this endpoint URL. ChatGPT will use RFC 8414 metadata discovery automatically."
-msgstr "在 ChatGPT 中，前往 设置 > 已连接的应用 > 添加 MCP 服务器 并输入此端点 URL。ChatGPT 将自动使用 RFC 8414 元数据发现。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:168
+msgid "In Claude, open Customize → Connectors and add a custom web connector using this endpoint."
+msgstr "在 Claude 中，打开“自定义 → 连接器”，并使用此端点添加自定义 Web 连接器。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:379
-msgid "OAuth 2.0 PKCE Parameters (if manual entry is prompted):"
-msgstr "OAuth 2.0 PKCE 参数（如果提示手动输入）："
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:173
+msgid "Choose “Use your own OAuth client”, enter claude as the client ID, and leave the client secret empty."
+msgstr "选择“使用您自己的 OAuth 客户端”，输入 claude 作为客户端 ID，并将客户端密钥留空。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:387
-msgid "Authorization URL"
-msgstr "授权 URL"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:178
+msgid "In PeakURL, check that client claude has the callback https://claude.ai/api/mcp/auth_callback. Connect in Claude and approve the requested permissions."
+msgstr "在 PeakURL 中，请确认客户端 claude 已配置回调地址 https://claude.ai/api/mcp/auth_callback。然后在 Claude 中进行连接并批准所需权限。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:425
-msgid "Token URL"
-msgstr "令牌 URL"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:187
+msgid "In ChatGPT Plugins, add a custom MCP server and enter this endpoint."
+msgstr "在 ChatGPT Plugins 中，添加一个自定义 MCP 服务器并输入此端点。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:463
-msgid "Scope"
-msgstr "权限范围（Scope）"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:192
+msgid "Choose OAuth with a predefined public client. Enter chatgpt as the client ID, leave the secret empty, and register the callback URL shown by ChatGPT under that client ID in PeakURL."
+msgstr "选择使用预定义公共客户端的 OAuth。输入 chatgpt 作为客户端 ID，将密钥留空，并在 PeakURL 中将该客户端 ID 下的回调 URL 注册为 ChatGPT 显示的地址。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:501
-msgid "Client Authentication"
-msgstr "客户端身份验证"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:197
+msgid "Create and install the plugin, sign in to PeakURL, and ask ChatGPT to list your links."
+msgstr "创建并安装插件，登录 PeakURL，然后让 ChatGPT 列出您的链接。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:527
-msgid "Callback URI Registration:"
-msgstr "回调 URI 注册："
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:206
+msgid "In Gemini web, open Settings → Connected Apps and add a custom app using this endpoint. For Gemini CLI, set httpUrl in the MCP server configuration."
+msgstr "在 Gemini 网页版中，打开“设置 → 已连接的应用”，并使用此端点添加自定义应用。对于 Gemini CLI，请在 MCP 服务器配置中设置 httpUrl。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:531
-msgid "ChatGPT's standard MCP connector callback is https://chatgpt.com/connector_platform_oauth_redirect (pre-registered by default). If prompted with an alternate redirect URI, ensure it is added to the Allowed OAuth Redirect URIs list in PeakURL Settings."
-msgstr "ChatGPT 的标准 MCP 连接器回调为 https://chatgpt.com/connector_platform_oauth_redirect（默认已预先注册）。如果系统提示其他重定向 URI，请确保将其添加到 PeakURL 设置中的“允许的 OAuth 重定向 URI”列表中。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:211
+msgid "Use a pre-registered OAuth client ID such as gemini. Register that ID in PeakURL with each exact callback URL Google shows. For Gemini CLI, set a fixed oauth.redirectUri and register that URL."
+msgstr "使用预注册的 OAuth 客户端 ID（例如 gemini）。在 PeakURL 中将该 ID 与 Google 显示的每个准确回调 URL 一同注册。对于 Gemini CLI，请设置固定的 oauth.redirectUri 并注册该 URL。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:545
-msgid "Configuring Cursor or Windsurf"
-msgstr "配置 Cursor 或 Windsurf"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:216
+msgid "Select the public OAuth client in the host, sign in to PeakURL, and confirm the tools it discovers."
+msgstr "在宿主应用中选择该公共 OAuth 客户端，登录 PeakURL，并确认其发现的工具。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:550
-msgid "Add PeakURL to your project's .cursor/mcp.json file for context-aware link management directly inside your editor."
-msgstr "将 PeakURL 添加到项目的 .cursor/mcp.json 文件中，以便直接在编辑器中进行上下文感知的链接管理。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:225
+msgid "Choose Streamable HTTP and enter this endpoint in your MCP client. Use a client that supports a pre-registered public OAuth client with S256 PKCE."
+msgstr "选择 Streamable HTTP 并在您的 MCP 客户端中输入此端点。请使用支持带 S256 PKCE 的预注册公共 OAuth 客户端的客户端工具。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:561
-msgid "Create or open .cursor/mcp.json in your workspace root:"
-msgstr "在工作区根目录下创建或打开 .cursor/mcp.json："
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:230
+msgid "Register a client ID and the exact callback URL in PeakURL. Enter the same ID in your client. Cursor uses auth.CLIENT_ID, and VS Code and DeepSeek Harness use oauth.clientId."
+msgstr "在 PeakURL 中注册客户端 ID 和准确的回调 URL，并在您的客户端中输入相同的 ID。Cursor 使用 auth.CLIENT_ID，而 VS Code 和 DeepSeek Harness 使用 oauth.clientId。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:575
-msgid "Paste the MCP configuration:"
-msgstr "粘贴 MCP 配置："
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:235
+msgid "Keep the secret empty, connect the server, and sign in to PeakURL."
+msgstr "保持密钥为空，连接服务器，并登录 PeakURL。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:621
-msgid "Configuring Visual Studio Code"
-msgstr "配置 Visual Studio Code"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:626
-msgid "Add PeakURL to your VS Code settings.json under the mcp.servers configuration block."
-msgstr "将 PeakURL 添加到 VS Code 的 settings.json 中的 mcp.servers 配置块下。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:638
-msgid "Add to settings.json:"
-msgstr "添加到 settings.json："
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:78
 msgid "MCP Server Enabled"
 msgstr "MCP 服务器已启用"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:77
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:79
 msgid "MCP Server Disabled"
 msgstr "MCP 服务器已禁用"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:79
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:81
 msgid "PeakURL MCP Server is active and accepting connections."
 msgstr "PeakURL MCP 服务器处于活动状态并接受连接。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:82
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:84
 msgid "PeakURL MCP Server is disabled. Incoming requests will receive 503 Service Unavailable."
 msgstr "PeakURL MCP 服务器已禁用。传入的请求将收到 503 Service Unavailable。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:88
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:114
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:90
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:116
 msgid "Failed to update MCP settings"
 msgstr "更新 MCP 设置失败"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:91
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:93
 msgid "An error occurred while updating the MCP status."
 msgstr "更新 MCP 状态时发生错误。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:102
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:104
 msgid "Write Tools Enabled"
 msgstr "写入工具已启用"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:105
 msgid "Write Tools Disabled"
 msgstr "写入工具已禁用"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:105
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:107
 msgid "AI clients can now create and update short links if authorized."
 msgstr "获得授权后，AI 客户端现可创建和更新短链接。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:110
 msgid "Write operations disabled. MCP clients are restricted to read-only queries."
 msgstr "写入操作已禁用。MCP 客户端仅限于只读查询。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:119
 msgid "An error occurred while updating write tool permissions."
 msgstr "更新写入工具权限时发生错误。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:130
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:132
 msgid "Please enter a valid redirect URI."
 msgstr "请输入有效的重定向 URI。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:139
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:141
 msgid "Redirect URIs cannot contain a fragment identifier (#)."
 msgstr "重定向 URI 不能包含片段标识符（#）。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:148
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:150
 msgid "Redirect URIs cannot contain user information (@)."
 msgstr "重定向 URI 不能包含用户信息（@）。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:161
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:163
 msgid "Redirect URIs must use HTTPS, except for localhost development."
 msgstr "重定向 URI 必须使用 HTTPS，本地开发（localhost）除外。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:169
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:171
 msgid "Invalid URL format. Include the protocol (https://)."
 msgstr "URL 格式无效。请包含协议（https://）。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:175
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:183
 msgid "This redirect URI is already registered."
 msgstr "此重定向 URI 已注册。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:185
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:198
 msgid "Redirect URI Added"
 msgstr "重定向 URI 已添加"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:188
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:201
 msgid "Registered '%s' for OAuth 2.0 PKCE client authorization."
 msgstr "已注册 '%s' 用于 OAuth 2.0 PKCE 客户端授权。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:196
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:209
 msgid "Failed to add redirect URI"
 msgstr "添加重定向 URI 失败"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:199
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:212
 msgid "An error occurred while registering the redirect URI."
 msgstr "注册重定向 URI 时发生错误。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:213
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:231
 msgid "Redirect URI Removed"
 msgstr "重定向 URI 已移除"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:216
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:234
 msgid "Removed '%s' from registered OAuth redirect URIs."
 msgstr "已从注册的 OAuth 重定向 URI 中移除 '%s'。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:222
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:240
 msgid "Failed to remove redirect URI"
 msgstr "移除重定向 URI 失败"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:225
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:243
 msgid "An error occurred while removing the redirect URI."
 msgstr "移除重定向 URI 时发生错误。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:239
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:257
 msgid "PeakURL MCP Server"
 msgstr "PeakURL MCP 服务器"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:243
-msgid "PeakURL exposes a standard Model Context Protocol streamable endpoint for Claude Desktop, ChatGPT, Cursor, Windsurf, and custom AI clients."
-msgstr "PeakURL 为 Claude Desktop、ChatGPT、Cursor、Windsurf 及自定义 AI 客户端提供标准的流式模型上下文协议端点。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:261
+msgid "Connect ChatGPT, Claude, and other MCP clients to this PeakURL installation."
+msgstr "将 ChatGPT、Claude 及其他 MCP 客户端连接到此 PeakURL 实例。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:259
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:277
 msgid "Registered Tools (%d)"
 msgstr "已注册工具（%d）"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:270
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:288
 msgid "Setup Guide"
 msgstr "设置指南"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:279
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:297
 msgid "Streamable MCP Endpoint"
 msgstr "可流式传输的 MCP 端点"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:283
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:301
 msgid "Loading endpoint..."
 msgstr "正在加载端点..."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:291
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:309
 msgid "Copy MCP endpoint URL"
 msgstr "复制 MCP 端点 URL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:313
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:331
 msgid "Protocol: %s"
 msgstr "协议：%s"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:319
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:337
 msgid "HTTPS enabled"
 msgstr "已启用 HTTPS"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:324
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:342
 msgid "HTTP active — Local development only (OAuth requires HTTPS)"
 msgstr "HTTP 处于活动状态 — 仅限本地开发（OAuth 需要 HTTPS）"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:338
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:353
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:356
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:371
 msgid "Enable MCP Server"
 msgstr "启用 MCP 服务器"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:341
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:359
 msgid "Accept JSON-RPC 2.0 tool discovery and execution requests from authorized AI clients."
 msgstr "接收来自已授权 AI 客户端的 JSON-RPC 2.0 工具发现和执行请求。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:362
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:386
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:380
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:400
 msgid "Allow Write Tools"
 msgstr "允许写入工具"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:366
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:384
 msgid "create & update"
 msgstr "创建与更新"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:370
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:388
 msgid "When disabled, AI clients are restricted strictly to read-only queries (analytics, link lookups, activity feeds)."
 msgstr "禁用后，AI 客户端将严格限制为只读查询（统计分析、链接查询、活动动态）。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:399
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:413
 msgid "Allowed OAuth Redirect URIs"
 msgstr "允许的 OAuth 重定向 URI"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:403
-msgid "For security, OAuth 2.0 PKCE consent flows will only redirect to verified URIs matching this allowlist."
-msgstr "出于安全原因，OAuth 2.0 PKCE 许可流程仅会重定向到与此白名单匹配的已验证 URI。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:417
+msgid "Register a public client ID and its exact callback URL. Add a row for each callback the client uses."
+msgstr "注册公共客户端 ID 及其准确的回调 URL。请为客户端使用的每个回调地址添加一行。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:424
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:429
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:430
+msgid "OAuth client ID"
+msgstr "OAuth 客户端 ID"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:444
 msgid "New redirect URI"
 msgstr "新增重定向 URI"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:434
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:458
 msgid "Add URI"
 msgstr "添加 URI"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:441
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:465
 msgid "No redirect URIs configured. Add client callbacks (e.g. ChatGPT, Claude) to enable authorization."
 msgstr "未配置重定向 URI。请添加客户端回调（如 ChatGPT、Claude）以启用授权。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:460
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:494
 msgid "Remove %s"
 msgstr "移除 %s"
 
@@ -6613,8 +6575,8 @@ msgstr "类型"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:249
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:459
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:147
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:125
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:139
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:115
 msgid "Description"
 msgstr "描述"
 
@@ -6766,6 +6728,9 @@ msgid "Revoke All"
 msgstr "全部撤销"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:96
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:298
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
+#: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1002
 msgid "Unavailable"
 msgstr "不可用"
@@ -7193,11 +7158,11 @@ msgid "Retry Delivery"
 msgstr "重试投递"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:895
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:466
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:473
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:167
 #: client/pages/dashboard/plugins/components/PluginAdminPageView/PluginAdminPageView.tsx:178
 #: client/pages/dashboard/plugins/components/AddNewPluginsView/AddNewPluginsView.tsx:531
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:463
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:410
 msgid "Retry"
 msgstr "重试"
 
@@ -7393,7 +7358,7 @@ msgstr "负载格式与签名文档"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:598
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:172
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:164
 msgid "Creating..."
 msgstr "正在创建..."
 
@@ -7936,192 +7901,186 @@ msgstr "5 分钟 (300 秒)"
 msgid "15 Minutes (900s)"
 msgstr "15 分钟 (900 秒)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:157
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:158
 msgid "Automatic (Recommended)"
 msgstr "自动 (推荐)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:162
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:163
 msgid "Redis (In-Memory Cache)"
 msgstr "Redis (内存缓存)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:163
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:164
 msgid "Redis (Unavailable — Server Unreachable)"
 msgstr "Redis (不可用 — 无法连接服务器)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:169
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:170
 msgid "APCu (PHP Shared Memory)"
 msgstr "APCu (PHP 共享内存)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:170
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:171
 msgid "APCu (Unavailable — Extension Not Loaded)"
 msgstr "APCu (不可用 — 未加载扩展)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:176
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:177
 msgid "Filesystem (content/cache)"
 msgstr "文件系统 (content/cache)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:177
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:178
 msgid "Filesystem (Unavailable — Directory Not Writable)"
 msgstr "文件系统 (不可用 — 目录不可写)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:182
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:183
 msgid "Disabled (Direct Database Queries)"
 msgstr "已禁用 (直接数据库查询)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:191
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:192
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:910
 msgid "Redis"
 msgstr "Redis"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:193
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:194
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:912
 msgid "APCu"
 msgstr "APCu"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:195
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:196
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:914
 msgid "Filesystem"
 msgstr "文件系统"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:197
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:198
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:538
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:916
 msgid "Direct Database"
 msgstr "直接数据库"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:265
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:266
 msgid "Cache Status"
 msgstr "缓存状态"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:275
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:498
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:276
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:505
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:962
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1583
 msgid "Purge Cache"
 msgstr "清除缓存"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:280
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:281
 msgid "Active Engine"
 msgstr "当前运行引擎"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:284
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:285
 msgid "Cache Footprint"
 msgstr "缓存内存占用"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:291
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:292
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:949
 msgid "%s cached items"
 msgstr "%s 个缓存项"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:292
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:293
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:950
 msgid "%s cached files"
 msgstr "%s 个缓存文件"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:295
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:301
-#: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
-msgid "0 B"
-msgstr "0 B"
-
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:314
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:967
 msgid "Default TTL"
 msgstr "默认 TTL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:318
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:325
 msgid "Cache status unavailable"
 msgstr "缓存状态不可用"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:335
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:342
 msgid "Object cache is operational"
 msgstr "对象缓存运行正常"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:337
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:344
 msgid "Fallback cache driver active"
 msgstr "后备缓存驱动程序已激活"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:338
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:345
 msgid "Object cache is disabled"
 msgstr "对象缓存已禁用"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:343
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:350
 msgid "Object caching is active and serving link redirects via the %s backend."
 msgstr "对象缓存已激活，正在通过 %s 后端处理链接重定向。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:350
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:357
 msgid "The preferred cache driver is currently unavailable. PeakURL has automatically fallen back to %s."
 msgstr "首选缓存驱动当前不可用。PeakURL 已自动切换到 %s。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:355
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:362
 msgid "Object caching is disabled. Link lookups and redirects are served directly from the database."
 msgstr "对象缓存已禁用。链接查询和重定向将直接通过数据库处理。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:368
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:375
 msgid "Cache Engine Settings"
 msgstr "缓存引擎设置"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:372
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:379
 msgid "Select your preferred caching backend. PeakURL automatically selects the highest performance operational backend if the preferred driver is unavailable."
 msgstr "选择首选的缓存后端。如果首选驱动不可用，PeakURL 会自动选择性能最高的可用运行后端。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:381
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:385
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:388
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:392
 msgid "Preferred Cache Driver"
 msgstr "首选缓存驱动"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:387
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:394
 msgid "PeakURL prioritizes Redis if configured, APCu if loaded, and Filesystem storage as the universal fallback."
 msgstr "PeakURL 优先使用 Redis (若已配置)、APCu (若已加载)，并使用文件系统存储作为通用后备方案。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:394
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:400
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:401
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:407
 msgid "Redirect Cache TTL"
 msgstr "重定向缓存 TTL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:402
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:409
 msgid "Time-to-Live duration for caching active short URL redirect destinations."
 msgstr "缓存有效短链接重定向目标的生存时间 (TTL)。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:412
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:419
 msgid "Custom Redirect TTL (seconds)"
 msgstr "自定义重定向 TTL (秒)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:419
-msgid "Enter the redirect destination cache lifetime in seconds."
-msgstr "输入重定向目标缓存有效时间 (以秒为单位)。"
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:426
+msgid "Enter the lifetime in seconds. Use 0 to disable redirect caching."
+msgstr "请输入有效期（秒）。设为 0 可禁用重定向缓存。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:429
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:435
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:436
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:442
 msgid "Negative Lookup (404) TTL"
 msgstr "否定查找 (404) TTL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:437
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:444
 msgid "Time-to-Live duration for caching non-existent link lookups to mitigate database load from automated scans."
 msgstr "缓存不存在链接查找结果的生存时间 (TTL)，以减轻自动化扫描给数据库带来的负载。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:447
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:454
 msgid "Custom Negative TTL (seconds)"
 msgstr "自定义否定查找 TTL (秒)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:454
-msgid "Enter the 404 negative lookup cache lifetime in seconds."
-msgstr "输入 404 否定查找缓存有效时间 (以秒为单位)。"
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:461
+msgid "Enter the lifetime in seconds. Use 0 to disable caching of missing links."
+msgstr "请输入有效期（秒）。设为 0 可禁用缺失链接的缓存。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:475
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:482
 msgid "Reset"
 msgstr "重置"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:485
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:492
 msgid "Save Performance Settings"
 msgstr "保存性能设置"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:494
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:501
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1579
 msgid "Purge Object Cache"
 msgstr "清除对象缓存"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:495
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:502
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1580
 msgid "Are you sure you want to purge the object cache? All cached redirect records, in-memory objects, and temporary cache files will be immediately invalidated. Subsequent requests will query the database to rebuild the cache."
 msgstr "确定要清除对象缓存吗？所有已缓存的重定向记录、内存对象和临时缓存文件将立即失效。后续请求将直接查询数据库以重新构建缓存。"
@@ -8304,7 +8263,7 @@ msgstr[0] "已处理 %1$d 个到期任务：%2$s。"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:21
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:57
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:292
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:299
 msgid "Run Due Jobs"
 msgstr "运行到期任务"
 
@@ -8329,7 +8288,7 @@ msgid "Job"
 msgstr "任务"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobsTable.tsx:72
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:634
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:633
 msgid "Schedule"
 msgstr "调度"
 
@@ -8347,8 +8306,8 @@ msgid "Result"
 msgstr "结果"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobsTable.tsx:143
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:468
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:61
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:467
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:49
 msgid "Customized"
 msgstr "已自定义"
 
@@ -8518,7 +8477,7 @@ msgid "Manage Schedules & Retention"
 msgstr "管理调度与保留"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:294
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:707
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:706
 msgid "Site timezone: %s"
 msgstr "站点时区：%s"
 
@@ -8528,7 +8487,7 @@ msgid "Close schedules drawer"
 msgstr "关闭调度抽屉"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:323
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:782
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:781
 msgid "Execution History Retention"
 msgstr "执行历史保留"
 
@@ -8545,7 +8504,7 @@ msgid "Save Retention"
 msgstr "保存保留设置"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:378
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:427
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:434
 msgid "Registered Background Tasks"
 msgstr "已注册后台任务"
 
@@ -8553,90 +8512,90 @@ msgstr "已注册后台任务"
 msgid "Recommended schedules are based on PeakURL's default maintenance cadence. You can customize any job and restore its recommended schedule at any time."
 msgstr "推荐的计划任务基于 PeakURL 的默认维护节奏。您可以随时自定义任何任务并恢复其推荐计划。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:513
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:512
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:79
 msgid "Due now"
 msgstr "立即到期"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:518
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:517
 msgid "Next: %s"
 msgstr "下次：%s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:539
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:538
 msgid "Retention: Indefinite"
 msgstr "保留期：永久"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:544
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:543
 msgid "Retention: 1 Year"
 msgstr "保留期：1 年"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:549
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:548
 msgid "Retention: %d Days"
 msgstr "保留期：%d 天"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:601
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:600
 msgid "Configure"
 msgstr "配置"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:615
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:614
 msgid "Schedule Settings"
 msgstr "调度设置"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:665
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:664
 msgid "Recurrence cadence."
 msgstr "重复节奏。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:677
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:676
 msgid "Preferred run time"
 msgstr "首选运行时间"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:720
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:719
 msgid "Automatic execution"
 msgstr "自动执行"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:726
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:725
 msgid "Runs this job automatically when it is due."
 msgstr "当任务到期时自动运行。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:729
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:728
 msgid "Automatic execution is disabled. You can still run this job manually."
 msgstr "自动执行已禁用。您仍然可以手动运行此任务。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:741
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:740
 msgid "Toggle automatic execution"
 msgstr "切换自动执行"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:787
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:786
 msgid "Specify how long completed execution records are kept for this job, or inherit the global retention default."
 msgstr "指定为此任务保留已完成执行记录的时长，或继承全局保留默认值。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:831
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:830
 msgid "History retention for %s"
 msgstr "%s 的历史保留期"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:863
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:971
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:862
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:970
 msgid "Reset to Recommended"
 msgstr "重置为推荐设置"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:915
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:914
 msgid "Save Schedule"
 msgstr "保存计划"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:934
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:933
 msgid "Background job schedules and retention rules are stored permanently."
 msgstr "后台任务计划和保留规则会永久存储。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:958
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:957
 msgid "Reset Schedule — %s"
 msgstr "重置计划 — %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:963
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:962
 msgid "Restore the recommended PeakURL schedule for [%1$s] (%2$s)? Any customized interval, preferred run time, and enable state will be restored to the built-in recommendation. Past execution history will remain preserved."
 msgstr "是否恢复 [%1$s] (%2$s) 的推荐 PeakURL 计划？任何自定义的间隔、首选运行时间和启用状态都将恢复为内置推荐配置。过去的执行历史记录将予以保留。"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobStatusBadge.tsx:23
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:354
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:361
 #: client/pages/dashboard/tools/system-status/components/BackgroundJobsSummary/BackgroundJobsSummary.tsx:177
 msgid "Running"
 msgstr "运行中"
@@ -8646,7 +8605,7 @@ msgid "Retrying (%1$d/%2$d)"
 msgstr "重试中 (%1$d/%2$d)"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobStatusBadge.tsx:116
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:332
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:339
 #: client/pages/dashboard/tools/system-status/components/BackgroundJobsSummary/BackgroundJobsSummary.tsx:168
 msgid "Scheduled"
 msgstr "已计划"
@@ -8739,7 +8698,7 @@ msgid "Are you sure you want to clear execution history for this background job?
 msgstr "确定要清除此后台任务的执行历史吗？已完成的运行记录和输出日志将被永久删除。活跃与重试中的运行将受到保护。"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:104
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:170
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:177
 msgid "Cleared %s execution history record."
 msgid_plural "Cleared %s execution history records."
 msgstr[0] "已清除 %s 条执行历史记录。"
@@ -8887,116 +8846,120 @@ msgstr[0] "已完成 %1$d 个链接的健康检查：%2$d 个健康，%3$d 个�
 msgid "Job [%s] was skipped."
 msgstr "任务 [%s] 已跳过。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:119
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:117
+msgid "Job [%s] failed and is scheduled for retry."
+msgstr "任务 [%s] 执行失败，已安排重试。"
+
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:126
 msgid "Job [%s] executed successfully."
 msgstr "任务 [%s] 已成功执行。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:128
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:135
 msgid "Job [%s] execution failed."
 msgstr "任务 [%s] 执行失败。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:138
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:145
 msgid "Failed to execute [%s]."
 msgstr "执行 [%s] 失败。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:159
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:166
 msgid "Failed to execute due background jobs."
 msgstr "执行到期后台任务失败。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:182
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:189
 msgid "Failed to clear execution history."
 msgstr "清除执行历史失败。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:195
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:202
 #: client/pages/dashboard/plugins/PluginsPage.tsx:96
 #: client/pages/dashboard/users/UsersPage.tsx:48
 msgid "Admin access required"
 msgstr "需要管理员权限"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:198
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:205
 msgid "Only administrator accounts with update management capabilities can view and manage scheduled background jobs."
 msgstr "仅具备更新管理权限的管理员账户方可查看和管理计划的后台任务。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:214
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:221
 msgid "Inspect recurring background tasks, monitor execution health, review recent run logs, and manually trigger jobs where authorized."
 msgstr "检查周期性后台任务、监控执行状况、审查近期运行日志，并在获得授权时手动触发任务。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:224
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:231
 #: client/pages/dashboard/tools/export/ExportPage.tsx:135
 #: client/pages/dashboard/tools/import/components/layout/Header.tsx:20
 msgid "Read documentation"
 msgstr "查看文档"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:232
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:239
 msgid "Refresh scheduled jobs status"
 msgstr "刷新计划任务状态"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:249
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:256
 msgid "Configure job recurrence schedules, preferred times, and history retention"
 msgstr "配置任务重复计划、首选时间和历史保留"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:254
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:261
 msgid "Manage Schedules"
 msgstr "管理调度"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:270
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:277
 msgid "Clear execution run history for all jobs"
 msgstr "清除所有任务的执行历史"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:275
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:524
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:282
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:531
 msgid "Clear All History"
 msgstr "清除全部历史"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:287
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:294
 msgid "Execute all jobs that are currently due"
 msgstr "执行所有当前到期的任务"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:310
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:317
 msgid "Total Jobs"
 msgstr "任务总数"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:323
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:330
 msgid "Registered in system"
 msgstr "系统已注册"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:345
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:352
 msgid "Active recurring tasks"
 msgstr "活跃周期任务"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:379
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:386
 msgid "Currently in progress"
 msgstr "当前进行中"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:388
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:395
 msgid "Failed / Retrying"
 msgstr "失败 / 重试中"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:414
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:421
 msgid "Requiring attention"
 msgstr "需要关注"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:438
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:445
 msgid "Search jobs..."
 msgstr "搜索任务..."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:439
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:446
 msgid "Search registered background tasks"
 msgstr "搜索已注册的后台任务"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:453
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:460
 msgid "Failed to load scheduled jobs"
 msgstr "加载计划任务失败"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:456
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:463
 msgid "Could not retrieve registered jobs from the scheduler API."
 msgstr "无法从调度器 API 获取已注册的任务。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:520
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:527
 msgid "Clear All Execution History"
 msgstr "清除所有执行历史"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:521
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:528
 msgid "Are you sure you want to clear execution history across all background jobs? Finished run records and output logs will be permanently deleted. Active and retrying runs will remain protected."
 msgstr "确定要清除所有后台任务的执行历史吗？已完成的运行记录和输出日志将被永久删除。活跃与重试中的运行将受到保护。"
 
@@ -11308,7 +11271,7 @@ msgid "Copy short URL"
 msgstr "复制短链接"
 
 #: client/pages/dashboard/links/components/LinksTable/parts/LinkRow.tsx:210
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:114
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:117
 msgid "Protected"
 msgstr "受保护"
 
@@ -11800,7 +11763,7 @@ msgstr "柱状图"
 
 #: client/pages/dashboard/links/components/StatsDrawer/TrafficHistory.tsx:260
 #: client/pages/dashboard/links/components/Header/DateRangeFilter.tsx:112
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:57
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:45
 msgid "Custom"
 msgstr "自定义"
 
@@ -12416,7 +12379,7 @@ msgstr "您"
 
 #: client/pages/dashboard/users/components/UsersTable/UserRow.tsx:95
 #: client/pages/dashboard/users/components/UsersTable/UserRow.tsx:98
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:85
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:77
 msgid "Edit %s"
 msgstr "编辑 %s"
 
@@ -12430,243 +12393,227 @@ msgstr "无法删除您自己的账户"
 msgid "Delete %s"
 msgstr "删除 %s"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:179
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:146
 msgid "Role capabilities updated"
 msgstr "角色权限已更新"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:182
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:149
 msgid "Capabilities for %s have been saved successfully."
 msgstr "%s 的权限已成功保存。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:188
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:155
 msgid "Failed to save capabilities"
 msgstr "保存权限失败"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:191
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:158
 msgid "An error occurred while updating role capabilities."
 msgstr "更新角色权限时发生错误。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:217
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:184
 msgid "Role reset to defaults"
 msgstr "角色已重置为默认值"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:218
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:185
 msgid "Role reset to snapshot"
 msgstr "角色已恢复为初始快照"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:222
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:189
 msgid "Capabilities for %s have been restored to shipped defaults."
 msgstr "%s 的权限已恢复为出厂默认设置。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:225
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:192
 msgid "Capabilities for %s have been restored to its creation snapshot."
 msgstr "%s 的权限已恢复至其创建时的初始快照。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:233
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:200
 msgid "Failed to reset role"
 msgstr "重置角色失败"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:236
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:203
 msgid "An error occurred while resetting role capabilities."
 msgstr "重置角色权限时发生错误。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:252
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:218
 msgid "Custom role created"
 msgstr "自定义角色已创建"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:255
-msgid "Custom role '%s' created from current Editor permissions."
-msgstr "已基于当前编辑者权限创建自定义角色 '%s'。"
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:219
+msgid "Custom role '%s' created."
+msgstr "已创建自定义角色“%s”。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:263
-msgid "Failed to create role"
-msgstr "创建角色失败"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:264
-msgid "Could not create custom role."
-msgstr "无法创建自定义角色。"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:283
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:232
 msgid "Role updated"
 msgstr "角色已更新"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:286
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:234
 msgid "Custom role '%s' details updated successfully."
 msgstr "自定义角色 '%s' 的详情已成功更新。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:292
-msgid "Failed to update role"
-msgstr "更新角色失败"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:293
-msgid "Could not update role details."
-msgstr "无法更新角色详情。"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:304
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:251
 msgid "Cannot delete role"
 msgstr "无法删除角色"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:307
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:254
 msgid "Cannot delete role: %d user(s) currently have this role assigned. Reassign all users first."
 msgstr "无法删除角色：当前已有 %d 位用户分配了此角色。请先重新分配所有用户。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:333
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:280
 msgid "Role deleted"
 msgstr "角色已删除"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:336
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:283
 msgid "Custom role '%s' has been deleted successfully."
 msgstr "自定义角色 '%s' 已成功删除。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:342
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:289
 msgid "Failed to delete role"
 msgstr "删除角色失败"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:343
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:290
 msgid "Could not delete custom role."
 msgstr "无法删除自定义角色。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:439
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:386
 msgid "Loading role definitions..."
 msgstr "正在加载角色定义..."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:447
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:394
 msgid "Error Loading Roles"
 msgstr "加载角色出错"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:453
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:400
 msgid "Could not load role definitions."
 msgstr "无法加载角色定义。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:560
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:513
 msgid "Reset %s capabilities?"
 msgstr "重置 %s 的权限？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:563
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:516
 msgid "Reset role capabilities?"
 msgstr "重置角色权限？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:570
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:523
 msgid "This will restore the shipped default permissions for the %s role. Any custom capabilities assigned to this role will be reverted. Other roles will remain unaffected."
 msgstr "这将恢复 %s 角色的出厂默认权限。为该角色分配的所有自定义权限都将被还原。其他角色不受影响。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:577
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:530
 msgid "This will restore the creation-time snapshot for the %s role. Any capability modifications made since this role was created will be reverted."
 msgstr "这将恢复 %s 角色创建时的初始权限快照。自该角色创建以来所做的所有权限更改都将被还原。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:582
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:535
 msgid "This will restore default capabilities for the selected role."
 msgstr "这将恢复所选角色的默认权限。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:588
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:541
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:27
 msgid "Reset to Defaults"
 msgstr "恢复默认"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:589
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:542
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:26
 msgid "Reset to Snapshot"
 msgstr "恢复快照"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:604
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:557
 msgid "Delete %s role?"
 msgstr "删除 %s 角色？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:607
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:560
 msgid "Delete role?"
 msgstr "删除角色？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:613
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:566
 msgid "Are you sure you want to delete the custom role '%s'? This action cannot be undone."
 msgstr "确定要删除自定义角色 '%s' 吗？此操作无法撤销。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:618
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:571
 msgid "Are you sure you want to delete this custom role?"
 msgstr "确定要删除此自定义角色吗？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:622
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:575
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/RoleMetadataCard.tsx:120
 msgid "Delete Role"
 msgstr "删除角色"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:632
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:585
 msgid "Discard unsaved changes?"
 msgstr "放弃未保存的更改？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:633
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:586
 msgid "You have unsaved changes to role capabilities. If you close now, your modifications will be discarded."
 msgstr "您对角色权限有尚未保存的更改。如果现在关闭，所做的修改将被放弃。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:636
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:589
 msgid "Discard changes"
 msgstr "放弃更改"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:637
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:590
 msgid "Keep editing"
 msgstr "继续编辑"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:65
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:53
 msgid "Default"
 msgstr "默认"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:71
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:59
 msgid "Unsaved changes"
 msgstr "未保存的更改"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:88
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:172
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:76
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:164
 msgid "Create Role"
 msgstr "创建角色"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:55
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:59
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:53
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:41
 msgid "Role name is required."
 msgstr "角色名称为必填项。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:66
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:64
 msgid "Role identifier must be 1–32 characters, start with a lowercase letter, and contain only lowercase letters, digits, and single underscores."
 msgstr "角色标识符必须为 1–32 个字符，以小写字母开头，且仅包含小写字母、数字和单个下划线。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:74
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:72
 msgid "The role identifier is reserved."
 msgstr "该角色标识符已被保留。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:97
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:89
 msgid "Failed to create custom role."
 msgstr "创建自定义角色失败。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:106
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:98
 msgid "Create Custom Role"
 msgstr "创建自定义角色"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:113
-msgid "The new role will clone the current Editor capability snapshot. You can customize its permissions independently, and future changes to Editor will not affect this role."
-msgstr "新角色将克隆当前编辑者的权限快照。您可以独立自定义其权限，未来对编辑者角色的修改不会影响此角色。"
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:105
+msgid "The new role starts with the saved Editor permissions. Manage MCP Server starts off and can be granted separately. You can edit this role independently."
+msgstr "新角色将从已保存的“编辑者”权限开始。“管理 MCP 服务器”权限默认关闭，可单独授予。您可以独立编辑此角色。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:126
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:100
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:118
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:90
 msgid "Role Display Name"
 msgstr "角色显示名称"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:129
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:121
 msgid "e.g. Content Manager"
 msgstr "例如：内容运营主管"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:135
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:109
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:127
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:99
 msgid "Role Identifier"
 msgstr "角色标识符"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:138
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:130
 msgid "e.g. content_manager"
 msgstr "例如：content_manager"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:139
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:131
 msgid "Unique machine key up to 32 characters. Lowercase letters, numbers, and underscores (e.g. content_manager)."
 msgstr "最多 32 个字符的唯一机器标识码。仅限小写字母、数字和下划线（例如：content_manager）。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:150
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:128
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:142
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:118
 msgid "Optional summary of what this role is for..."
 msgstr "关于该角色用途的简要说明（可选）..."
 
@@ -12715,11 +12662,11 @@ msgstr[0] "已分配 %d 位用户"
 msgid "%1$d / %2$d enabled"
 msgstr "已启用 %1$d / %2$d 项"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:109
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:112
 msgid "Admin only"
 msgstr "仅限管理员"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:120
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:123
 msgid "default"
 msgstr "默认"
 
@@ -12745,13 +12692,13 @@ msgstr "配置站点各角色的允许权限。更改将立即生效。"
 msgid "Close roles drawer"
 msgstr "关闭角色抽屉"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:72
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:50
+msgid "Use up to 100 characters for the name and 500 for the description."
+msgstr "名称最多可使用 100 个字符，描述最多可使用 500 个字符。"
+
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:66
 msgid "Failed to update role details."
 msgstr "更新角色详情失败。"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:88
-msgid "Edit Role"
-msgstr "编辑角色"
 
 #: client/pages/dashboard/users/components/UsersOverview/UsersOverview.tsx:18
 msgid "Manage user accounts and access permissions. Administrators have complete access to system settings, while Editors manage short links."

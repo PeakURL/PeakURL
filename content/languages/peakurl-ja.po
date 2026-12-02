@@ -8,10 +8,10 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-11-29 23:18+0000\n"
-"POT-Creation-Date: 2026-11-29 23:18+0000\n"
+"PO-Revision-Date: 2026-12-02 23:26+0000\n"
+"POT-Creation-Date: 2026-12-02 23:21+0000\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Project-Id-Version: PeakURL 1.9.1\n"
+"Project-Id-Version: PeakURL 1.9.2\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
 "X-Domain: peakurl\n"
 "X-Generator: PeakURL i18n Tools\n"
@@ -118,48 +118,47 @@ msgstr "DB_PREFIX は英字またはアンダースコアで始まり、英数�
 msgid "Database name may contain only letters, numbers, and underscores."
 msgstr "データベース名には英数字とアンダースコアのみを使用できます。"
 
-#: server/core/auth/roles.php:416
-#: server/core/auth/roles.php:424
-#: server/core/auth/roles.php:433
-#: server/core/auth/roles.php:443
-#: server/core/auth/roles.php:453
-#: server/core/auth/roles.php:460
-#: server/core/auth/roles.php:469
-#: server/core/auth/roles.php:483
-#: server/core/auth/roles.php:493
-#: server/core/auth/roles.php:500
-#: server/core/auth/roles.php:509
-#: server/core/auth/roles.php:516
-#: server/core/auth/roles.php:524
-#: server/core/auth/roles.php:533
-#: server/core/auth/roles.php:540
-#: server/core/auth/roles.php:548
-#: server/core/auth/roles.php:555
-#: server/core/auth/roles.php:566
-#: server/core/auth/roles.php:573
-#: server/core/auth/roles.php:582
+#: server/core/auth/roles.php:418
+#: server/core/auth/roles.php:426
+#: server/core/auth/roles.php:435
+#: server/core/auth/roles.php:445
+#: server/core/auth/roles.php:456
+#: server/core/auth/roles.php:466
+#: server/core/auth/roles.php:473
+#: server/core/auth/roles.php:482
+#: server/core/auth/roles.php:489
+#: server/core/auth/roles.php:497
+#: server/core/auth/roles.php:506
+#: server/core/auth/roles.php:513
+#: server/core/auth/roles.php:521
+#: server/core/auth/roles.php:528
+#: server/core/auth/roles.php:558
 msgid "Invalid or corrupted role capabilities configuration in storage."
 msgstr "ストレージ内のロール権限設定が無効または破損しています。"
 
-#: server/core/auth/roles.php:910
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:132
+#: server/core/auth/roles.php:685
+msgid "%1$s requires %2$s."
+msgstr "%1$s には %2$s が必要です。"
+
+#: server/core/auth/roles.php:813
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:135
 msgid "Reserved for administrators."
 msgstr "管理者専用です。"
 
-#: server/core/auth/roles.php:1039
-#: server/core/auth/roles.php:1048
-#: server/core/auth/roles.php:1363
-#: server/core/auth/roles.php:1493
-#: server/core/auth/roles.php:1512
+#: server/core/auth/roles.php:861
+#: server/core/auth/roles.php:865
+#: server/core/auth/roles.php:1181
+#: server/core/auth/roles.php:1304
+#: server/core/auth/roles.php:1323
 msgid "Role not found."
 msgstr "ロールが見つかりません。"
 
-#: server/core/auth/roles.php:1060
+#: server/core/auth/roles.php:905
 #: server/services/install/templates/administrator.php:43
 msgid "Administrator"
 msgstr "管理者"
 
-#: server/core/auth/roles.php:1064
+#: server/core/auth/roles.php:909
 #: client/pages/layout/dashboard/Header/Header.tsx:70
 #: client/pages/dashboard/activity/lib/formatters.ts:83
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:47
@@ -168,49 +167,49 @@ msgstr "管理者"
 msgid "Editor"
 msgstr "編集者"
 
-#: server/core/auth/roles.php:1094
+#: server/core/auth/roles.php:939
 msgid "Role ID must be between 1 and 32 lowercase letters, numbers, and single underscores, starting with a letter."
 msgstr "ロールIDは英小文字で始まり、小文字、数字、半角アンダースコア（単一）のみを使用した1〜32文字である必要があります。"
 
-#: server/core/auth/roles.php:1101
+#: server/core/auth/roles.php:946
 msgid "The role ID is reserved."
 msgstr "このロールIDは予約されています。"
 
-#: server/core/auth/roles.php:1108
-#: server/core/auth/roles.php:1288
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:60
+#: server/core/auth/roles.php:953
+#: server/core/auth/roles.php:1133
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:58
 msgid "Role name must be between 1 and 100 characters."
 msgstr "ロール名は1〜100文字である必要があります。"
 
-#: server/core/auth/roles.php:1115
-#: server/core/auth/roles.php:1312
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:79
+#: server/core/auth/roles.php:960
+#: server/core/auth/roles.php:1157
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:77
 msgid "Role description must not exceed 500 characters."
 msgstr "ロールの説明は500文字以内で指定してください。"
 
-#: server/core/auth/roles.php:1122
-#: server/core/auth/roles.php:1216
-#: server/core/auth/roles.php:1434
+#: server/core/auth/roles.php:967
+#: server/core/auth/roles.php:1061
+#: server/core/auth/roles.php:1245
 #: server/features/system/service.php:1512
 #: server/features/system/service.php:1778
 msgid "Settings storage is unavailable."
 msgstr "設定ストレージを利用できません。"
 
-#: server/core/auth/roles.php:1137
+#: server/core/auth/roles.php:982
 msgid "Maximum number of custom roles reached (50)."
 msgstr "カスタムロールの最大作成数（50）に達しました。"
 
-#: server/core/auth/roles.php:1146
+#: server/core/auth/roles.php:991
 msgid "A custom role with identifier \"%s\" already exists."
 msgstr "識別子「%s」のカスタムロールは既に存在します。"
 
-#: server/core/auth/roles.php:1202
-#: server/core/auth/roles.php:1420
+#: server/core/auth/roles.php:1047
+#: server/core/auth/roles.php:1231
 msgid "Administrator capabilities are immutable."
 msgstr "管理者権限は変更できません。"
 
-#: server/core/auth/roles.php:1209
-#: server/core/auth/roles.php:1427
+#: server/core/auth/roles.php:1054
+#: server/core/auth/roles.php:1238
 #: server/features/users/service.php:383
 #: server/features/users/service.php:390
 #: server/features/users/service.php:563
@@ -218,49 +217,49 @@ msgstr "管理者権限は変更できません。"
 msgid "Invalid role identifier."
 msgstr "ロール識別子が無効です。"
 
-#: server/core/auth/roles.php:1225
+#: server/core/auth/roles.php:1070
 msgid "Capabilities payload must be an object with boolean values."
 msgstr "権限ペイロードは真偽値（boolean）を持つオブジェクトである必要があります。"
 
-#: server/core/auth/roles.php:1237
+#: server/core/auth/roles.php:1082
 msgid "Unknown capability: %s"
 msgstr "不明な権限: %s"
 
-#: server/core/auth/roles.php:1248
+#: server/core/auth/roles.php:1093
 msgid "Capability value for %s must be a boolean."
 msgstr "%s の権限値は真偽値（boolean）である必要があります。"
 
-#: server/core/auth/roles.php:1262
+#: server/core/auth/roles.php:1107
 msgid "Capability \"%s\" is reserved for administrators and cannot be assigned to editors."
 msgstr "権限「%s」は管理者専用であり、編集者には割り当てられません。"
 
-#: server/core/auth/roles.php:1275
+#: server/core/auth/roles.php:1120
 msgid "Built-in role name cannot be modified."
 msgstr "標準ロールの名前は変更できません。"
 
-#: server/core/auth/roles.php:1281
+#: server/core/auth/roles.php:1126
 #: server/features/roles/service.php:118
 msgid "Role name must be a string."
 msgstr "ロール名は文字列である必要があります。"
 
-#: server/core/auth/roles.php:1299
+#: server/core/auth/roles.php:1144
 msgid "Built-in role description cannot be modified."
 msgstr "標準ロールの説明は変更できません。"
 
-#: server/core/auth/roles.php:1305
+#: server/core/auth/roles.php:1150
 #: server/features/roles/service.php:127
 msgid "Role description must be a string."
 msgstr "ロールの説明は文字列である必要があります。"
 
-#: server/core/auth/roles.php:1486
+#: server/core/auth/roles.php:1297
 msgid "Built-in roles cannot be deleted."
 msgstr "標準ロールは削除できません。"
 
-#: server/core/auth/roles.php:1500
+#: server/core/auth/roles.php:1311
 msgid "Required storage or user services are unavailable."
 msgstr "必要なストレージまたはユーザーサービスを利用できません。"
 
-#: server/core/auth/roles.php:1522
+#: server/core/auth/roles.php:1333
 msgid "Cannot delete role \"%1$s\" because it is assigned to %2$d user(s). Reassign them first."
 msgstr "ロール「%1$s」は %2$d人のユーザーに割り当てられているため削除できません。先に別のロールへ再割り当てしてください。"
 
@@ -422,7 +421,19 @@ msgstr "UI 拡張ラベルは必須です。"
 msgid "UI extension action_id is required."
 msgstr "UI 拡張の action_id は必須です。"
 
-#: server/features/settings/validator.php:43
+#: server/features/settings/validator.php:44
+msgid "Invalid cache enabled setting."
+msgstr "キャッシュ有効化の設定が無効です。"
+
+#: server/features/settings/validator.php:51
+msgid "Unknown cache driver."
+msgstr "不明なキャッシュドライバーです。"
+
+#: server/features/settings/validator.php:64
+msgid "Cache lifetimes must be non-negative whole seconds."
+msgstr "キャッシュの有効期間は 0 以上の整数の秒数で指定してください。"
+
+#: server/features/settings/validator.php:83
 #: server/features/settings/service.php:488
 #: server/features/settings/service.php:665
 #: server/features/links/service.php:894
@@ -430,11 +441,11 @@ msgstr "UI 拡張の action_id は必須です。"
 msgid "Shorten, track, and own every link - PeakURL"
 msgstr "すべてのリンクを短縮・追跡・管理 - PeakURL"
 
-#: server/features/settings/validator.php:103
+#: server/features/settings/validator.php:143
 msgid "PeakURL could not find that timezone."
 msgstr "PeakURL はそのタイムゾーンを見つけることができませんでした。"
 
-#: server/features/settings/validator.php:166
+#: server/features/settings/validator.php:206
 msgid "PeakURL could not find that language pack."
 msgstr "PeakURL はその言語パックを見つけることができませんでした。"
 
@@ -512,6 +523,14 @@ msgstr "連携機能を管理する権限がありません。"
 #: server/features/settings/service.php:763
 msgid "Save a complete mail configuration before sending a test email."
 msgstr "テストメールを送信する前に、完全なメール設定を保存してください。"
+
+#: server/features/settings/service.php:1030
+msgid "Cache settings were saved, but the cache could not be fully cleared."
+msgstr "キャッシュ設定は保存されましたが、キャッシュを完全にクリアできませんでした。"
+
+#: server/features/settings/service.php:1066
+msgid "Could not clear the object cache."
+msgstr "オブジェクトキャッシュをクリアできませんでした。"
 
 #: server/features/auth/validator.php:40
 #: server/features/users/validator.php:42
@@ -740,11 +759,11 @@ msgstr "バックアップコードをダウンロードするには現在のパ
 msgid "PeakURL could not identify the current session."
 msgstr "PeakURL は現在のセッションを識別できませんでした。"
 
-#: server/features/auth/service.php:1549
+#: server/features/auth/service.php:1541
 msgid "Authentication required."
 msgstr "認証が必要です。"
 
-#: server/features/auth/service.php:1569
+#: server/features/auth/service.php:1561
 msgid "Administrator privileges required."
 msgstr "管理者権限が必要です。"
 
@@ -776,117 +795,108 @@ msgstr "ロールIDは文字列である必要があります。"
 msgid "PeakURL MCP Server is disabled on this instance."
 msgstr "PeakURL MCP サーバーはこのインスタンスで無効になっています。"
 
-#: server/features/mcp/controller.php:201
-#: server/features/mcp/controller.php:276
+#: server/features/mcp/controller.php:202
+#: server/features/mcp/controller.php:285
 msgid "PeakURL MCP Server is currently disabled."
 msgstr "PeakURL MCP サーバーは現在無効です。"
 
-#: server/features/mcp/controller.php:213
+#: server/features/mcp/controller.php:214
 msgid "Unsupported response_type. Expected \"code\"."
 msgstr "サポートされていない response_type です。\"code\" が必要です。"
 
-#: server/features/mcp/controller.php:217
+#: server/features/mcp/controller.php:218
 msgid "PKCE code_challenge with method S256 is required."
 msgstr "S256 メソッドによる PKCE code_challenge が必要です。"
 
-#: server/features/mcp/controller.php:221
+#: server/features/mcp/controller.php:222
 msgid "client_id is required."
 msgstr "client_id は必須です。"
 
-#: server/features/mcp/controller.php:225
+#: server/features/mcp/controller.php:226
 msgid "The requested redirect_uri is not allowed."
 msgstr "要求された redirect_uri は許可されていません。"
 
-#: server/features/mcp/controller.php:281
+#: server/features/mcp/controller.php:290
 msgid "Session expired. Please sign in again."
 msgstr "セッションの有効期限が切れました。再度ログインしてください。"
 
-#: server/features/mcp/controller.php:462
+#: server/features/mcp/controller.php:446
 msgid "MCP settings retrieved."
 msgstr "MCP 設定を取得しました。"
 
-#: server/features/mcp/controller.php:485
+#: server/features/mcp/controller.php:469
 msgid "The \"enabled\" setting must be a boolean."
 msgstr "\"enabled\" 設定はブール値である必要があります。"
 
-#: server/features/mcp/controller.php:496
+#: server/features/mcp/controller.php:480
 msgid "The \"writeEnabled\" setting must be a boolean."
 msgstr "\"writeEnabled\" 設定はブール値である必要があります。"
 
-#: server/features/mcp/controller.php:508
-msgid "The \"allowedRedirectUris\" setting must be an array of URL strings."
-msgstr "\"allowedRedirectUris\" 設定は URL 文字列の配列である必要があります。"
+#: server/features/mcp/controller.php:489
+msgid "Expected a list of OAuth clients."
+msgstr "OAuth クライアントのリストが必要です。"
 
-#: server/features/mcp/controller.php:515
-msgid "The \"allowedRedirectUris\" setting must be a sequential list of URL strings."
-msgstr "\"allowedRedirectUris\" 設定は URL 文字列の連続したリストである必要があります。"
+#: server/features/mcp/controller.php:497
+msgid "Each OAuth registration needs a client ID and a callback URL."
+msgstr "各 OAuth 登録にはクライアント ID とコールバック URL が必要です。"
 
-#: server/features/mcp/controller.php:524
-msgid "Each redirect URI must be a URL string."
-msgstr "各リダイレクト URI は URL 文字列である必要があります。"
-
-#: server/features/mcp/controller.php:532
-msgid "Invalid redirect URI."
-msgstr "無効なリダイレクト URI です。"
-
-#: server/features/mcp/controller.php:558
+#: server/features/mcp/controller.php:527
 msgid "Failed to persist MCP settings."
 msgstr "MCP 設定の保存に失敗しました。"
 
-#: server/features/mcp/controller.php:583
+#: server/features/mcp/controller.php:552
 msgid "Connected clients retrieved."
 msgstr "接続されているクライアントを取得しました。"
 
-#: server/features/mcp/controller.php:601
+#: server/features/mcp/controller.php:570
 msgid "Connection not found or already revoked."
 msgstr "接続が見つからないか、既に失効しています。"
 
-#: server/features/mcp/controller.php:606
+#: server/features/mcp/controller.php:575
 msgid "Connection grant revoked."
 msgstr "接続の承認を取り消しました。"
 
-#: server/features/mcp/controller.php:626
+#: server/features/mcp/controller.php:595
 msgid "%d active connection(s) revoked."
 msgstr "%d 件のアクティブな接続を取り消しました。"
 
-#: server/features/mcp/controller.php:656
+#: server/features/mcp/controller.php:625
 msgid "Registered MCP tools retrieved."
 msgstr "登録されている MCP ツールを取得しました。"
 
-#: server/features/mcp/controller.php:672
+#: server/features/mcp/controller.php:641
 msgid "You do not have permission to manage MCP server."
 msgstr "MCP サーバーを管理する権限がありません。"
 
-#: server/features/mcp/authorization.php:199
+#: server/features/mcp/authorization.php:183
 msgid "Redirect URI cannot be empty."
 msgstr "リダイレクト URI を空にすることはできません。"
 
-#: server/features/mcp/authorization.php:206
-#: server/features/mcp/authorization.php:225
+#: server/features/mcp/authorization.php:190
 msgid "Redirect URI cannot contain a fragment identifier: \"%s\"."
 msgstr "リダイレクト URI にフラグメント識別子を含めることはできません: \"%s\"。"
 
-#: server/features/mcp/authorization.php:216
+#: server/features/mcp/authorization.php:200
 msgid "Invalid redirect URI: \"%s\"."
 msgstr "無効なリダイレクト URI です: \"%s\"。"
 
-#: server/features/mcp/authorization.php:234
+#: server/features/mcp/authorization.php:209
 msgid "Redirect URI cannot contain user information: \"%s\"."
 msgstr "リダイレクト URI にユーザー情報を含めることはできません: \"%s\"。"
 
-#: server/features/mcp/authorization.php:246
+#: server/features/mcp/authorization.php:221
 msgid "Redirect URI must be an absolute URL with scheme and host: \"%s\"."
 msgstr "リダイレクト URI はスキームとホストを含む絶対 URL である必要があります: \"%s\"。"
 
-#: server/features/mcp/authorization.php:255
+#: server/features/mcp/authorization.php:230
 msgid "Unsupported protocol for redirect URI: \"%s\". Only HTTP and HTTPS are permitted."
 msgstr "リダイレクト URI のサポートされていないプロトコルです: \"%s\"。HTTP および HTTPS のみが許可されます。"
 
-#: server/features/mcp/authorization.php:266
+#: server/features/mcp/authorization.php:241
 msgid "Invalid port for redirect URI: \"%s\"."
 msgstr "リダイレクト URI の無効なポートです: \"%s\"。"
 
-#: server/features/mcp/authorization.php:278
+#: server/features/mcp/authorization.php:253
 msgid "Remote redirect URIs must use HTTPS: \"%s\"."
 msgstr "リモートのリダイレクト URI は HTTPS を使用する必要があります: \"%s\"。"
 
@@ -1685,7 +1695,7 @@ msgid "You do not have permission to view this link."
 msgstr "このリンクを表示する権限がありません。"
 
 #: server/features/links/service.php:472
-#: server/features/links/lifecycle.php:660
+#: server/features/links/lifecycle.php:658
 msgid "That short link does not exist."
 msgstr "その短縮リンクは存在しません。"
 
@@ -1803,75 +1813,75 @@ msgstr "リンクを編集する権限がありません。"
 msgid "You do not have permission to edit this link."
 msgstr "このリンクを編集する権限がありません。"
 
-#: server/features/links/lifecycle.php:579
-#: server/features/links/lifecycle.php:724
-#: server/features/links/lifecycle.php:766
-#: server/features/links/lifecycle.php:1035
+#: server/features/links/lifecycle.php:577
+#: server/features/links/lifecycle.php:722
+#: server/features/links/lifecycle.php:764
+#: server/features/links/lifecycle.php:1033
 msgid "You do not have permission to permanently delete links."
 msgstr "リンクを完全に削除する権限がありません。"
 
-#: server/features/links/lifecycle.php:585
+#: server/features/links/lifecycle.php:583
 msgid "You do not have permission to permanently delete this link."
 msgstr "このリンクを完全に削除する権限がありません。"
 
-#: server/features/links/lifecycle.php:594
-#: server/features/links/lifecycle.php:730
-#: server/features/links/lifecycle.php:798
-#: server/features/links/lifecycle.php:1041
+#: server/features/links/lifecycle.php:592
+#: server/features/links/lifecycle.php:728
+#: server/features/links/lifecycle.php:796
+#: server/features/links/lifecycle.php:1039
 msgid "You do not have permission to delete links."
 msgstr "リンクを削除する権限がありません。"
 
-#: server/features/links/lifecycle.php:599
+#: server/features/links/lifecycle.php:597
 msgid "You do not have permission to move this link to trash."
 msgstr "このリンクをゴミ箱に移動する権限がありません。"
 
-#: server/features/links/lifecycle.php:667
+#: server/features/links/lifecycle.php:665
 msgid "This link is already active."
 msgstr "このリンクはすでにアクティブです。"
 
-#: server/features/links/lifecycle.php:675
-#: server/features/links/lifecycle.php:684
+#: server/features/links/lifecycle.php:673
+#: server/features/links/lifecycle.php:682
 msgid "You do not have permission to restore this link."
 msgstr "このリンクを復元する権限がありません。"
 
-#: server/features/links/lifecycle.php:692
+#: server/features/links/lifecycle.php:690
 #: client/pages/dashboard/activity/ActivityPage.tsx:119
 #: client/pages/dashboard/links/LinksPage.tsx:198
 msgid "Failed to restore link."
 msgstr "リンクの復元に失敗しました。"
 
-#: server/features/links/lifecycle.php:754
+#: server/features/links/lifecycle.php:752
 msgid "Cannot perform bulk delete on a mixed selection of active and trashed links without force."
 msgstr "強制フラグなしでは、アクティブなリンクとゴミ箱のリンクが混在する一括削除を実行できません。"
 
-#: server/features/links/lifecycle.php:780
-#: server/features/links/lifecycle.php:788
+#: server/features/links/lifecycle.php:778
+#: server/features/links/lifecycle.php:786
 msgid "You do not have permission to permanently delete one or more of the selected links."
 msgstr "選択された1つ以上のリンクを完全に削除する権限がありません。"
 
-#: server/features/links/lifecycle.php:810
-#: server/features/links/lifecycle.php:818
+#: server/features/links/lifecycle.php:808
+#: server/features/links/lifecycle.php:816
 msgid "You do not have permission to move one or more of the selected links to trash."
 msgstr "選択された1つ以上のリンクをゴミ箱に移動する権限がありません。"
 
-#: server/features/links/lifecycle.php:896
+#: server/features/links/lifecycle.php:894
 msgid "You do not have permission to restore links."
 msgstr "リンクを復元する権限がありません。"
 
-#: server/features/links/lifecycle.php:915
-#: server/features/links/lifecycle.php:923
+#: server/features/links/lifecycle.php:913
+#: server/features/links/lifecycle.php:921
 msgid "You do not have permission to restore one or more of the selected links."
 msgstr "選択された1つ以上のリンクを復元する権限がありません。"
 
-#: server/features/links/lifecycle.php:990
+#: server/features/links/lifecycle.php:988
 msgid "Administrator access required to empty trash."
 msgstr "ゴミ箱を空にするには管理者権限が必要です。"
 
-#: server/features/links/lifecycle.php:995
+#: server/features/links/lifecycle.php:993
 msgid "You do not have permission to empty trash."
 msgstr "ゴミ箱を空にする権限がありません。"
 
-#: server/features/links/lifecycle.php:1026
+#: server/features/links/lifecycle.php:1024
 msgid "Invalid delete mode."
 msgstr "無効な削除モードです。"
 
@@ -1881,7 +1891,7 @@ msgstr "無効な削除モードです。"
 msgid "You do not have permission to sort by analytics metrics."
 msgstr "分析指標で並べ替える権限がありません。"
 
-#: server/features/links/creator.php:270
+#: server/features/links/creator.php:271
 msgid "Failed to create link record."
 msgstr "リンクレコードの作成に失敗しました。"
 
@@ -4012,12 +4022,12 @@ msgstr "確認"
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:564
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:832
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:63
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:499
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:506
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:48
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:886
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:972
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:885
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:971
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:502
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:525
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:532
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1584
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:415
 #: client/pages/dashboard/plugins/components/PluginAdminPageView/PluginAdminPageView.tsx:516
@@ -4025,11 +4035,11 @@ msgstr "確認"
 #: client/pages/dashboard/links/components/DeleteAllModal/DeleteAllModal.tsx:125
 #: client/pages/dashboard/links/components/DeleteLinkModal/DeleteLinkModal.tsx:199
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:18
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:591
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:623
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:165
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:544
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:576
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:157
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:60
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:143
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:133
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:307
 msgid "Cancel"
 msgstr "キャンセル"
@@ -4507,12 +4517,12 @@ msgstr "サイドバーを展開"
 msgid "Collapse sidebar"
 msgstr "サイドバーを折りたたむ"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:290
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:306
 msgid "Close sidebar"
 msgstr "サイドバーを閉じる"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:297
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:512
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:313
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:528
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:81
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:84
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:116
@@ -4520,9 +4530,9 @@ msgstr "サイドバーを閉じる"
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:437
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:487
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:494
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:453
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:503
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:510
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:132
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:137
 #: client/pages/layout/dashboard/Header/getBreadcrumbs.ts:54
@@ -4531,24 +4541,24 @@ msgstr "ダッシュボード"
 msgid "About PeakURL"
 msgstr "PeakURL について"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:452
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:468
 #: client/pages/layout/dashboard/Search/useSearchResults.ts:99
 msgid "Sponsor"
 msgstr "スポンサー"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:471
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:487
 msgid "Buy Me a Coffee"
 msgstr "Buy Me a Coffee"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:81
+#: client/pages/layout/dashboard/Layout/Layout.tsx:75
 msgid "Thank you for choosing %s."
 msgstr "%s をご利用いただきありがとうございます。"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:95
+#: client/pages/layout/dashboard/Layout/Layout.tsx:84
 msgid "Skip to content"
 msgstr "コンテンツへスキップ"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:149
+#: client/pages/layout/dashboard/Layout/Layout.tsx:138
 #: client/pages/layout/dashboard/AdminNotices/UpdateDetailsModal.tsx:42
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:594
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:772
@@ -4656,12 +4666,12 @@ msgid "Open"
 msgstr "開く"
 
 #: client/pages/layout/dashboard/Search/SearchDialog.tsx:171
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:691
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:251
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:337
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:1039
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:950
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:598
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:944
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:597
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:943
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:460
 #: client/pages/dashboard/links/components/BulkDeleteModal/BulkDeleteModal.tsx:111
 #: client/pages/dashboard/links/components/HealthDetailModal/HealthDetailModal.tsx:49
@@ -4873,7 +4883,7 @@ msgstr "エクスポート"
 
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:359
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:364
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:213
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:220
 #: client/pages/dashboard/navigation/groups.ts:21
 #: client/router/pageTitle.ts:133
 msgid "Scheduled Jobs"
@@ -5124,11 +5134,8 @@ msgid "API key copied to clipboard"
 msgstr "APIキーをクリップボードにコピーしました"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:475
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:269
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:350
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:595
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:658
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:299
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:317
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:288
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1094
 msgid "Copied"
@@ -5866,7 +5873,7 @@ msgid "Display Name"
 msgstr "表示名"
 
 #: client/pages/dashboard/settings/components/tabs/pages/general/GeneralTab.tsx:388
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:111
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:101
 msgid "Cannot be changed"
 msgstr "変更不可"
 
@@ -6020,10 +6027,10 @@ msgstr "ルートドメインへの訪問者はこの URL にリダイレクト�
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:597
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:575
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:593
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:912
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:911
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:28
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:150
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:140
 msgid "Saving..."
 msgstr "保存中..."
 
@@ -6031,7 +6038,7 @@ msgstr "保存中..."
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:600
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:33
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:150
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:140
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:312
 msgid "Save Changes"
 msgstr "変更を保存"
@@ -6222,89 +6229,51 @@ msgstr "MaxMindの認証情報を消去しますか？"
 msgid "The saved account ID and license key will be removed. Your downloaded location database and existing analytics will remain available. Future updates will automatically use PeakURL's verified database archive."
 msgstr "保存されているアカウントIDとライセンスキーが削除されます。ダウンロード済みの位置情報データベースと既存の分析データは引き続き利用可能です。今後の更新ではPeakURLの検証済みアーカイブが自動的に使用されます。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:112
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:41
+msgid "Claude"
+msgstr "Claude"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:42
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:43
+msgid "Gemini"
+msgstr "Gemini"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:44
+msgid "Other clients"
+msgstr "その他のクライアント"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:78
 msgid "PeakURL MCP Server Setup"
 msgstr "PeakURL MCP サーバーのセットアップ"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:115
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:81
 msgid "Connect AI clients and development tools."
 msgstr "AI クライアントと開発ツールを接続します。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:125
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:91
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:92
 #: client/pages/dashboard/links/components/StatsDrawer/StatsDrawer.tsx:409
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Header.tsx:28
 msgid "Close panel"
 msgstr "パネルを閉じる"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:141
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:107
 msgid "HTTP Connection Detected:"
 msgstr "HTTP 接続を検出しました:"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:145
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:111
 msgid "Local development works over plain HTTP. For production deployments and OAuth 2.0 PKCE integrations (such as ChatGPT), your PeakURL domain must use HTTPS."
 msgstr "ローカル開発は通常の HTTP で動作します。本番環境のデプロイおよび OAuth 2.0 PKCE 統合 (ChatGPT など) では、PeakURL ドメインで HTTPS を使用する必要があります。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:163
-msgid "Claude Desktop"
-msgstr "Claude Desktop"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:141
+msgid "MCP Endpoint URL"
+msgstr "MCP エンドポイント URL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:174
-msgid "ChatGPT"
-msgstr "ChatGPT"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:185
-msgid "Cursor / Windsurf"
-msgstr "Cursor / Windsurf"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:196
-msgid "VS Code"
-msgstr "VS Code"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:204
-msgid "Configuring Claude Desktop for PeakURL"
-msgstr "PeakURL 用の Claude Desktop の設定"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:209
-msgid "Add PeakURL's streamable HTTP endpoint to your Claude Desktop configuration file."
-msgstr "PeakURL のストリーミング対応 HTTP エンドポイントを Claude Desktop 設定ファイルに追加します。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:220
-msgid "Open Claude Desktop configuration:"
-msgstr "Claude Desktop 設定を開く:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:249
-msgid "Add this server definition:"
-msgstr "このサーバー定義を追加します:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:276
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:602
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:665
-msgid "Copy JSON"
-msgstr "JSON をコピー"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:295
-msgid "Restart Claude Desktop"
-msgstr "Claude Desktop を再起動"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:300
-msgid "Claude will discover registered PeakURL tools and request approval before calling actions."
-msgstr "Claude は登録された PeakURL ツールを検出し、アクションを実行する前に承認を求めます。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:313
-msgid "Connecting ChatGPT via MCP Connector"
-msgstr "MCP コネクタ経由で ChatGPT を接続"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:318
-msgid "Connect ChatGPT directly to PeakURL using OpenAI's MCP Connector over Streamable HTTP with RFC 8414 OAuth discovery."
-msgstr "RFC 8414 OAuth 検出を備えた Streamable HTTP 経由で OpenAI の MCP コネクタを使用し、ChatGPT を PeakURL に直接接続します。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:330
-msgid "Streamable MCP Endpoint URL:"
-msgstr "ストリーミング対応 MCP エンドポイント URL:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:357
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:304
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:157
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:322
 #: client/pages/dashboard/links/components/LinksTable/parts/LinkRow.tsx:169
 #: client/pages/dashboard/links/components/StatsDrawer/ShareTab.tsx:62
 #: client/pages/dashboard/links/components/StatsDrawer/ShareTab.tsx:106
@@ -6312,250 +6281,243 @@ msgstr "ストリーミング対応 MCP エンドポイント URL:"
 msgid "Copy"
 msgstr "コピー"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:366
-msgid "In ChatGPT, navigate to Settings > Connected Apps > Add MCP Server and enter this endpoint URL. ChatGPT will use RFC 8414 metadata discovery automatically."
-msgstr "ChatGPT で、設定 > 接続済みアプリ > MCP サーバーの追加 に移動し、このエンドポイント URL を入力します。ChatGPT は RFC 8414 メタデータ検出を自動的に使用します。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:168
+msgid "In Claude, open Customize → Connectors and add a custom web connector using this endpoint."
+msgstr "Claude で「カスタマイズ → コネクタ」を開き、このエンドポイントを使用してカスタム Web コネクタを追加してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:379
-msgid "OAuth 2.0 PKCE Parameters (if manual entry is prompted):"
-msgstr "OAuth 2.0 PKCE パラメータ (手動入力が求められた場合):"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:173
+msgid "Choose “Use your own OAuth client”, enter claude as the client ID, and leave the client secret empty."
+msgstr "「独自の OAuth クライアントを使用する」を選択し、クライアント ID に claude を入力して、クライアントシークレットは空のままにしてください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:387
-msgid "Authorization URL"
-msgstr "承認 URL"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:178
+msgid "In PeakURL, check that client claude has the callback https://claude.ai/api/mcp/auth_callback. Connect in Claude and approve the requested permissions."
+msgstr "PeakURL でクライアント claude にコールバック https://claude.ai/api/mcp/auth_callback が設定されていることを確認してください。Claude で接続し、要求された権限を承認してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:425
-msgid "Token URL"
-msgstr "トークン URL"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:187
+msgid "In ChatGPT Plugins, add a custom MCP server and enter this endpoint."
+msgstr "ChatGPT Plugins でカスタム MCP サーバーを追加し、このエンドポイントを入力してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:463
-msgid "Scope"
-msgstr "スコープ"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:192
+msgid "Choose OAuth with a predefined public client. Enter chatgpt as the client ID, leave the secret empty, and register the callback URL shown by ChatGPT under that client ID in PeakURL."
+msgstr "事前定義されたパブリッククライアントを使用する OAuth を選択してください。クライアント ID に chatgpt を入力し、シークレットは空のままにして、ChatGPT に表示されたコールバック URL を PeakURL でそのクライアント ID に登録してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:501
-msgid "Client Authentication"
-msgstr "クライアント認証"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:197
+msgid "Create and install the plugin, sign in to PeakURL, and ask ChatGPT to list your links."
+msgstr "プラグインを作成してインストールし、PeakURL にサインインしてから、ChatGPT にリンク一覧の表示を依頼してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:527
-msgid "Callback URI Registration:"
-msgstr "コールバック URI の登録:"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:206
+msgid "In Gemini web, open Settings → Connected Apps and add a custom app using this endpoint. For Gemini CLI, set httpUrl in the MCP server configuration."
+msgstr "Gemini の Web 版で「設定 → 連携アプリ」を開き、このエンドポイントを使用してカスタムアプリを追加してください。Gemini CLI の場合は、MCP サーバー設定で httpUrl を指定してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:531
-msgid "ChatGPT's standard MCP connector callback is https://chatgpt.com/connector_platform_oauth_redirect (pre-registered by default). If prompted with an alternate redirect URI, ensure it is added to the Allowed OAuth Redirect URIs list in PeakURL Settings."
-msgstr "ChatGPT の標準 MCP コネクタコールバックは https://chatgpt.com/connector_platform_oauth_redirect です (デフォルトで事前登録されています)。別のリダイレクト URI が求められた場合は、PeakURL 設定の許可された OAuth リダイレクト URI リストに追加されていることを確認してください。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:211
+msgid "Use a pre-registered OAuth client ID such as gemini. Register that ID in PeakURL with each exact callback URL Google shows. For Gemini CLI, set a fixed oauth.redirectUri and register that URL."
+msgstr "gemini などの事前登録済み OAuth クライアント ID を使用してください。Google が表示する正確なコールバック URL ごとに、その ID を PeakURL に登録してください。Gemini CLI の場合は、固定の oauth.redirectUri を設定し、その URL を登録してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:545
-msgid "Configuring Cursor or Windsurf"
-msgstr "Cursor または Windsurf の設定"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:216
+msgid "Select the public OAuth client in the host, sign in to PeakURL, and confirm the tools it discovers."
+msgstr "ホスト側でパブリック OAuth クライアントを選択し、PeakURL にサインインして、検出されたツールを確認してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:550
-msgid "Add PeakURL to your project's .cursor/mcp.json file for context-aware link management directly inside your editor."
-msgstr "エディタ内で直接コンテキストを考慮したリンク管理を行うには、プロジェクトの .cursor/mcp.json ファイルに PeakURL を追加します。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:225
+msgid "Choose Streamable HTTP and enter this endpoint in your MCP client. Use a client that supports a pre-registered public OAuth client with S256 PKCE."
+msgstr "Streamable HTTP を選択し、お使いの MCP クライアントにこのエンドポイントを入力してください。S256 PKCE を伴う事前登録済みパブリック OAuth クライアントに対応したクライアントをご使用ください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:561
-msgid "Create or open .cursor/mcp.json in your workspace root:"
-msgstr "ワークスペースのルートに .cursor/mcp.json を作成または開きます:"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:230
+msgid "Register a client ID and the exact callback URL in PeakURL. Enter the same ID in your client. Cursor uses auth.CLIENT_ID, and VS Code and DeepSeek Harness use oauth.clientId."
+msgstr "PeakURL にクライアント ID と正確なコールバック URL を登録し、クライアント側にも同じ ID を入力してください。Cursor では auth.CLIENT_ID、VS Code および DeepSeek Harness では oauth.clientId を使用します。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:575
-msgid "Paste the MCP configuration:"
-msgstr "MCP 設定を貼り付けます:"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:235
+msgid "Keep the secret empty, connect the server, and sign in to PeakURL."
+msgstr "シークレットは空のままにし、サーバーに接続して PeakURL にサインインしてください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:621
-msgid "Configuring Visual Studio Code"
-msgstr "Visual Studio Code の設定"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:626
-msgid "Add PeakURL to your VS Code settings.json under the mcp.servers configuration block."
-msgstr "VS Code の settings.json の mcp.servers 設定ブロックの下に PeakURL を追加します。"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:638
-msgid "Add to settings.json:"
-msgstr "settings.json に追加:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:78
 msgid "MCP Server Enabled"
 msgstr "MCP サーバーが有効"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:77
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:79
 msgid "MCP Server Disabled"
 msgstr "MCP サーバーが無効"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:79
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:81
 msgid "PeakURL MCP Server is active and accepting connections."
 msgstr "PeakURL MCP サーバーはアクティブで、接続を受け入れています。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:82
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:84
 msgid "PeakURL MCP Server is disabled. Incoming requests will receive 503 Service Unavailable."
 msgstr "PeakURL MCP サーバーは無効です。受信リクエストには 503 Service Unavailable が返されます。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:88
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:114
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:90
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:116
 msgid "Failed to update MCP settings"
 msgstr "MCP 設定の更新に失敗しました"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:91
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:93
 msgid "An error occurred while updating the MCP status."
 msgstr "MCP ステータスの更新中にエラーが発生しました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:102
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:104
 msgid "Write Tools Enabled"
 msgstr "書き込みツールが有効"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:105
 msgid "Write Tools Disabled"
 msgstr "書き込みツールが無効"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:105
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:107
 msgid "AI clients can now create and update short links if authorized."
 msgstr "承認された場合、AI クライアントは短縮リンクを作成および更新できるようになりました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:110
 msgid "Write operations disabled. MCP clients are restricted to read-only queries."
 msgstr "書き込み操作が無効になりました。MCP クライアントは読み取り専用クエリに制限されます。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:119
 msgid "An error occurred while updating write tool permissions."
 msgstr "書き込みツールの権限の更新中にエラーが発生しました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:130
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:132
 msgid "Please enter a valid redirect URI."
 msgstr "有効なリダイレクト URI を入力してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:139
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:141
 msgid "Redirect URIs cannot contain a fragment identifier (#)."
 msgstr "リダイレクト URI にフラグメント識別子 (#) を含めることはできません。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:148
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:150
 msgid "Redirect URIs cannot contain user information (@)."
 msgstr "リダイレクト URI にユーザー情報 (@) を含めることはできません。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:161
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:163
 msgid "Redirect URIs must use HTTPS, except for localhost development."
 msgstr "リダイレクト URI は、ローカル開発 (localhost) を除き、HTTPS を使用する必要があります。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:169
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:171
 msgid "Invalid URL format. Include the protocol (https://)."
 msgstr "無効な URL 形式です。プロトコル (https://) を含めてください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:175
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:183
 msgid "This redirect URI is already registered."
 msgstr "このリダイレクト URI は既に登録されています。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:185
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:198
 msgid "Redirect URI Added"
 msgstr "リダイレクト URI を追加しました"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:188
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:201
 msgid "Registered '%s' for OAuth 2.0 PKCE client authorization."
 msgstr "OAuth 2.0 PKCE クライアント承認用に '%s' を登録しました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:196
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:209
 msgid "Failed to add redirect URI"
 msgstr "リダイレクト URI の追加に失敗しました"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:199
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:212
 msgid "An error occurred while registering the redirect URI."
 msgstr "リダイレクト URI の登録中にエラーが発生しました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:213
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:231
 msgid "Redirect URI Removed"
 msgstr "リダイレクト URI を削除しました"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:216
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:234
 msgid "Removed '%s' from registered OAuth redirect URIs."
 msgstr "登録された OAuth リダイレクト URI から '%s' を削除しました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:222
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:240
 msgid "Failed to remove redirect URI"
 msgstr "リダイレクト URI の削除に失敗しました"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:225
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:243
 msgid "An error occurred while removing the redirect URI."
 msgstr "リダイレクト URI の削除中にエラーが発生しました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:239
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:257
 msgid "PeakURL MCP Server"
 msgstr "PeakURL MCP サーバー"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:243
-msgid "PeakURL exposes a standard Model Context Protocol streamable endpoint for Claude Desktop, ChatGPT, Cursor, Windsurf, and custom AI clients."
-msgstr "PeakURL は、Claude Desktop、ChatGPT、Cursor、Windsurf、およびカスタム AI クライアント向けに標準のストリーミング対応 Model Context Protocol エンドポイントを公開します。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:261
+msgid "Connect ChatGPT, Claude, and other MCP clients to this PeakURL installation."
+msgstr "ChatGPT、Claude、その他の MCP クライアントをこの PeakURL インストールに接続します。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:259
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:277
 msgid "Registered Tools (%d)"
 msgstr "登録済みツール (%d)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:270
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:288
 msgid "Setup Guide"
 msgstr "セットアップガイド"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:279
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:297
 msgid "Streamable MCP Endpoint"
 msgstr "ストリーミング対応 MCP エンドポイント"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:283
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:301
 msgid "Loading endpoint..."
 msgstr "エンドポイントを読み込み中..."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:291
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:309
 msgid "Copy MCP endpoint URL"
 msgstr "MCP エンドポイント URL をコピー"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:313
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:331
 msgid "Protocol: %s"
 msgstr "プロトコル: %s"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:319
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:337
 msgid "HTTPS enabled"
 msgstr "HTTPS 有効"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:324
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:342
 msgid "HTTP active — Local development only (OAuth requires HTTPS)"
 msgstr "HTTP アクティブ — ローカル開発のみ (OAuth には HTTPS が必要です)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:338
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:353
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:356
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:371
 msgid "Enable MCP Server"
 msgstr "MCP サーバーを有効にする"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:341
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:359
 msgid "Accept JSON-RPC 2.0 tool discovery and execution requests from authorized AI clients."
 msgstr "承認された AI クライアントからの JSON-RPC 2.0 ツールの検出および実行リクエストを受け入れます。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:362
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:386
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:380
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:400
 msgid "Allow Write Tools"
 msgstr "書き込みツールを許可"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:366
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:384
 msgid "create & update"
 msgstr "作成と更新"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:370
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:388
 msgid "When disabled, AI clients are restricted strictly to read-only queries (analytics, link lookups, activity feeds)."
 msgstr "無効にすると、AI クライアントは読み取り専用クエリ (統計、リンク検索、アクティビティフィード) のみに厳格に制限されます。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:399
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:413
 msgid "Allowed OAuth Redirect URIs"
 msgstr "許可された OAuth リダイレクト URI"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:403
-msgid "For security, OAuth 2.0 PKCE consent flows will only redirect to verified URIs matching this allowlist."
-msgstr "セキュリティ上の理由から、OAuth 2.0 PKCE 同意フローは、この許可リストに一致する検証済み URI にのみリダイレクトされます。"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:417
+msgid "Register a public client ID and its exact callback URL. Add a row for each callback the client uses."
+msgstr "パブリッククライアント ID とその正確なコールバック URL を登録してください。クライアントが使用するコールバックごとに 1 行追加してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:424
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:429
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:430
+msgid "OAuth client ID"
+msgstr "OAuth クライアント ID"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:444
 msgid "New redirect URI"
 msgstr "新しいリダイレクト URI"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:434
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:458
 msgid "Add URI"
 msgstr "URI を追加"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:441
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:465
 msgid "No redirect URIs configured. Add client callbacks (e.g. ChatGPT, Claude) to enable authorization."
 msgstr "リダイレクト URI が設定されていません。承認を有効にするには、クライアントのコールバック (ChatGPT、Claude など) を追加してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:460
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:494
 msgid "Remove %s"
 msgstr "%s を削除"
 
@@ -6613,8 +6575,8 @@ msgstr "タイプ"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:249
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:459
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:147
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:125
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:139
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:115
 msgid "Description"
 msgstr "説明"
 
@@ -6766,6 +6728,9 @@ msgid "Revoke All"
 msgstr "すべて取り消す"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:96
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:298
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
+#: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1002
 msgid "Unavailable"
 msgstr "利用不可"
@@ -7193,11 +7158,11 @@ msgid "Retry Delivery"
 msgstr "配信を再試行"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:895
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:466
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:473
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:167
 #: client/pages/dashboard/plugins/components/PluginAdminPageView/PluginAdminPageView.tsx:178
 #: client/pages/dashboard/plugins/components/AddNewPluginsView/AddNewPluginsView.tsx:531
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:463
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:410
 msgid "Retry"
 msgstr "再試行"
 
@@ -7393,7 +7358,7 @@ msgstr "ペイロード形式と署名のドキュメント"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:598
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:172
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:164
 msgid "Creating..."
 msgstr "作成中..."
 
@@ -7936,192 +7901,186 @@ msgstr "5 分 (300 秒)"
 msgid "15 Minutes (900s)"
 msgstr "15 分 (900 秒)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:157
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:158
 msgid "Automatic (Recommended)"
 msgstr "自動 (推奨)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:162
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:163
 msgid "Redis (In-Memory Cache)"
 msgstr "Redis (インメモリキャッシュ)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:163
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:164
 msgid "Redis (Unavailable — Server Unreachable)"
 msgstr "Redis (利用不可 — サーバーに到達できません)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:169
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:170
 msgid "APCu (PHP Shared Memory)"
 msgstr "APCu (PHP 共有メモリ)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:170
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:171
 msgid "APCu (Unavailable — Extension Not Loaded)"
 msgstr "APCu (利用不可 — 拡張機能がロードされていません)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:176
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:177
 msgid "Filesystem (content/cache)"
 msgstr "ファイルシステム (content/cache)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:177
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:178
 msgid "Filesystem (Unavailable — Directory Not Writable)"
 msgstr "ファイルシステム (利用不可 — ディレクトリに書き込み権限がありません)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:182
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:183
 msgid "Disabled (Direct Database Queries)"
 msgstr "無効 (直接データベースクエリ)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:191
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:192
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:910
 msgid "Redis"
 msgstr "Redis"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:193
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:194
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:912
 msgid "APCu"
 msgstr "APCu"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:195
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:196
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:914
 msgid "Filesystem"
 msgstr "ファイルシステム"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:197
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:198
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:538
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:916
 msgid "Direct Database"
 msgstr "直接データベース"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:265
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:266
 msgid "Cache Status"
 msgstr "キャッシュの状態"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:275
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:498
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:276
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:505
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:962
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1583
 msgid "Purge Cache"
 msgstr "キャッシュを消去"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:280
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:281
 msgid "Active Engine"
 msgstr "稼働中のエンジン"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:284
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:285
 msgid "Cache Footprint"
 msgstr "キャッシュメモリ使用量"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:291
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:292
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:949
 msgid "%s cached items"
 msgstr "%s 個のキャッシュ項目"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:292
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:293
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:950
 msgid "%s cached files"
 msgstr "%s 個のキャッシュファイル"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:295
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:301
-#: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
-msgid "0 B"
-msgstr "0 B"
-
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:314
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:967
 msgid "Default TTL"
 msgstr "デフォルトTTL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:318
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:325
 msgid "Cache status unavailable"
 msgstr "キャッシュステータスを利用できません"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:335
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:342
 msgid "Object cache is operational"
 msgstr "オブジェクトキャッシュは正常に稼働しています"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:337
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:344
 msgid "Fallback cache driver active"
 msgstr "フォールバックキャッシュドライバが稼働中"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:338
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:345
 msgid "Object cache is disabled"
 msgstr "オブジェクトキャッシュは無効です"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:343
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:350
 msgid "Object caching is active and serving link redirects via the %s backend."
 msgstr "オブジェクトキャッシュが有効で、%s バックエンドを介してリダイレクトを処理しています。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:350
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:357
 msgid "The preferred cache driver is currently unavailable. PeakURL has automatically fallen back to %s."
 msgstr "優先キャッシュドライバは現在利用できません。PeakURL は自動的に %s に切り替えました。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:355
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:362
 msgid "Object caching is disabled. Link lookups and redirects are served directly from the database."
 msgstr "オブジェクトキャッシュは無効です。リンク検索とリダイレクトはデータベースから直接処理されます。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:368
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:375
 msgid "Cache Engine Settings"
 msgstr "キャッシュエンジン設定"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:372
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:379
 msgid "Select your preferred caching backend. PeakURL automatically selects the highest performance operational backend if the preferred driver is unavailable."
 msgstr "優先するキャッシュバックエンドを選択してください。優先ドライバが利用できない場合、PeakURL は最もパフォーマンスの高い稼働中バックエンドを自動選択します。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:381
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:385
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:388
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:392
 msgid "Preferred Cache Driver"
 msgstr "優先キャッシュドライバ"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:387
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:394
 msgid "PeakURL prioritizes Redis if configured, APCu if loaded, and Filesystem storage as the universal fallback."
 msgstr "PeakURL は設定済みの場合は Redis、ロードされている場合は APCu、そして汎用フォールバックとしてファイルシステムを優先します。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:394
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:400
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:401
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:407
 msgid "Redirect Cache TTL"
 msgstr "リダイレクトキャッシュ TTL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:402
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:409
 msgid "Time-to-Live duration for caching active short URL redirect destinations."
 msgstr "有効な短縮 URL のリダイレクト先をキャッシュする有効期間 (TTL)。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:412
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:419
 msgid "Custom Redirect TTL (seconds)"
 msgstr "カスタムリダイレクト TTL (秒)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:419
-msgid "Enter the redirect destination cache lifetime in seconds."
-msgstr "リダイレクト先キャッシュの有効期間を秒単位で入力してください。"
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:426
+msgid "Enter the lifetime in seconds. Use 0 to disable redirect caching."
+msgstr "有効期間を秒単位で入力してください。リダイレクトのキャッシュを無効にする場合は 0 を使用してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:429
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:435
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:436
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:442
 msgid "Negative Lookup (404) TTL"
 msgstr "非存在検索 (404) TTL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:437
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:444
 msgid "Time-to-Live duration for caching non-existent link lookups to mitigate database load from automated scans."
 msgstr "自動スキャンによるデータベース負荷を軽減するために、存在しないリンク検索をキャッシュする有効期間 (TTL)。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:447
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:454
 msgid "Custom Negative TTL (seconds)"
 msgstr "カスタム非存在 TTL (秒)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:454
-msgid "Enter the 404 negative lookup cache lifetime in seconds."
-msgstr "404 非存在検索のキャッシュ有効期間を秒単位で入力してください。"
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:461
+msgid "Enter the lifetime in seconds. Use 0 to disable caching of missing links."
+msgstr "有効期間を秒単位で入力してください。存在しないリンクのキャッシュを無効にする場合は 0 を使用してください。"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:475
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:482
 msgid "Reset"
 msgstr "リセット"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:485
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:492
 msgid "Save Performance Settings"
 msgstr "パフォーマンス設定を保存"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:494
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:501
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1579
 msgid "Purge Object Cache"
 msgstr "オブジェクトキャッシュを消去"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:495
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:502
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1580
 msgid "Are you sure you want to purge the object cache? All cached redirect records, in-memory objects, and temporary cache files will be immediately invalidated. Subsequent requests will query the database to rebuild the cache."
 msgstr "オブジェクトキャッシュを消去してもよろしいですか？保存されているすべてのリダイレクトレコード、メモリ内オブジェクト、一時ファイルが直ちに無効化されます。以降のリクエストはデータベースから直接取得してキャッシュを再構築します。"
@@ -8304,7 +8263,7 @@ msgstr[0] "%1$d件の実行予定ジョブを処理しました: %2$s。"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:21
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:57
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:292
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:299
 msgid "Run Due Jobs"
 msgstr "期限切れジョブを実行"
 
@@ -8329,7 +8288,7 @@ msgid "Job"
 msgstr "ジョブ"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobsTable.tsx:72
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:634
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:633
 msgid "Schedule"
 msgstr "スケジュール"
 
@@ -8347,8 +8306,8 @@ msgid "Result"
 msgstr "結果"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobsTable.tsx:143
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:468
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:61
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:467
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:49
 msgid "Customized"
 msgstr "カスタム"
 
@@ -8518,7 +8477,7 @@ msgid "Manage Schedules & Retention"
 msgstr "スケジュールと保持設定の管理"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:294
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:707
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:706
 msgid "Site timezone: %s"
 msgstr "サイトのタイムゾーン: %s"
 
@@ -8528,7 +8487,7 @@ msgid "Close schedules drawer"
 msgstr "スケジュールパネルを閉じる"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:323
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:782
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:781
 msgid "Execution History Retention"
 msgstr "実行履歴の保持"
 
@@ -8545,7 +8504,7 @@ msgid "Save Retention"
 msgstr "保持設定を保存"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:378
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:427
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:434
 msgid "Registered Background Tasks"
 msgstr "登録済みのバックグラウンドタスク"
 
@@ -8553,90 +8512,90 @@ msgstr "登録済みのバックグラウンドタスク"
 msgid "Recommended schedules are based on PeakURL's default maintenance cadence. You can customize any job and restore its recommended schedule at any time."
 msgstr "推奨スケジュールは、PeakURL のデフォルトのメンテナンス周期に基づいています。ジョブを自由にカスタマイズし、いつでも推奨スケジュールに戻すことができます。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:513
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:512
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:79
 msgid "Due now"
 msgstr "今すぐ実行可能"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:518
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:517
 msgid "Next: %s"
 msgstr "次回: %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:539
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:538
 msgid "Retention: Indefinite"
 msgstr "保持期間: 無期限"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:544
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:543
 msgid "Retention: 1 Year"
 msgstr "保持期間: 1 年"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:549
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:548
 msgid "Retention: %d Days"
 msgstr "保持期間: %d 日間"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:601
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:600
 msgid "Configure"
 msgstr "設定"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:615
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:614
 msgid "Schedule Settings"
 msgstr "スケジュール設定"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:665
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:664
 msgid "Recurrence cadence."
 msgstr "繰り返し周期。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:677
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:676
 msgid "Preferred run time"
 msgstr "優先実行時刻"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:720
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:719
 msgid "Automatic execution"
 msgstr "自動実行"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:726
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:725
 msgid "Runs this job automatically when it is due."
 msgstr "期限が到来したときにこのジョブを自動的に実行します。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:729
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:728
 msgid "Automatic execution is disabled. You can still run this job manually."
 msgstr "自動実行は無効になっています。このジョブは引き続き手動で実行できます。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:741
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:740
 msgid "Toggle automatic execution"
 msgstr "自動実行の切り替え"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:787
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:786
 msgid "Specify how long completed execution records are kept for this job, or inherit the global retention default."
 msgstr "このジョブの完了した実行記録を保持する期間を指定するか、グローバルの保持デフォルト設定を継承します。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:831
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:830
 msgid "History retention for %s"
 msgstr "%s の履歴保持期間"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:863
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:971
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:862
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:970
 msgid "Reset to Recommended"
 msgstr "推奨設定にリセット"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:915
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:914
 msgid "Save Schedule"
 msgstr "スケジュールを保存"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:934
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:933
 msgid "Background job schedules and retention rules are stored permanently."
 msgstr "バックグラウンドジョブのスケジュールと保持ルールは永続的に保存されます。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:958
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:957
 msgid "Reset Schedule — %s"
 msgstr "スケジュールをリセット — %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:963
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:962
 msgid "Restore the recommended PeakURL schedule for [%1$s] (%2$s)? Any customized interval, preferred run time, and enable state will be restored to the built-in recommendation. Past execution history will remain preserved."
 msgstr "[%1$s] (%2$s) の推奨 PeakURL スケジュールを復元しますか？カスタマイズされた間隔、優先実行時刻、および有効化状態は、組み込みの推奨設定にリセットされます。過去の実行履歴は保持されます。"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobStatusBadge.tsx:23
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:354
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:361
 #: client/pages/dashboard/tools/system-status/components/BackgroundJobsSummary/BackgroundJobsSummary.tsx:177
 msgid "Running"
 msgstr "実行中"
@@ -8646,7 +8605,7 @@ msgid "Retrying (%1$d/%2$d)"
 msgstr "再試行中 (%1$d/%2$d)"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobStatusBadge.tsx:116
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:332
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:339
 #: client/pages/dashboard/tools/system-status/components/BackgroundJobsSummary/BackgroundJobsSummary.tsx:168
 msgid "Scheduled"
 msgstr "スケジュール済み"
@@ -8739,7 +8698,7 @@ msgid "Are you sure you want to clear execution history for this background job?
 msgstr "このバックグラウンドジョブの実行履歴を消去してもよろしいですか？完了した実行記録とログは完全に削除されます。アクティブおよび再試行中のジョブは保護されます。"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:104
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:170
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:177
 msgid "Cleared %s execution history record."
 msgid_plural "Cleared %s execution history records."
 msgstr[0] "%s件の実行履歴レコードを消去しました。"
@@ -8887,116 +8846,120 @@ msgstr[0] "%1$d件のリンクのヘルスチェックが完了しました: 正
 msgid "Job [%s] was skipped."
 msgstr "ジョブ [%s] はスキップされました。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:119
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:117
+msgid "Job [%s] failed and is scheduled for retry."
+msgstr "ジョブ [%s] が失敗したため、再試行がスケジュールされました。"
+
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:126
 msgid "Job [%s] executed successfully."
 msgstr "ジョブ [%s] が正常に実行されました。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:128
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:135
 msgid "Job [%s] execution failed."
 msgstr "ジョブ [%s] の実行に失敗しました。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:138
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:145
 msgid "Failed to execute [%s]."
 msgstr "[%s] の実行に失敗しました。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:159
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:166
 msgid "Failed to execute due background jobs."
 msgstr "期限を迎えたバックグラウンドジョブの実行に失敗しました。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:182
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:189
 msgid "Failed to clear execution history."
 msgstr "実行履歴の消去に失敗しました。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:195
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:202
 #: client/pages/dashboard/plugins/PluginsPage.tsx:96
 #: client/pages/dashboard/users/UsersPage.tsx:48
 msgid "Admin access required"
 msgstr "管理者権限が必要です"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:198
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:205
 msgid "Only administrator accounts with update management capabilities can view and manage scheduled background jobs."
 msgstr "更新管理権限を持つ管理者アカウントのみが、スケジュールされたバックグラウンドジョブを表示および管理できます。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:214
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:221
 msgid "Inspect recurring background tasks, monitor execution health, review recent run logs, and manually trigger jobs where authorized."
 msgstr "定期的なバックグラウンドタスクを検査し、実行状態を監視し、最近のログを確認し、権限がある場合は手動でジョブをトリガーします。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:224
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:231
 #: client/pages/dashboard/tools/export/ExportPage.tsx:135
 #: client/pages/dashboard/tools/import/components/layout/Header.tsx:20
 msgid "Read documentation"
 msgstr "ドキュメントを読む"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:232
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:239
 msgid "Refresh scheduled jobs status"
 msgstr "スケジュールされたジョブのステータスを更新"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:249
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:256
 msgid "Configure job recurrence schedules, preferred times, and history retention"
 msgstr "ジョブの繰り返しスケジュール、優先時間、および履歴の保持を設定します"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:254
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:261
 msgid "Manage Schedules"
 msgstr "スケジュールを管理"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:270
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:277
 msgid "Clear execution run history for all jobs"
 msgstr "すべてのジョブの実行履歴を消去"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:275
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:524
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:282
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:531
 msgid "Clear All History"
 msgstr "すべての履歴を消去"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:287
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:294
 msgid "Execute all jobs that are currently due"
 msgstr "現在期限を迎えているすべてのジョブを実行"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:310
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:317
 msgid "Total Jobs"
 msgstr "ジョブ総数"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:323
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:330
 msgid "Registered in system"
 msgstr "システムに登録済み"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:345
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:352
 msgid "Active recurring tasks"
 msgstr "アクティブな定期タスク"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:379
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:386
 msgid "Currently in progress"
 msgstr "現在進行中"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:388
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:395
 msgid "Failed / Retrying"
 msgstr "失敗 / 再試行中"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:414
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:421
 msgid "Requiring attention"
 msgstr "対応が必要"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:438
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:445
 msgid "Search jobs..."
 msgstr "ジョブを検索..."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:439
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:446
 msgid "Search registered background tasks"
 msgstr "登録済みのバックグラウンドタスクを検索"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:453
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:460
 msgid "Failed to load scheduled jobs"
 msgstr "スケジュールされたジョブの読み込みに失敗しました"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:456
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:463
 msgid "Could not retrieve registered jobs from the scheduler API."
 msgstr "スケジューラ API から登録済みジョブを取得できませんでした。"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:520
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:527
 msgid "Clear All Execution History"
 msgstr "すべての実行履歴を消去"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:521
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:528
 msgid "Are you sure you want to clear execution history across all background jobs? Finished run records and output logs will be permanently deleted. Active and retrying runs will remain protected."
 msgstr "すべてのバックグラウンドジョブの実行履歴を消去してもよろしいですか？完了した実行記録と出力ログは完全に削除されます。アクティブおよび再試行中のジョブは保護されます。"
 
@@ -11308,7 +11271,7 @@ msgid "Copy short URL"
 msgstr "短縮 URL をコピー"
 
 #: client/pages/dashboard/links/components/LinksTable/parts/LinkRow.tsx:210
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:114
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:117
 msgid "Protected"
 msgstr "保護中"
 
@@ -11800,7 +11763,7 @@ msgstr "棒グラフ"
 
 #: client/pages/dashboard/links/components/StatsDrawer/TrafficHistory.tsx:260
 #: client/pages/dashboard/links/components/Header/DateRangeFilter.tsx:112
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:57
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:45
 msgid "Custom"
 msgstr "カスタム"
 
@@ -12416,7 +12379,7 @@ msgstr "あなた"
 
 #: client/pages/dashboard/users/components/UsersTable/UserRow.tsx:95
 #: client/pages/dashboard/users/components/UsersTable/UserRow.tsx:98
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:85
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:77
 msgid "Edit %s"
 msgstr "%s を編集"
 
@@ -12430,243 +12393,227 @@ msgstr "自身のアカウントは削除できません"
 msgid "Delete %s"
 msgstr "%s を削除"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:179
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:146
 msgid "Role capabilities updated"
 msgstr "ロール権限が更新されました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:182
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:149
 msgid "Capabilities for %s have been saved successfully."
 msgstr "%s の権限が正常に保存されました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:188
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:155
 msgid "Failed to save capabilities"
 msgstr "権限の保存に失敗しました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:191
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:158
 msgid "An error occurred while updating role capabilities."
 msgstr "ロール権限の更新中にエラーが発生しました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:217
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:184
 msgid "Role reset to defaults"
 msgstr "ロールがデフォルトにリセットされました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:218
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:185
 msgid "Role reset to snapshot"
 msgstr "ロールがスナップショットにリセットされました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:222
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:189
 msgid "Capabilities for %s have been restored to shipped defaults."
 msgstr "%s の権限が出荷時のデフォルトに復元されました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:225
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:192
 msgid "Capabilities for %s have been restored to its creation snapshot."
 msgstr "%s の権限が作成時のスナップショットに復元されました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:233
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:200
 msgid "Failed to reset role"
 msgstr "ロールのリセットに失敗しました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:236
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:203
 msgid "An error occurred while resetting role capabilities."
 msgstr "ロール権限のリセット中にエラーが発生しました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:252
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:218
 msgid "Custom role created"
 msgstr "カスタムロールが作成されました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:255
-msgid "Custom role '%s' created from current Editor permissions."
-msgstr "現在の編集者権限からカスタムロール「%s」が作成されました。"
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:219
+msgid "Custom role '%s' created."
+msgstr "カスタムロール「%s」を作成しました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:263
-msgid "Failed to create role"
-msgstr "ロールの作成に失敗しました"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:264
-msgid "Could not create custom role."
-msgstr "カスタムロールを作成できませんでした。"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:283
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:232
 msgid "Role updated"
 msgstr "ロールが更新されました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:286
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:234
 msgid "Custom role '%s' details updated successfully."
 msgstr "カスタムロール「%s」の詳細が正常に更新されました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:292
-msgid "Failed to update role"
-msgstr "ロールの更新に失敗しました"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:293
-msgid "Could not update role details."
-msgstr "ロールの詳細を更新できませんでした。"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:304
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:251
 msgid "Cannot delete role"
 msgstr "ロールを削除できません"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:307
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:254
 msgid "Cannot delete role: %d user(s) currently have this role assigned. Reassign all users first."
 msgstr "ロールを削除できません: 現在 %d人のユーザーにこのロールが割り当てられています。先に全ユーザーを再割り当てしてください。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:333
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:280
 msgid "Role deleted"
 msgstr "ロールが削除されました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:336
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:283
 msgid "Custom role '%s' has been deleted successfully."
 msgstr "カスタムロール「%s」が正常に削除されました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:342
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:289
 msgid "Failed to delete role"
 msgstr "ロールの削除に失敗しました"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:343
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:290
 msgid "Could not delete custom role."
 msgstr "カスタムロールを削除できませんでした。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:439
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:386
 msgid "Loading role definitions..."
 msgstr "ロール定義を読み込み中..."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:447
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:394
 msgid "Error Loading Roles"
 msgstr "ロール読み込みエラー"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:453
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:400
 msgid "Could not load role definitions."
 msgstr "ロール定義を読み込めませんでした。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:560
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:513
 msgid "Reset %s capabilities?"
 msgstr "%s の権限をリセットしますか？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:563
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:516
 msgid "Reset role capabilities?"
 msgstr "ロール権限をリセットしますか？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:570
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:523
 msgid "This will restore the shipped default permissions for the %s role. Any custom capabilities assigned to this role will be reverted. Other roles will remain unaffected."
 msgstr "これにより、%s ロールの出荷時デフォルト権限が復元されます。このロールに割り当てられたカスタム権限はすべて元に戻ります。他のロールには影響しません。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:577
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:530
 msgid "This will restore the creation-time snapshot for the %s role. Any capability modifications made since this role was created will be reverted."
 msgstr "これにより、%s ロールの作成時スナップショットが復元されます。このロールが作成されてから変更された権限はすべて元に戻ります。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:582
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:535
 msgid "This will restore default capabilities for the selected role."
 msgstr "これにより、選択されたロールのデフォルト権限が復元されます。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:588
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:541
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:27
 msgid "Reset to Defaults"
 msgstr "デフォルトにリセット"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:589
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:542
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:26
 msgid "Reset to Snapshot"
 msgstr "スナップショットに復元"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:604
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:557
 msgid "Delete %s role?"
 msgstr "%s ロールを削除しますか？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:607
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:560
 msgid "Delete role?"
 msgstr "ロールを削除しますか？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:613
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:566
 msgid "Are you sure you want to delete the custom role '%s'? This action cannot be undone."
 msgstr "カスタムロール「%s」を削除してもよろしいですか？この操作は元に戻せません。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:618
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:571
 msgid "Are you sure you want to delete this custom role?"
 msgstr "このカスタムロールを削除してもよろしいですか？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:622
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:575
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/RoleMetadataCard.tsx:120
 msgid "Delete Role"
 msgstr "ロールを削除"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:632
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:585
 msgid "Discard unsaved changes?"
 msgstr "未保存の変更を破棄しますか？"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:633
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:586
 msgid "You have unsaved changes to role capabilities. If you close now, your modifications will be discarded."
 msgstr "ロール権限に変更が加えられていますが保存されていません。今閉じると変更は破棄されます。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:636
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:589
 msgid "Discard changes"
 msgstr "変更を破棄"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:637
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:590
 msgid "Keep editing"
 msgstr "編集を続ける"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:65
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:53
 msgid "Default"
 msgstr "デフォルト"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:71
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:59
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:88
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:172
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:76
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:164
 msgid "Create Role"
 msgstr "ロールを作成"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:55
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:59
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:53
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:41
 msgid "Role name is required."
 msgstr "ロール名は必須です。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:66
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:64
 msgid "Role identifier must be 1–32 characters, start with a lowercase letter, and contain only lowercase letters, digits, and single underscores."
 msgstr "ロール識別子は英小文字で始まる1〜32文字で、小文字、数字、半角アンダースコア（単一）のみを使用してください。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:74
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:72
 msgid "The role identifier is reserved."
 msgstr "このロール識別子は予約されています。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:97
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:89
 msgid "Failed to create custom role."
 msgstr "カスタムロールの作成に失敗しました。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:106
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:98
 msgid "Create Custom Role"
 msgstr "カスタムロールを作成"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:113
-msgid "The new role will clone the current Editor capability snapshot. You can customize its permissions independently, and future changes to Editor will not affect this role."
-msgstr "新しいロールは現在の編集者権限スナップショットを複製します。権限を個別にカスタマイズでき、将来の編集者ロールの変更はこのロールに影響を与えません。"
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:105
+msgid "The new role starts with the saved Editor permissions. Manage MCP Server starts off and can be granted separately. You can edit this role independently."
+msgstr "新しいロールは、保存済みの「編集者」の権限から開始されます。「MCP サーバーの管理」は初期状態でオフになっており、個別に付与できます。このロールは独立して編集できます。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:126
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:100
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:118
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:90
 msgid "Role Display Name"
 msgstr "ロール表示名"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:129
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:121
 msgid "e.g. Content Manager"
 msgstr "例: コンテンツ管理者"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:135
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:109
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:127
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:99
 msgid "Role Identifier"
 msgstr "ロール識別子"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:138
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:130
 msgid "e.g. content_manager"
 msgstr "例: content_manager"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:139
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:131
 msgid "Unique machine key up to 32 characters. Lowercase letters, numbers, and underscores (e.g. content_manager)."
 msgstr "最大32文字の一意のシステムキー。英小文字、数字、アンダースコアのみ（例: content_manager）。"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:150
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:128
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:142
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:118
 msgid "Optional summary of what this role is for..."
 msgstr "このロールの目的に関する任意の概要..."
 
@@ -12715,11 +12662,11 @@ msgstr[0] "%d人のユーザーが割り当て済み"
 msgid "%1$d / %2$d enabled"
 msgstr "%1$d / %2$d 件有効"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:109
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:112
 msgid "Admin only"
 msgstr "管理者専用"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:120
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:123
 msgid "default"
 msgstr "デフォルト"
 
@@ -12745,13 +12692,13 @@ msgstr "サイトロールに許可された権限を設定します。変更は
 msgid "Close roles drawer"
 msgstr "ロールパネルを閉じる"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:72
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:50
+msgid "Use up to 100 characters for the name and 500 for the description."
+msgstr "名前は 100 文字以内、説明は 500 文字以内で入力してください。"
+
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:66
 msgid "Failed to update role details."
 msgstr "ロール詳細の更新に失敗しました。"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:88
-msgid "Edit Role"
-msgstr "ロールを編集"
 
 #: client/pages/dashboard/users/components/UsersOverview/UsersOverview.tsx:18
 msgid "Manage user accounts and access permissions. Administrators have complete access to system settings, while Editors manage short links."

@@ -8,10 +8,10 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-11-29 23:18+0000\n"
-"POT-Creation-Date: 2026-11-29 23:18+0000\n"
+"PO-Revision-Date: 2026-12-02 23:26+0000\n"
+"POT-Creation-Date: 2026-12-02 23:21+0000\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
-"Project-Id-Version: PeakURL 1.9.1\n"
+"Project-Id-Version: PeakURL 1.9.2\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
 "X-Domain: peakurl\n"
 "X-Generator: PeakURL i18n Tools\n"
@@ -118,48 +118,47 @@ msgstr "DB_PREFIX debe empezar con una letra o un guion bajo y usar solo letras,
 msgid "Database name may contain only letters, numbers, and underscores."
 msgstr "El nombre de la base de datos solo puede contener letras, números y guiones bajos."
 
-#: server/core/auth/roles.php:416
-#: server/core/auth/roles.php:424
-#: server/core/auth/roles.php:433
-#: server/core/auth/roles.php:443
-#: server/core/auth/roles.php:453
-#: server/core/auth/roles.php:460
-#: server/core/auth/roles.php:469
-#: server/core/auth/roles.php:483
-#: server/core/auth/roles.php:493
-#: server/core/auth/roles.php:500
-#: server/core/auth/roles.php:509
-#: server/core/auth/roles.php:516
-#: server/core/auth/roles.php:524
-#: server/core/auth/roles.php:533
-#: server/core/auth/roles.php:540
-#: server/core/auth/roles.php:548
-#: server/core/auth/roles.php:555
-#: server/core/auth/roles.php:566
-#: server/core/auth/roles.php:573
-#: server/core/auth/roles.php:582
+#: server/core/auth/roles.php:418
+#: server/core/auth/roles.php:426
+#: server/core/auth/roles.php:435
+#: server/core/auth/roles.php:445
+#: server/core/auth/roles.php:456
+#: server/core/auth/roles.php:466
+#: server/core/auth/roles.php:473
+#: server/core/auth/roles.php:482
+#: server/core/auth/roles.php:489
+#: server/core/auth/roles.php:497
+#: server/core/auth/roles.php:506
+#: server/core/auth/roles.php:513
+#: server/core/auth/roles.php:521
+#: server/core/auth/roles.php:528
+#: server/core/auth/roles.php:558
 msgid "Invalid or corrupted role capabilities configuration in storage."
 msgstr "Configuración de capacidades de rol no válida o dañada en el almacenamiento."
 
-#: server/core/auth/roles.php:910
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:132
+#: server/core/auth/roles.php:685
+msgid "%1$s requires %2$s."
+msgstr "%1$s requiere %2$s."
+
+#: server/core/auth/roles.php:813
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:135
 msgid "Reserved for administrators."
 msgstr "Reservado para administradores."
 
-#: server/core/auth/roles.php:1039
-#: server/core/auth/roles.php:1048
-#: server/core/auth/roles.php:1363
-#: server/core/auth/roles.php:1493
-#: server/core/auth/roles.php:1512
+#: server/core/auth/roles.php:861
+#: server/core/auth/roles.php:865
+#: server/core/auth/roles.php:1181
+#: server/core/auth/roles.php:1304
+#: server/core/auth/roles.php:1323
 msgid "Role not found."
 msgstr "Rol no encontrado."
 
-#: server/core/auth/roles.php:1060
+#: server/core/auth/roles.php:905
 #: server/services/install/templates/administrator.php:43
 msgid "Administrator"
 msgstr "Administrador"
 
-#: server/core/auth/roles.php:1064
+#: server/core/auth/roles.php:909
 #: client/pages/layout/dashboard/Header/Header.tsx:70
 #: client/pages/dashboard/activity/lib/formatters.ts:83
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:47
@@ -168,49 +167,49 @@ msgstr "Administrador"
 msgid "Editor"
 msgstr "Editor"
 
-#: server/core/auth/roles.php:1094
+#: server/core/auth/roles.php:939
 msgid "Role ID must be between 1 and 32 lowercase letters, numbers, and single underscores, starting with a letter."
 msgstr "El identificador del rol debe tener entre 1 y 32 caracteres (letras minúsculas, números y guiones bajos simples), comenzando por una letra."
 
-#: server/core/auth/roles.php:1101
+#: server/core/auth/roles.php:946
 msgid "The role ID is reserved."
 msgstr "El identificador del rol está reservado."
 
-#: server/core/auth/roles.php:1108
-#: server/core/auth/roles.php:1288
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:60
+#: server/core/auth/roles.php:953
+#: server/core/auth/roles.php:1133
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:58
 msgid "Role name must be between 1 and 100 characters."
 msgstr "El nombre del rol debe tener entre 1 y 100 caracteres."
 
-#: server/core/auth/roles.php:1115
-#: server/core/auth/roles.php:1312
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:79
+#: server/core/auth/roles.php:960
+#: server/core/auth/roles.php:1157
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:77
 msgid "Role description must not exceed 500 characters."
 msgstr "La descripción del rol no debe superar los 500 caracteres."
 
-#: server/core/auth/roles.php:1122
-#: server/core/auth/roles.php:1216
-#: server/core/auth/roles.php:1434
+#: server/core/auth/roles.php:967
+#: server/core/auth/roles.php:1061
+#: server/core/auth/roles.php:1245
 #: server/features/system/service.php:1512
 #: server/features/system/service.php:1778
 msgid "Settings storage is unavailable."
 msgstr "El almacenamiento de ajustes no está disponible."
 
-#: server/core/auth/roles.php:1137
+#: server/core/auth/roles.php:982
 msgid "Maximum number of custom roles reached (50)."
 msgstr "Se ha alcanzado el número máximo de roles personalizados (50)."
 
-#: server/core/auth/roles.php:1146
+#: server/core/auth/roles.php:991
 msgid "A custom role with identifier \"%s\" already exists."
 msgstr "Ya existe un rol personalizado con el identificador «%s»."
 
-#: server/core/auth/roles.php:1202
-#: server/core/auth/roles.php:1420
+#: server/core/auth/roles.php:1047
+#: server/core/auth/roles.php:1231
 msgid "Administrator capabilities are immutable."
 msgstr "Las capacidades de administrador son inmutables."
 
-#: server/core/auth/roles.php:1209
-#: server/core/auth/roles.php:1427
+#: server/core/auth/roles.php:1054
+#: server/core/auth/roles.php:1238
 #: server/features/users/service.php:383
 #: server/features/users/service.php:390
 #: server/features/users/service.php:563
@@ -218,49 +217,49 @@ msgstr "Las capacidades de administrador son inmutables."
 msgid "Invalid role identifier."
 msgstr "Identificador de rol no válido."
 
-#: server/core/auth/roles.php:1225
+#: server/core/auth/roles.php:1070
 msgid "Capabilities payload must be an object with boolean values."
 msgstr "La carga útil de capacidades debe ser un objeto con valores booleanos."
 
-#: server/core/auth/roles.php:1237
+#: server/core/auth/roles.php:1082
 msgid "Unknown capability: %s"
 msgstr "Capacidad desconocida: %s"
 
-#: server/core/auth/roles.php:1248
+#: server/core/auth/roles.php:1093
 msgid "Capability value for %s must be a boolean."
 msgstr "El valor de la capacidad para %s debe ser booleano."
 
-#: server/core/auth/roles.php:1262
+#: server/core/auth/roles.php:1107
 msgid "Capability \"%s\" is reserved for administrators and cannot be assigned to editors."
 msgstr "La capacidad «%s» está reservada para administradores y no se puede asignar a editores."
 
-#: server/core/auth/roles.php:1275
+#: server/core/auth/roles.php:1120
 msgid "Built-in role name cannot be modified."
 msgstr "No se puede modificar el nombre de un rol integrado."
 
-#: server/core/auth/roles.php:1281
+#: server/core/auth/roles.php:1126
 #: server/features/roles/service.php:118
 msgid "Role name must be a string."
 msgstr "El nombre del rol debe ser una cadena de texto."
 
-#: server/core/auth/roles.php:1299
+#: server/core/auth/roles.php:1144
 msgid "Built-in role description cannot be modified."
 msgstr "No se puede modificar la descripción de un rol integrado."
 
-#: server/core/auth/roles.php:1305
+#: server/core/auth/roles.php:1150
 #: server/features/roles/service.php:127
 msgid "Role description must be a string."
 msgstr "La descripción del rol debe ser una cadena de texto."
 
-#: server/core/auth/roles.php:1486
+#: server/core/auth/roles.php:1297
 msgid "Built-in roles cannot be deleted."
 msgstr "Los roles integrados no se pueden eliminar."
 
-#: server/core/auth/roles.php:1500
+#: server/core/auth/roles.php:1311
 msgid "Required storage or user services are unavailable."
 msgstr "Los servicios requeridos de almacenamiento o usuarios no están disponibles."
 
-#: server/core/auth/roles.php:1522
+#: server/core/auth/roles.php:1333
 msgid "Cannot delete role \"%1$s\" because it is assigned to %2$d user(s). Reassign them first."
 msgstr "No se puede eliminar el rol «%1$s» porque está asignado a %2$d usuario(s). Reasígnelos primero."
 
@@ -422,7 +421,19 @@ msgstr "La etiqueta de la extensión de interfaz de usuario es obligatoria."
 msgid "UI extension action_id is required."
 msgstr "El parámetro action_id de la extensión de interfaz de usuario es obligatorio."
 
-#: server/features/settings/validator.php:43
+#: server/features/settings/validator.php:44
+msgid "Invalid cache enabled setting."
+msgstr "Ajuste de activación de caché no válido."
+
+#: server/features/settings/validator.php:51
+msgid "Unknown cache driver."
+msgstr "Controlador de caché desconocido."
+
+#: server/features/settings/validator.php:64
+msgid "Cache lifetimes must be non-negative whole seconds."
+msgstr "Los tiempos de vida de la caché deben ser segundos enteros no negativos."
+
+#: server/features/settings/validator.php:83
 #: server/features/settings/service.php:488
 #: server/features/settings/service.php:665
 #: server/features/links/service.php:894
@@ -430,11 +441,11 @@ msgstr "El parámetro action_id de la extensión de interfaz de usuario es oblig
 msgid "Shorten, track, and own every link - PeakURL"
 msgstr "Acorta, mide y controla cada enlace - PeakURL"
 
-#: server/features/settings/validator.php:103
+#: server/features/settings/validator.php:143
 msgid "PeakURL could not find that timezone."
 msgstr "PeakURL no pudo encontrar esa zona horaria."
 
-#: server/features/settings/validator.php:166
+#: server/features/settings/validator.php:206
 msgid "PeakURL could not find that language pack."
 msgstr "PeakURL no pudo encontrar ese paquete de idioma."
 
@@ -512,6 +523,14 @@ msgstr "No tiene permiso para gestionar integraciones."
 #: server/features/settings/service.php:763
 msgid "Save a complete mail configuration before sending a test email."
 msgstr "Guarda una configuración de correo completa antes de enviar un correo de prueba."
+
+#: server/features/settings/service.php:1030
+msgid "Cache settings were saved, but the cache could not be fully cleared."
+msgstr "Se guardaron los ajustes de caché, pero no se pudo vaciar la caché por completo."
+
+#: server/features/settings/service.php:1066
+msgid "Could not clear the object cache."
+msgstr "No se pudo vaciar la caché de objetos."
 
 #: server/features/auth/validator.php:40
 #: server/features/users/validator.php:42
@@ -740,11 +759,11 @@ msgstr "Se requiere la contraseña actual para descargar los códigos de respald
 msgid "PeakURL could not identify the current session."
 msgstr "PeakURL no pudo identificar la sesión actual."
 
-#: server/features/auth/service.php:1549
+#: server/features/auth/service.php:1541
 msgid "Authentication required."
 msgstr "Se requiere autenticación."
 
-#: server/features/auth/service.php:1569
+#: server/features/auth/service.php:1561
 msgid "Administrator privileges required."
 msgstr "Se requieren privilegios de administrador."
 
@@ -776,117 +795,108 @@ msgstr "El ID del rol debe ser una cadena de texto."
 msgid "PeakURL MCP Server is disabled on this instance."
 msgstr "El servidor MCP de PeakURL está desactivado en esta instancia."
 
-#: server/features/mcp/controller.php:201
-#: server/features/mcp/controller.php:276
+#: server/features/mcp/controller.php:202
+#: server/features/mcp/controller.php:285
 msgid "PeakURL MCP Server is currently disabled."
 msgstr "El servidor MCP de PeakURL está actualmente desactivado."
 
-#: server/features/mcp/controller.php:213
+#: server/features/mcp/controller.php:214
 msgid "Unsupported response_type. Expected \"code\"."
 msgstr "response_type no admitido. Se esperaba \"code\"."
 
-#: server/features/mcp/controller.php:217
+#: server/features/mcp/controller.php:218
 msgid "PKCE code_challenge with method S256 is required."
 msgstr "Se requiere un code_challenge de PKCE con método S256."
 
-#: server/features/mcp/controller.php:221
+#: server/features/mcp/controller.php:222
 msgid "client_id is required."
 msgstr "client_id es obligatorio."
 
-#: server/features/mcp/controller.php:225
+#: server/features/mcp/controller.php:226
 msgid "The requested redirect_uri is not allowed."
 msgstr "El redirect_uri solicitado no está permitido."
 
-#: server/features/mcp/controller.php:281
+#: server/features/mcp/controller.php:290
 msgid "Session expired. Please sign in again."
 msgstr "Sesión caducada. Inicie sesión de nuevo."
 
-#: server/features/mcp/controller.php:462
+#: server/features/mcp/controller.php:446
 msgid "MCP settings retrieved."
 msgstr "Ajustes de MCP obtenidos."
 
-#: server/features/mcp/controller.php:485
+#: server/features/mcp/controller.php:469
 msgid "The \"enabled\" setting must be a boolean."
 msgstr "El ajuste \"enabled\" debe ser un valor booleano."
 
-#: server/features/mcp/controller.php:496
+#: server/features/mcp/controller.php:480
 msgid "The \"writeEnabled\" setting must be a boolean."
 msgstr "El ajuste \"writeEnabled\" debe ser un valor booleano."
 
-#: server/features/mcp/controller.php:508
-msgid "The \"allowedRedirectUris\" setting must be an array of URL strings."
-msgstr "El ajuste \"allowedRedirectUris\" debe ser una matriz de cadenas de URL."
+#: server/features/mcp/controller.php:489
+msgid "Expected a list of OAuth clients."
+msgstr "Se esperaba una lista de clientes OAuth."
 
-#: server/features/mcp/controller.php:515
-msgid "The \"allowedRedirectUris\" setting must be a sequential list of URL strings."
-msgstr "El ajuste \"allowedRedirectUris\" debe ser una lista secuencial de cadenas de URL."
+#: server/features/mcp/controller.php:497
+msgid "Each OAuth registration needs a client ID and a callback URL."
+msgstr "Cada registro OAuth necesita un ID de cliente y una URL de devolución de llamada."
 
-#: server/features/mcp/controller.php:524
-msgid "Each redirect URI must be a URL string."
-msgstr "Cada URI de redirección debe ser una cadena de URL."
-
-#: server/features/mcp/controller.php:532
-msgid "Invalid redirect URI."
-msgstr "URI de redirección no válido."
-
-#: server/features/mcp/controller.php:558
+#: server/features/mcp/controller.php:527
 msgid "Failed to persist MCP settings."
 msgstr "Error al guardar los ajustes de MCP."
 
-#: server/features/mcp/controller.php:583
+#: server/features/mcp/controller.php:552
 msgid "Connected clients retrieved."
 msgstr "Clientes conectados obtenidos."
 
-#: server/features/mcp/controller.php:601
+#: server/features/mcp/controller.php:570
 msgid "Connection not found or already revoked."
 msgstr "Conexión no encontrada o ya revocada."
 
-#: server/features/mcp/controller.php:606
+#: server/features/mcp/controller.php:575
 msgid "Connection grant revoked."
 msgstr "Autorización de conexión revocada."
 
-#: server/features/mcp/controller.php:626
+#: server/features/mcp/controller.php:595
 msgid "%d active connection(s) revoked."
 msgstr "%d conexión(es) activa(s) revocada(s)."
 
-#: server/features/mcp/controller.php:656
+#: server/features/mcp/controller.php:625
 msgid "Registered MCP tools retrieved."
 msgstr "Herramientas MCP registradas obtenidas."
 
-#: server/features/mcp/controller.php:672
+#: server/features/mcp/controller.php:641
 msgid "You do not have permission to manage MCP server."
 msgstr "No tiene permiso para administrar el servidor MCP."
 
-#: server/features/mcp/authorization.php:199
+#: server/features/mcp/authorization.php:183
 msgid "Redirect URI cannot be empty."
 msgstr "El URI de redirección no puede estar vacío."
 
-#: server/features/mcp/authorization.php:206
-#: server/features/mcp/authorization.php:225
+#: server/features/mcp/authorization.php:190
 msgid "Redirect URI cannot contain a fragment identifier: \"%s\"."
 msgstr "El URI de redirección no puede contener un identificador de fragmento: \"%s\"."
 
-#: server/features/mcp/authorization.php:216
+#: server/features/mcp/authorization.php:200
 msgid "Invalid redirect URI: \"%s\"."
 msgstr "URI de redirección no válido: \"%s\"."
 
-#: server/features/mcp/authorization.php:234
+#: server/features/mcp/authorization.php:209
 msgid "Redirect URI cannot contain user information: \"%s\"."
 msgstr "El URI de redirección no puede contener información de usuario: \"%s\"."
 
-#: server/features/mcp/authorization.php:246
+#: server/features/mcp/authorization.php:221
 msgid "Redirect URI must be an absolute URL with scheme and host: \"%s\"."
 msgstr "El URI de redirección debe ser una URL absoluta con esquema y host: \"%s\"."
 
-#: server/features/mcp/authorization.php:255
+#: server/features/mcp/authorization.php:230
 msgid "Unsupported protocol for redirect URI: \"%s\". Only HTTP and HTTPS are permitted."
 msgstr "Protocolo no admitido para el URI de redirección: \"%s\". Solo se permiten HTTP y HTTPS."
 
-#: server/features/mcp/authorization.php:266
+#: server/features/mcp/authorization.php:241
 msgid "Invalid port for redirect URI: \"%s\"."
 msgstr "Puerto no válido para el URI de redirección: \"%s\"."
 
-#: server/features/mcp/authorization.php:278
+#: server/features/mcp/authorization.php:253
 msgid "Remote redirect URIs must use HTTPS: \"%s\"."
 msgstr "Los URI de redirección remotos deben utilizar HTTPS: \"%s\"."
 
@@ -1685,7 +1695,7 @@ msgid "You do not have permission to view this link."
 msgstr "No tienes permiso para ver este enlace."
 
 #: server/features/links/service.php:472
-#: server/features/links/lifecycle.php:660
+#: server/features/links/lifecycle.php:658
 msgid "That short link does not exist."
 msgstr "Ese enlace corto no existe."
 
@@ -1803,75 +1813,75 @@ msgstr "No tienes permiso para editar enlaces."
 msgid "You do not have permission to edit this link."
 msgstr "No tienes permiso para editar este enlace."
 
-#: server/features/links/lifecycle.php:579
-#: server/features/links/lifecycle.php:724
-#: server/features/links/lifecycle.php:766
-#: server/features/links/lifecycle.php:1035
+#: server/features/links/lifecycle.php:577
+#: server/features/links/lifecycle.php:722
+#: server/features/links/lifecycle.php:764
+#: server/features/links/lifecycle.php:1033
 msgid "You do not have permission to permanently delete links."
 msgstr "No tienes permiso para eliminar enlaces permanentemente."
 
-#: server/features/links/lifecycle.php:585
+#: server/features/links/lifecycle.php:583
 msgid "You do not have permission to permanently delete this link."
 msgstr "No tiene permiso para eliminar permanentemente este enlace."
 
-#: server/features/links/lifecycle.php:594
-#: server/features/links/lifecycle.php:730
-#: server/features/links/lifecycle.php:798
-#: server/features/links/lifecycle.php:1041
+#: server/features/links/lifecycle.php:592
+#: server/features/links/lifecycle.php:728
+#: server/features/links/lifecycle.php:796
+#: server/features/links/lifecycle.php:1039
 msgid "You do not have permission to delete links."
 msgstr "No tienes permiso para eliminar enlaces."
 
-#: server/features/links/lifecycle.php:599
+#: server/features/links/lifecycle.php:597
 msgid "You do not have permission to move this link to trash."
 msgstr "No tienes permiso para mover este enlace a la papelera."
 
-#: server/features/links/lifecycle.php:667
+#: server/features/links/lifecycle.php:665
 msgid "This link is already active."
 msgstr "Este enlace ya está activo."
 
-#: server/features/links/lifecycle.php:675
-#: server/features/links/lifecycle.php:684
+#: server/features/links/lifecycle.php:673
+#: server/features/links/lifecycle.php:682
 msgid "You do not have permission to restore this link."
 msgstr "No tienes permiso para restaurar este enlace."
 
-#: server/features/links/lifecycle.php:692
+#: server/features/links/lifecycle.php:690
 #: client/pages/dashboard/activity/ActivityPage.tsx:119
 #: client/pages/dashboard/links/LinksPage.tsx:198
 msgid "Failed to restore link."
 msgstr "Error al restaurar el enlace."
 
-#: server/features/links/lifecycle.php:754
+#: server/features/links/lifecycle.php:752
 msgid "Cannot perform bulk delete on a mixed selection of active and trashed links without force."
 msgstr "No se puede realizar la eliminación masiva en una selección mixta de enlaces activos y en la papelera sin forzar."
 
-#: server/features/links/lifecycle.php:780
-#: server/features/links/lifecycle.php:788
+#: server/features/links/lifecycle.php:778
+#: server/features/links/lifecycle.php:786
 msgid "You do not have permission to permanently delete one or more of the selected links."
 msgstr "No tiene permiso para eliminar permanentemente uno o varios de los enlaces seleccionados."
 
-#: server/features/links/lifecycle.php:810
-#: server/features/links/lifecycle.php:818
+#: server/features/links/lifecycle.php:808
+#: server/features/links/lifecycle.php:816
 msgid "You do not have permission to move one or more of the selected links to trash."
 msgstr "No tiene permiso para mover a la papelera uno o varios de los enlaces seleccionados."
 
-#: server/features/links/lifecycle.php:896
+#: server/features/links/lifecycle.php:894
 msgid "You do not have permission to restore links."
 msgstr "No tienes permiso para restaurar enlaces."
 
-#: server/features/links/lifecycle.php:915
-#: server/features/links/lifecycle.php:923
+#: server/features/links/lifecycle.php:913
+#: server/features/links/lifecycle.php:921
 msgid "You do not have permission to restore one or more of the selected links."
 msgstr "No tiene permiso para restaurar uno o varios de los enlaces seleccionados."
 
-#: server/features/links/lifecycle.php:990
+#: server/features/links/lifecycle.php:988
 msgid "Administrator access required to empty trash."
 msgstr "Se requiere acceso de administrador para vaciar la papelera."
 
-#: server/features/links/lifecycle.php:995
+#: server/features/links/lifecycle.php:993
 msgid "You do not have permission to empty trash."
 msgstr "No tienes permiso para vaciar la papelera."
 
-#: server/features/links/lifecycle.php:1026
+#: server/features/links/lifecycle.php:1024
 msgid "Invalid delete mode."
 msgstr "Modo de eliminación no válido."
 
@@ -1881,7 +1891,7 @@ msgstr "Modo de eliminación no válido."
 msgid "You do not have permission to sort by analytics metrics."
 msgstr "No tiene permiso para ordenar por métricas de analítica."
 
-#: server/features/links/creator.php:270
+#: server/features/links/creator.php:271
 msgid "Failed to create link record."
 msgstr "No se pudo crear el registro del enlace."
 
@@ -4034,12 +4044,12 @@ msgstr "Confirmar"
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:564
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:832
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:63
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:499
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:506
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:48
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:886
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:972
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:885
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:971
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:502
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:525
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:532
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1584
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:415
 #: client/pages/dashboard/plugins/components/PluginAdminPageView/PluginAdminPageView.tsx:516
@@ -4047,11 +4057,11 @@ msgstr "Confirmar"
 #: client/pages/dashboard/links/components/DeleteAllModal/DeleteAllModal.tsx:125
 #: client/pages/dashboard/links/components/DeleteLinkModal/DeleteLinkModal.tsx:199
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:18
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:591
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:623
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:165
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:544
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:576
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:157
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:60
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:143
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:133
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:307
 msgid "Cancel"
 msgstr "Cancelar"
@@ -4529,12 +4539,12 @@ msgstr "Expandir barra lateral"
 msgid "Collapse sidebar"
 msgstr "Contraer barra lateral"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:290
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:306
 msgid "Close sidebar"
 msgstr "Cerrar barra lateral"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:297
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:512
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:313
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:528
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:81
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:84
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:116
@@ -4542,9 +4552,9 @@ msgstr "Cerrar barra lateral"
 msgid "Dashboard"
 msgstr "Panel"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:437
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:487
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:494
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:453
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:503
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:510
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:132
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:137
 #: client/pages/layout/dashboard/Header/getBreadcrumbs.ts:54
@@ -4553,24 +4563,24 @@ msgstr "Panel"
 msgid "About PeakURL"
 msgstr "Acerca de PeakURL"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:452
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:468
 #: client/pages/layout/dashboard/Search/useSearchResults.ts:99
 msgid "Sponsor"
 msgstr "Patrocinar"
 
-#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:471
+#: client/pages/layout/dashboard/Sidebar/Sidebar.tsx:487
 msgid "Buy Me a Coffee"
 msgstr "Invítame a un café"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:81
+#: client/pages/layout/dashboard/Layout/Layout.tsx:75
 msgid "Thank you for choosing %s."
 msgstr "Gracias por elegir %s."
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:95
+#: client/pages/layout/dashboard/Layout/Layout.tsx:84
 msgid "Skip to content"
 msgstr "Ir al contenido"
 
-#: client/pages/layout/dashboard/Layout/Layout.tsx:149
+#: client/pages/layout/dashboard/Layout/Layout.tsx:138
 #: client/pages/layout/dashboard/AdminNotices/UpdateDetailsModal.tsx:42
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:594
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:772
@@ -4678,12 +4688,12 @@ msgid "Open"
 msgstr "Abrir"
 
 #: client/pages/layout/dashboard/Search/SearchDialog.tsx:171
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:691
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:251
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:337
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:1039
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:950
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:598
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:944
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:597
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:943
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:460
 #: client/pages/dashboard/links/components/BulkDeleteModal/BulkDeleteModal.tsx:111
 #: client/pages/dashboard/links/components/HealthDetailModal/HealthDetailModal.tsx:49
@@ -4895,7 +4905,7 @@ msgstr "Exportar"
 
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:359
 #: client/pages/layout/dashboard/Search/lib/searchMatching.ts:364
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:213
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:220
 #: client/pages/dashboard/navigation/groups.ts:21
 #: client/router/pageTitle.ts:133
 msgid "Scheduled Jobs"
@@ -5146,11 +5156,8 @@ msgid "API key copied to clipboard"
 msgstr "Clave API copiada al portapapeles"
 
 #: client/pages/dashboard/settings/components/tabs/Content.tsx:475
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:269
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:350
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:595
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:658
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:299
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:317
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/IntegrationsTab.tsx:288
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1094
 msgid "Copied"
@@ -5888,7 +5895,7 @@ msgid "Display Name"
 msgstr "Nombre a mostrar"
 
 #: client/pages/dashboard/settings/components/tabs/pages/general/GeneralTab.tsx:388
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:111
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:101
 msgid "Cannot be changed"
 msgstr "No se puede cambiar"
 
@@ -6042,10 +6049,10 @@ msgstr "Los visitantes del dominio raíz serán redirigidos a esta URL."
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:597
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:575
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/CaptchaSettings.tsx:593
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:912
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:911
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:28
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:150
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:140
 msgid "Saving..."
 msgstr "Guardando..."
 
@@ -6053,7 +6060,7 @@ msgstr "Guardando..."
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:600
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Footer.tsx:33
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:150
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:140
 #: client/pages/dashboard/users/components/UserDialog/UserDialog.tsx:312
 msgid "Save Changes"
 msgstr "Guardar cambios"
@@ -6244,89 +6251,51 @@ msgstr "¿Borrar las credenciales de MaxMind?"
 msgid "The saved account ID and license key will be removed. Your downloaded location database and existing analytics will remain available. Future updates will automatically use PeakURL's verified database archive."
 msgstr "El ID de cuenta y la clave de licencia guardados se eliminarán. Su base de datos de ubicación descargada y las analíticas existentes seguirán disponibles. Las próximas actualizaciones utilizarán automáticamente el archivo verificado de PeakURL."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:112
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:41
+msgid "Claude"
+msgstr "Claude"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:42
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:43
+msgid "Gemini"
+msgstr "Gemini"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:44
+msgid "Other clients"
+msgstr "Otros clientes"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:78
 msgid "PeakURL MCP Server Setup"
 msgstr "Configuración del servidor MCP de PeakURL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:115
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:81
 msgid "Connect AI clients and development tools."
 msgstr "Conecte clientes de IA y herramientas de desarrollo."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:125
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:91
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:92
 #: client/pages/dashboard/links/components/StatsDrawer/StatsDrawer.tsx:409
 #: client/pages/dashboard/links/components/EditLinkDrawer/components/Header.tsx:28
 msgid "Close panel"
 msgstr "Cerrar panel"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:141
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:107
 msgid "HTTP Connection Detected:"
 msgstr "Conexión HTTP detectada:"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:145
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:111
 msgid "Local development works over plain HTTP. For production deployments and OAuth 2.0 PKCE integrations (such as ChatGPT), your PeakURL domain must use HTTPS."
 msgstr "El desarrollo local funciona sobre HTTP sin cifrar. Para despliegues en producción e integraciones OAuth 2.0 PKCE (como ChatGPT), su dominio de PeakURL debe usar HTTPS."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:163
-msgid "Claude Desktop"
-msgstr "Claude Desktop"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:141
+msgid "MCP Endpoint URL"
+msgstr "URL del punto de conexión MCP"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:174
-msgid "ChatGPT"
-msgstr "ChatGPT"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:185
-msgid "Cursor / Windsurf"
-msgstr "Cursor / Windsurf"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:196
-msgid "VS Code"
-msgstr "VS Code"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:204
-msgid "Configuring Claude Desktop for PeakURL"
-msgstr "Configuración de Claude Desktop para PeakURL"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:209
-msgid "Add PeakURL's streamable HTTP endpoint to your Claude Desktop configuration file."
-msgstr "Añada el punto de conexión HTTP con soporte de transmisión de PeakURL a su archivo de configuración de Claude Desktop."
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:220
-msgid "Open Claude Desktop configuration:"
-msgstr "Abrir la configuración de Claude Desktop:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:249
-msgid "Add this server definition:"
-msgstr "Añada esta definición de servidor:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:276
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:602
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:665
-msgid "Copy JSON"
-msgstr "Copiar JSON"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:295
-msgid "Restart Claude Desktop"
-msgstr "Reiniciar Claude Desktop"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:300
-msgid "Claude will discover registered PeakURL tools and request approval before calling actions."
-msgstr "Claude detectará las herramientas de PeakURL registradas y solicitará aprobación antes de ejecutar acciones."
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:313
-msgid "Connecting ChatGPT via MCP Connector"
-msgstr "Conectar ChatGPT mediante el conector MCP"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:318
-msgid "Connect ChatGPT directly to PeakURL using OpenAI's MCP Connector over Streamable HTTP with RFC 8414 OAuth discovery."
-msgstr "Conecte ChatGPT directamente a PeakURL utilizando el conector MCP de OpenAI sobre Streamable HTTP con detección OAuth RFC 8414."
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:330
-msgid "Streamable MCP Endpoint URL:"
-msgstr "URL del extremo MCP con soporte de transmisión:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:357
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:304
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:157
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:322
 #: client/pages/dashboard/links/components/LinksTable/parts/LinkRow.tsx:169
 #: client/pages/dashboard/links/components/StatsDrawer/ShareTab.tsx:62
 #: client/pages/dashboard/links/components/StatsDrawer/ShareTab.tsx:106
@@ -6334,250 +6303,243 @@ msgstr "URL del extremo MCP con soporte de transmisión:"
 msgid "Copy"
 msgstr "Copiar"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:366
-msgid "In ChatGPT, navigate to Settings > Connected Apps > Add MCP Server and enter this endpoint URL. ChatGPT will use RFC 8414 metadata discovery automatically."
-msgstr "En ChatGPT, vaya a Ajustes > Aplicaciones conectadas > Añadir servidor MCP e introduzca esta URL de extremo. ChatGPT utilizará la detección automática de metadatos RFC 8414."
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:168
+msgid "In Claude, open Customize → Connectors and add a custom web connector using this endpoint."
+msgstr "En Claude, abra Personalizar → Conectores y añada un conector web personalizado con este punto de conexión."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:379
-msgid "OAuth 2.0 PKCE Parameters (if manual entry is prompted):"
-msgstr "Parámetros de OAuth 2.0 PKCE (si se solicita entrada manual):"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:173
+msgid "Choose “Use your own OAuth client”, enter claude as the client ID, and leave the client secret empty."
+msgstr "Seleccione «Usar tu propio cliente OAuth», introduzca claude como ID de cliente y deje vacío el secreto de cliente."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:387
-msgid "Authorization URL"
-msgstr "URL de autorización"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:178
+msgid "In PeakURL, check that client claude has the callback https://claude.ai/api/mcp/auth_callback. Connect in Claude and approve the requested permissions."
+msgstr "En PeakURL, compruebe que el cliente claude tenga configurada la URL de devolución de llamada https://claude.ai/api/mcp/auth_callback. Conéctese en Claude y apruebe los permisos solicitados."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:425
-msgid "Token URL"
-msgstr "URL de token"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:187
+msgid "In ChatGPT Plugins, add a custom MCP server and enter this endpoint."
+msgstr "En ChatGPT Plugins, añada un servidor MCP personalizado e introduzca este punto de conexión."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:463
-msgid "Scope"
-msgstr "Ámbito"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:192
+msgid "Choose OAuth with a predefined public client. Enter chatgpt as the client ID, leave the secret empty, and register the callback URL shown by ChatGPT under that client ID in PeakURL."
+msgstr "Elija OAuth con un cliente público predefinido. Introduzca chatgpt como ID de cliente, deje el secreto vacío y registre en PeakURL la URL de devolución de llamada que muestra ChatGPT bajo ese ID de cliente."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:501
-msgid "Client Authentication"
-msgstr "Autenticación del cliente"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:197
+msgid "Create and install the plugin, sign in to PeakURL, and ask ChatGPT to list your links."
+msgstr "Cree e instale el complemento, inicie sesión en PeakURL y pida a ChatGPT que muestre la lista de sus enlaces."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:527
-msgid "Callback URI Registration:"
-msgstr "Registro de URI de devolución de llamada:"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:206
+msgid "In Gemini web, open Settings → Connected Apps and add a custom app using this endpoint. For Gemini CLI, set httpUrl in the MCP server configuration."
+msgstr "En Gemini web, abra Ajustes → Aplicaciones conectadas y añada una aplicación personalizada con este punto de conexión. Para Gemini CLI, defina httpUrl en la configuración del servidor MCP."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:531
-msgid "ChatGPT's standard MCP connector callback is https://chatgpt.com/connector_platform_oauth_redirect (pre-registered by default). If prompted with an alternate redirect URI, ensure it is added to the Allowed OAuth Redirect URIs list in PeakURL Settings."
-msgstr "La devolución de llamada estándar del conector MCP de ChatGPT es https://chatgpt.com/connector_platform_oauth_redirect (prerregistrada de forma predeterminada). Si se le solicita un URI de redirección alternativo, asegúrese de añadirlo a la lista de URI de redirección de OAuth permitidos en los Ajustes de PeakURL."
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:211
+msgid "Use a pre-registered OAuth client ID such as gemini. Register that ID in PeakURL with each exact callback URL Google shows. For Gemini CLI, set a fixed oauth.redirectUri and register that URL."
+msgstr "Utilice un ID de cliente OAuth prerregistrado como gemini. Registre ese ID en PeakURL junto con cada URL exacta de devolución de llamada que muestre Google. Para Gemini CLI, establezca una oauth.redirectUri fija y registre esa URL."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:545
-msgid "Configuring Cursor or Windsurf"
-msgstr "Configuración de Cursor o Windsurf"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:216
+msgid "Select the public OAuth client in the host, sign in to PeakURL, and confirm the tools it discovers."
+msgstr "Seleccione el cliente OAuth público en el host, inicie sesión en PeakURL y confirme las herramientas detectadas."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:550
-msgid "Add PeakURL to your project's .cursor/mcp.json file for context-aware link management directly inside your editor."
-msgstr "Añada PeakURL al archivo .cursor/mcp.json de su proyecto para gestionar enlaces en función del contexto directamente en su editor."
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:225
+msgid "Choose Streamable HTTP and enter this endpoint in your MCP client. Use a client that supports a pre-registered public OAuth client with S256 PKCE."
+msgstr "Elija Streamable HTTP e introduzca este punto de conexión en su cliente MCP. Utilice un cliente compatible con un cliente OAuth público prerregistrado con S256 PKCE."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:561
-msgid "Create or open .cursor/mcp.json in your workspace root:"
-msgstr "Cree o abra .cursor/mcp.json en la raíz de su espacio de trabajo:"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:230
+msgid "Register a client ID and the exact callback URL in PeakURL. Enter the same ID in your client. Cursor uses auth.CLIENT_ID, and VS Code and DeepSeek Harness use oauth.clientId."
+msgstr "Registre un ID de cliente y la URL exacta de devolución de llamada en PeakURL. Introduzca el mismo ID en su cliente. Cursor utiliza auth.CLIENT_ID, y VS Code y DeepSeek Harness utilizan oauth.clientId."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:575
-msgid "Paste the MCP configuration:"
-msgstr "Pegue la configuración de MCP:"
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:235
+msgid "Keep the secret empty, connect the server, and sign in to PeakURL."
+msgstr "Deje el secreto vacío, conecte el servidor e inicie sesión en PeakURL."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:621
-msgid "Configuring Visual Studio Code"
-msgstr "Configuración de Visual Studio Code"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:626
-msgid "Add PeakURL to your VS Code settings.json under the mcp.servers configuration block."
-msgstr "Añada PeakURL a su archivo settings.json de VS Code en el bloque de configuración mcp.servers."
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpSetupDrawer.tsx:638
-msgid "Add to settings.json:"
-msgstr "Añadir a settings.json:"
-
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:78
 msgid "MCP Server Enabled"
 msgstr "Servidor MCP activado"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:77
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:79
 msgid "MCP Server Disabled"
 msgstr "Servidor MCP desactivado"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:79
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:81
 msgid "PeakURL MCP Server is active and accepting connections."
 msgstr "El servidor MCP de PeakURL está activo y aceptando conexiones."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:82
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:84
 msgid "PeakURL MCP Server is disabled. Incoming requests will receive 503 Service Unavailable."
 msgstr "El servidor MCP de PeakURL está desactivado. Las solicitudes entrantes recibirán 503 Service Unavailable."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:88
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:114
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:90
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:116
 msgid "Failed to update MCP settings"
 msgstr "Error al actualizar los ajustes de MCP"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:91
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:93
 msgid "An error occurred while updating the MCP status."
 msgstr "Se produjo un error al actualizar el estado de MCP."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:102
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:104
 msgid "Write Tools Enabled"
 msgstr "Herramientas de escritura activadas"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:105
 msgid "Write Tools Disabled"
 msgstr "Herramientas de escritura desactivadas"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:105
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:107
 msgid "AI clients can now create and update short links if authorized."
 msgstr "Los clientes de IA ahora pueden crear y actualizar enlaces cortos si están autorizados."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:110
 msgid "Write operations disabled. MCP clients are restricted to read-only queries."
 msgstr "Operaciones de escritura desactivadas. Los clientes MCP están restringidos a consultas de solo lectura."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:119
 msgid "An error occurred while updating write tool permissions."
 msgstr "Se produjo un error al actualizar los permisos de las herramientas de escritura."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:130
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:132
 msgid "Please enter a valid redirect URI."
 msgstr "Introduzca un URI de redirección válido."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:139
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:141
 msgid "Redirect URIs cannot contain a fragment identifier (#)."
 msgstr "Los URI de redirección no pueden contener un identificador de fragmento (#)."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:148
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:150
 msgid "Redirect URIs cannot contain user information (@)."
 msgstr "Los URI de redirección no pueden contener información de usuario (@)."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:161
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:163
 msgid "Redirect URIs must use HTTPS, except for localhost development."
 msgstr "Los URI de redirección deben utilizar HTTPS, excepto para el desarrollo local (localhost)."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:169
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:171
 msgid "Invalid URL format. Include the protocol (https://)."
 msgstr "Formato de URL no válido. Incluya el protocolo (https://)."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:175
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:183
 msgid "This redirect URI is already registered."
 msgstr "Este URI de redirección ya está registrado."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:185
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:198
 msgid "Redirect URI Added"
 msgstr "URI de redirección añadido"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:188
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:201
 msgid "Registered '%s' for OAuth 2.0 PKCE client authorization."
 msgstr "Se registró '%s' para la autorización de clientes OAuth 2.0 PKCE."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:196
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:209
 msgid "Failed to add redirect URI"
 msgstr "Error al añadir el URI de redirección"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:199
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:212
 msgid "An error occurred while registering the redirect URI."
 msgstr "Se produjo un error al registrar el URI de redirección."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:213
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:231
 msgid "Redirect URI Removed"
 msgstr "URI de redirección eliminado"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:216
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:234
 msgid "Removed '%s' from registered OAuth redirect URIs."
 msgstr "Se eliminó '%s' de los URI de redirección de OAuth registrados."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:222
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:240
 msgid "Failed to remove redirect URI"
 msgstr "Error al eliminar el URI de redirección"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:225
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:243
 msgid "An error occurred while removing the redirect URI."
 msgstr "Se produjo un error al eliminar el URI de redirección."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:239
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:257
 msgid "PeakURL MCP Server"
 msgstr "Servidor MCP de PeakURL"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:243
-msgid "PeakURL exposes a standard Model Context Protocol streamable endpoint for Claude Desktop, ChatGPT, Cursor, Windsurf, and custom AI clients."
-msgstr "PeakURL expone un punto de conexión estándar con soporte de transmisión de Model Context Protocol para Claude Desktop, ChatGPT, Cursor, Windsurf y clientes de IA personalizados."
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:261
+msgid "Connect ChatGPT, Claude, and other MCP clients to this PeakURL installation."
+msgstr "Conecte ChatGPT, Claude y otros clientes MCP a esta instalación de PeakURL."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:259
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:277
 msgid "Registered Tools (%d)"
 msgstr "Herramientas registradas (%d)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:270
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:288
 msgid "Setup Guide"
 msgstr "Guía de configuración"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:279
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:297
 msgid "Streamable MCP Endpoint"
 msgstr "Punto de conexión MCP con soporte de transmisión"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:283
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:301
 msgid "Loading endpoint..."
 msgstr "Cargando punto de conexión..."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:291
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:309
 msgid "Copy MCP endpoint URL"
 msgstr "Copiar URL del punto de conexión MCP"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:313
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:331
 msgid "Protocol: %s"
 msgstr "Protocolo: %s"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:319
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:337
 msgid "HTTPS enabled"
 msgstr "HTTPS activado"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:324
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:342
 msgid "HTTP active — Local development only (OAuth requires HTTPS)"
 msgstr "HTTP activo — Solo desarrollo local (OAuth requiere HTTPS)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:338
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:353
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:356
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:371
 msgid "Enable MCP Server"
 msgstr "Activar servidor MCP"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:341
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:359
 msgid "Accept JSON-RPC 2.0 tool discovery and execution requests from authorized AI clients."
 msgstr "Aceptar solicitudes JSON-RPC 2.0 de descubrimiento y ejecución de herramientas de clientes de IA autorizados."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:362
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:386
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:380
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:400
 msgid "Allow Write Tools"
 msgstr "Permitir herramientas de escritura"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:366
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:384
 msgid "create & update"
 msgstr "crear y actualizar"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:370
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:388
 msgid "When disabled, AI clients are restricted strictly to read-only queries (analytics, link lookups, activity feeds)."
 msgstr "Cuando está desactivado, los clientes de IA están restringidos estrictamente a consultas de solo lectura (estadísticas, búsqueda de enlaces, registro de actividad)."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:399
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:413
 msgid "Allowed OAuth Redirect URIs"
 msgstr "URI de redirección de OAuth permitidos"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:403
-msgid "For security, OAuth 2.0 PKCE consent flows will only redirect to verified URIs matching this allowlist."
-msgstr "Por motivos de seguridad, los flujos de consentimiento de OAuth 2.0 PKCE solo redirigirán a URI verificados que coincidan con esta lista de permitidos."
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:417
+msgid "Register a public client ID and its exact callback URL. Add a row for each callback the client uses."
+msgstr "Registre un ID de cliente público y su URL exacta de devolución de llamada. Añada una fila por cada devolución de llamada que utilice el cliente."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:424
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:429
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:430
+msgid "OAuth client ID"
+msgstr "ID de cliente OAuth"
+
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:444
 msgid "New redirect URI"
 msgstr "Nuevo URI de redirección"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:434
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:458
 msgid "Add URI"
 msgstr "Añadir URI"
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:441
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:465
 msgid "No redirect URIs configured. Add client callbacks (e.g. ChatGPT, Claude) to enable authorization."
 msgstr "No hay URI de redirección configurados. Añada devoluciones de llamada de clientes (p. ej., ChatGPT, Claude) para habilitar la autorización."
 
-#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:460
+#: client/pages/dashboard/settings/components/tabs/pages/mcp/McpTab.tsx:494
 msgid "Remove %s"
 msgstr "Eliminar %s"
 
@@ -6635,8 +6597,8 @@ msgstr "Tipo"
 
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpToolCatalogDrawer.tsx:249
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:459
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:147
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:125
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:139
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:115
 msgid "Description"
 msgstr "Descripción"
 
@@ -6788,6 +6750,9 @@ msgid "Revoke All"
 msgstr "Revocar todo"
 
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:96
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:298
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
+#: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1002
 msgid "Unavailable"
 msgstr "No disponible"
@@ -7215,11 +7180,11 @@ msgid "Retry Delivery"
 msgstr "Reintentar entrega"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookDeliveryDrawer.tsx:895
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:466
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:473
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:167
 #: client/pages/dashboard/plugins/components/PluginAdminPageView/PluginAdminPageView.tsx:178
 #: client/pages/dashboard/plugins/components/AddNewPluginsView/AddNewPluginsView.tsx:531
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:463
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:410
 msgid "Retry"
 msgstr "Reintentar"
 
@@ -7417,7 +7382,7 @@ msgstr "Documentación de formato de carga útil y firma"
 
 #: client/pages/dashboard/settings/components/tabs/pages/integrations/WebhookFormDrawer.tsx:598
 #: client/pages/dashboard/settings/components/tabs/pages/api/ApiKeyModals.tsx:70
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:172
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:164
 msgid "Creating..."
 msgstr "Creando..."
 
@@ -7964,192 +7929,186 @@ msgstr "5 minutos (300 s)"
 msgid "15 Minutes (900s)"
 msgstr "15 minutos (900 s)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:157
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:158
 msgid "Automatic (Recommended)"
 msgstr "Automático (Recomendado)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:162
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:163
 msgid "Redis (In-Memory Cache)"
 msgstr "Redis (Caché en memoria)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:163
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:164
 msgid "Redis (Unavailable — Server Unreachable)"
 msgstr "Redis (No disponible — Servidor no accesible)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:169
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:170
 msgid "APCu (PHP Shared Memory)"
 msgstr "APCu (Memoria compartida PHP)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:170
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:171
 msgid "APCu (Unavailable — Extension Not Loaded)"
 msgstr "APCu (No disponible — Extensión no cargada)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:176
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:177
 msgid "Filesystem (content/cache)"
 msgstr "Sistema de archivos (content/cache)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:177
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:178
 msgid "Filesystem (Unavailable — Directory Not Writable)"
 msgstr "Sistema de archivos (No disponible — Directorio sin permisos de escritura)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:182
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:183
 msgid "Disabled (Direct Database Queries)"
 msgstr "Desactivado (Consultas directas a la base de datos)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:191
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:192
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:910
 msgid "Redis"
 msgstr "Redis"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:193
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:194
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:912
 msgid "APCu"
 msgstr "APCu"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:195
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:196
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:914
 msgid "Filesystem"
 msgstr "Sistema de archivos"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:197
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:198
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:538
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:916
 msgid "Direct Database"
 msgstr "Base de datos directa"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:265
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:266
 msgid "Cache Status"
 msgstr "Estado de la caché"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:275
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:498
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:276
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:505
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:962
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1583
 msgid "Purge Cache"
 msgstr "Purgar caché"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:280
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:281
 msgid "Active Engine"
 msgstr "Motor activo"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:284
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:285
 msgid "Cache Footprint"
 msgstr "Uso de memoria de caché"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:291
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:292
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:949
 msgid "%s cached items"
 msgstr "%s elementos en caché"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:292
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:293
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:950
 msgid "%s cached files"
 msgstr "%s archivos en caché"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:295
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:301
-#: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
-msgid "0 B"
-msgstr "0 B"
-
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:314
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:967
 msgid "Default TTL"
 msgstr "TTL predeterminado"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:318
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:325
 msgid "Cache status unavailable"
 msgstr "Estado de la caché no disponible"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:335
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:342
 msgid "Object cache is operational"
 msgstr "La caché de objetos está operativa"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:337
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:344
 msgid "Fallback cache driver active"
 msgstr "Controlador de caché de respaldo activo"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:338
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:345
 msgid "Object cache is disabled"
 msgstr "La caché de objetos está desactivada"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:343
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:350
 msgid "Object caching is active and serving link redirects via the %s backend."
 msgstr "La caché de objetos está activa y gestiona redirecciones a través del motor %s."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:350
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:357
 msgid "The preferred cache driver is currently unavailable. PeakURL has automatically fallen back to %s."
 msgstr "El controlador de caché preferido no está disponible actualmente. PeakURL ha cambiado automáticamente a %s."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:355
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:362
 msgid "Object caching is disabled. Link lookups and redirects are served directly from the database."
 msgstr "La caché de objetos está desactivada. Las consultas y redirecciones se procesan directamente desde la base de datos."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:368
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:375
 msgid "Cache Engine Settings"
 msgstr "Configuración del motor de caché"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:372
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:379
 msgid "Select your preferred caching backend. PeakURL automatically selects the highest performance operational backend if the preferred driver is unavailable."
 msgstr "Seleccione su motor de caché preferido. PeakURL selecciona automáticamente el motor operativo más rápido si el controlador preferido no está disponible."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:381
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:385
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:388
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:392
 msgid "Preferred Cache Driver"
 msgstr "Controlador de caché preferido"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:387
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:394
 msgid "PeakURL prioritizes Redis if configured, APCu if loaded, and Filesystem storage as the universal fallback."
 msgstr "PeakURL prioriza Redis si está configurado, APCu si está cargado y el sistema de archivos como alternativa universal."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:394
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:400
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:401
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:407
 msgid "Redirect Cache TTL"
 msgstr "TTL de la caché de redirección"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:402
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:409
 msgid "Time-to-Live duration for caching active short URL redirect destinations."
 msgstr "Duración de tiempo de vida (TTL) para almacenar en caché destinos de redirección activos."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:412
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:419
 msgid "Custom Redirect TTL (seconds)"
 msgstr "TTL de redirección personalizado (segundos)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:419
-msgid "Enter the redirect destination cache lifetime in seconds."
-msgstr "Introduzca la duración en segundos para la caché de destinos de redirección."
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:426
+msgid "Enter the lifetime in seconds. Use 0 to disable redirect caching."
+msgstr "Introduzca el tiempo de vida en segundos. Use 0 para desactivar el almacenamiento en caché de redirecciones."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:429
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:435
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:436
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:442
 msgid "Negative Lookup (404) TTL"
 msgstr "TTL de búsqueda negativa (404)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:437
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:444
 msgid "Time-to-Live duration for caching non-existent link lookups to mitigate database load from automated scans."
 msgstr "Duración de tiempo de vida (TTL) para almacenar en caché enlaces inexistentes y reducir la carga de la base de datos por escaneos automáticos."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:447
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:454
 msgid "Custom Negative TTL (seconds)"
 msgstr "TTL negativo personalizado (segundos)"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:454
-msgid "Enter the 404 negative lookup cache lifetime in seconds."
-msgstr "Introduzca la duración en segundos para la caché de búsquedas negativas 404."
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:461
+msgid "Enter the lifetime in seconds. Use 0 to disable caching of missing links."
+msgstr "Introduzca el tiempo de vida en segundos. Use 0 para desactivar el almacenamiento en caché de enlaces inexistentes."
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:475
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:482
 msgid "Reset"
 msgstr "Restablecer"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:485
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:492
 msgid "Save Performance Settings"
 msgstr "Guardar configuración de rendimiento"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:494
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:501
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1579
 msgid "Purge Object Cache"
 msgstr "Purgar caché de objetos"
 
-#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:495
+#: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:502
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1580
 msgid "Are you sure you want to purge the object cache? All cached redirect records, in-memory objects, and temporary cache files will be immediately invalidated. Subsequent requests will query the database to rebuild the cache."
 msgstr "¿Está seguro de que desea purgar la caché de objetos? Todos los registros de redirección, objetos en memoria y archivos temporales se invalidarán de inmediato. Las solicitudes posteriores consultarán la base de datos para reconstruir la caché."
@@ -8342,7 +8301,7 @@ msgstr[2] "%1$d tareas vencidas procesadas: %2$s."
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:21
 #: client/pages/dashboard/tools/scheduled-jobs/components/RunDueJobsModal.tsx:57
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:292
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:299
 msgid "Run Due Jobs"
 msgstr "Ejecutar tareas pendientes"
 
@@ -8367,7 +8326,7 @@ msgid "Job"
 msgstr "Tarea"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobsTable.tsx:72
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:634
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:633
 msgid "Schedule"
 msgstr "Programación"
 
@@ -8385,8 +8344,8 @@ msgid "Result"
 msgstr "Resultado"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobsTable.tsx:143
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:468
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:61
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:467
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:49
 msgid "Customized"
 msgstr "Personalizada"
 
@@ -8556,7 +8515,7 @@ msgid "Manage Schedules & Retention"
 msgstr "Gestionar programaciones y retención"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:294
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:707
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:706
 msgid "Site timezone: %s"
 msgstr "Zona horaria del sitio: %s"
 
@@ -8566,7 +8525,7 @@ msgid "Close schedules drawer"
 msgstr "Cerrar panel de programaciones"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:323
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:782
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:781
 msgid "Execution History Retention"
 msgstr "Retención del historial de ejecuciones"
 
@@ -8583,7 +8542,7 @@ msgid "Save Retention"
 msgstr "Guardar retención"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:378
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:427
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:434
 msgid "Registered Background Tasks"
 msgstr "Tareas en segundo plano registradas"
 
@@ -8591,90 +8550,90 @@ msgstr "Tareas en segundo plano registradas"
 msgid "Recommended schedules are based on PeakURL's default maintenance cadence. You can customize any job and restore its recommended schedule at any time."
 msgstr "Las programaciones recomendadas se basan en la frecuencia de mantenimiento predeterminada de PeakURL. Puedes personalizar cualquier tarea y restaurar su programación recomendada en cualquier momento."
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:513
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:512
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:79
 msgid "Due now"
 msgstr "Pendiente ahora"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:518
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:517
 msgid "Next: %s"
 msgstr "Siguiente: %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:539
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:538
 msgid "Retention: Indefinite"
 msgstr "Retención: indefinida"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:544
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:543
 msgid "Retention: 1 Year"
 msgstr "Retención: 1 año"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:549
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:548
 msgid "Retention: %d Days"
 msgstr "Retención: %d días"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:601
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:600
 msgid "Configure"
 msgstr "Configurar"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:615
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:614
 msgid "Schedule Settings"
 msgstr "Ajustes de programación"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:665
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:664
 msgid "Recurrence cadence."
 msgstr "Frecuencia de recurrencia."
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:677
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:676
 msgid "Preferred run time"
 msgstr "Hora de ejecución preferida"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:720
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:719
 msgid "Automatic execution"
 msgstr "Ejecución automática"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:726
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:725
 msgid "Runs this job automatically when it is due."
 msgstr "Ejecuta esta tarea automáticamente cuando llega su turno."
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:729
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:728
 msgid "Automatic execution is disabled. You can still run this job manually."
 msgstr "La ejecución automática está desactivada. Todavía puedes ejecutar esta tarea manualmente."
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:741
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:740
 msgid "Toggle automatic execution"
 msgstr "Alternar ejecución automática"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:787
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:786
 msgid "Specify how long completed execution records are kept for this job, or inherit the global retention default."
 msgstr "Especifica cuánto tiempo se conservan los registros de ejecuciones completadas para esta tarea, o hereda el valor predeterminado global de retención."
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:831
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:830
 msgid "History retention for %s"
 msgstr "Retención del historial para %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:863
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:971
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:862
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:970
 msgid "Reset to Recommended"
 msgstr "Restablecer a recomendada"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:915
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:914
 msgid "Save Schedule"
 msgstr "Guardar programación"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:934
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:933
 msgid "Background job schedules and retention rules are stored permanently."
 msgstr "Las programaciones de tareas en segundo plano y las reglas de retención se almacenan de forma permanente."
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:958
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:957
 msgid "Reset Schedule — %s"
 msgstr "Restablecer programación — %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:963
+#: client/pages/dashboard/tools/scheduled-jobs/components/ManageSchedulesDrawer.tsx:962
 msgid "Restore the recommended PeakURL schedule for [%1$s] (%2$s)? Any customized interval, preferred run time, and enable state will be restored to the built-in recommendation. Past execution history will remain preserved."
 msgstr "¿Restaurar la programación recomendada de PeakURL para [%1$s] (%2$s)? Cualquier intervalo personalizado, hora preferida y estado de activación se restablecerá a la recomendación integrada. El historial de ejecuciones anteriores se conservará."
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobStatusBadge.tsx:23
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:354
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:361
 #: client/pages/dashboard/tools/system-status/components/BackgroundJobsSummary/BackgroundJobsSummary.tsx:177
 msgid "Running"
 msgstr "En ejecución"
@@ -8684,7 +8643,7 @@ msgid "Retrying (%1$d/%2$d)"
 msgstr "Reintentando (%1$d/%2$d)"
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobStatusBadge.tsx:116
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:332
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:339
 #: client/pages/dashboard/tools/system-status/components/BackgroundJobsSummary/BackgroundJobsSummary.tsx:168
 msgid "Scheduled"
 msgstr "Programada"
@@ -8777,7 +8736,7 @@ msgid "Are you sure you want to clear execution history for this background job?
 msgstr "¿Seguro que deseas vaciar el historial de ejecuciones de esta tarea en segundo plano? Los registros de ejecuciones finalizadas y los registros de salida de esta tarea se eliminarán de forma permanente. Las ejecuciones activas y en reintento permanecerán protegidas."
 
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:104
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:170
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:177
 msgid "Cleared %s execution history record."
 msgid_plural "Cleared %s execution history records."
 msgstr[0] "Se borró %s registro del historial de ejecuciones."
@@ -8949,116 +8908,120 @@ msgstr[2] "Comprobación de estado completada para %1$d enlaces: %2$d correctos,
 msgid "Job [%s] was skipped."
 msgstr "La tarea [%s] fue omitida."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:119
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:117
+msgid "Job [%s] failed and is scheduled for retry."
+msgstr "La tarea [%s] ha fallado y se ha programado un reintento."
+
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:126
 msgid "Job [%s] executed successfully."
 msgstr "La tarea [%s] se ejecutó correctamente."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:128
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:135
 msgid "Job [%s] execution failed."
 msgstr "La ejecución de la tarea [%s] falló."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:138
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:145
 msgid "Failed to execute [%s]."
 msgstr "Error al ejecutar [%s]."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:159
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:166
 msgid "Failed to execute due background jobs."
 msgstr "Error al ejecutar las tareas en segundo plano pendientes."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:182
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:189
 msgid "Failed to clear execution history."
 msgstr "Error al vaciar el historial de ejecuciones."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:195
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:202
 #: client/pages/dashboard/plugins/PluginsPage.tsx:96
 #: client/pages/dashboard/users/UsersPage.tsx:48
 msgid "Admin access required"
 msgstr "Se requiere acceso de administrador"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:198
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:205
 msgid "Only administrator accounts with update management capabilities can view and manage scheduled background jobs."
 msgstr "Solo las cuentas de administrador con permisos de gestión de actualizaciones pueden ver y gestionar las tareas programadas en segundo plano."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:214
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:221
 msgid "Inspect recurring background tasks, monitor execution health, review recent run logs, and manually trigger jobs where authorized."
 msgstr "Inspecciona las tareas recurrentes en segundo plano, supervisa el estado de ejecución, revisa los registros de ejecuciones recientes e inicia tareas manualmente cuando tengas autorización."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:224
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:231
 #: client/pages/dashboard/tools/export/ExportPage.tsx:135
 #: client/pages/dashboard/tools/import/components/layout/Header.tsx:20
 msgid "Read documentation"
 msgstr "Leer documentación"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:232
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:239
 msgid "Refresh scheduled jobs status"
 msgstr "Actualizar el estado de las tareas programadas"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:249
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:256
 msgid "Configure job recurrence schedules, preferred times, and history retention"
 msgstr "Configura las programaciones de recurrencia de tareas, horas preferidas y retención del historial"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:254
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:261
 msgid "Manage Schedules"
 msgstr "Gestionar programaciones"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:270
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:277
 msgid "Clear execution run history for all jobs"
 msgstr "Vaciar el historial de ejecuciones de todas las tareas"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:275
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:524
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:282
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:531
 msgid "Clear All History"
 msgstr "Vaciar todo el historial"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:287
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:294
 msgid "Execute all jobs that are currently due"
 msgstr "Ejecutar todas las tareas que están pendientes actualmente"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:310
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:317
 msgid "Total Jobs"
 msgstr "Total de tareas"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:323
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:330
 msgid "Registered in system"
 msgstr "Registradas en el sistema"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:345
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:352
 msgid "Active recurring tasks"
 msgstr "Tareas recurrentes activas"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:379
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:386
 msgid "Currently in progress"
 msgstr "Actualmente en curso"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:388
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:395
 msgid "Failed / Retrying"
 msgstr "Fallidas / Reintentando"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:414
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:421
 msgid "Requiring attention"
 msgstr "Requieren atención"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:438
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:445
 msgid "Search jobs..."
 msgstr "Buscar tareas..."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:439
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:446
 msgid "Search registered background tasks"
 msgstr "Buscar tareas en segundo plano registradas"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:453
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:460
 msgid "Failed to load scheduled jobs"
 msgstr "Error al cargar las tareas programadas"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:456
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:463
 msgid "Could not retrieve registered jobs from the scheduler API."
 msgstr "No se pudieron obtener las tareas registradas desde la API del programador."
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:520
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:527
 msgid "Clear All Execution History"
 msgstr "Vaciar todo el historial de ejecuciones"
 
-#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:521
+#: client/pages/dashboard/tools/scheduled-jobs/ScheduledJobsPage.tsx:528
 msgid "Are you sure you want to clear execution history across all background jobs? Finished run records and output logs will be permanently deleted. Active and retrying runs will remain protected."
 msgstr "¿Seguro que deseas vaciar el historial de ejecuciones de todas las tareas en segundo plano? Los registros de ejecuciones finalizadas y los registros de salida se eliminarán de forma permanente. Las ejecuciones activas y en reintento permanecerán protegidas."
 
@@ -11370,7 +11333,7 @@ msgid "Copy short URL"
 msgstr "Copiar URL corta"
 
 #: client/pages/dashboard/links/components/LinksTable/parts/LinkRow.tsx:210
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:114
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:117
 msgid "Protected"
 msgstr "Protegido"
 
@@ -11862,7 +11825,7 @@ msgstr "Barras"
 
 #: client/pages/dashboard/links/components/StatsDrawer/TrafficHistory.tsx:260
 #: client/pages/dashboard/links/components/Header/DateRangeFilter.tsx:112
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:57
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:45
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -12480,7 +12443,7 @@ msgstr "Tú"
 
 #: client/pages/dashboard/users/components/UsersTable/UserRow.tsx:95
 #: client/pages/dashboard/users/components/UsersTable/UserRow.tsx:98
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:85
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:77
 msgid "Edit %s"
 msgstr "Editar %s"
 
@@ -12494,243 +12457,227 @@ msgstr "No puedes eliminar tu propia cuenta"
 msgid "Delete %s"
 msgstr "Eliminar %s"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:179
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:146
 msgid "Role capabilities updated"
 msgstr "Capacidades de rol actualizadas"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:182
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:149
 msgid "Capabilities for %s have been saved successfully."
 msgstr "Las capacidades para %s se han guardado correctamente."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:188
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:155
 msgid "Failed to save capabilities"
 msgstr "Error al guardar las capacidades"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:191
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:158
 msgid "An error occurred while updating role capabilities."
 msgstr "Ocurrió un error al actualizar las capacidades del rol."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:217
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:184
 msgid "Role reset to defaults"
 msgstr "Rol restablecido a los valores predeterminados"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:218
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:185
 msgid "Role reset to snapshot"
 msgstr "Rol restablecido a la instantánea"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:222
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:189
 msgid "Capabilities for %s have been restored to shipped defaults."
 msgstr "Las capacidades para %s se han restablecido a los valores predeterminados de fábrica."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:225
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:192
 msgid "Capabilities for %s have been restored to its creation snapshot."
 msgstr "Las capacidades para %s se han restablecido a la instantánea de su creación."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:233
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:200
 msgid "Failed to reset role"
 msgstr "Error al restablecer el rol"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:236
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:203
 msgid "An error occurred while resetting role capabilities."
 msgstr "Ocurrió un error al restablecer las capacidades del rol."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:252
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:218
 msgid "Custom role created"
 msgstr "Rol personalizado creado"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:255
-msgid "Custom role '%s' created from current Editor permissions."
-msgstr "Rol personalizado «%s» creado a partir de los permisos actuales de Editor."
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:219
+msgid "Custom role '%s' created."
+msgstr "Se ha creado el rol personalizado «%s»."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:263
-msgid "Failed to create role"
-msgstr "Error al crear el rol"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:264
-msgid "Could not create custom role."
-msgstr "No se pudo crear el rol personalizado."
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:283
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:232
 msgid "Role updated"
 msgstr "Rol actualizado"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:286
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:234
 msgid "Custom role '%s' details updated successfully."
 msgstr "Detalles del rol personalizado «%s» actualizados correctamente."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:292
-msgid "Failed to update role"
-msgstr "Error al actualizar el rol"
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:293
-msgid "Could not update role details."
-msgstr "No se pudieron actualizar los detalles del rol."
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:304
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:251
 msgid "Cannot delete role"
 msgstr "No se puede eliminar el rol"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:307
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:254
 msgid "Cannot delete role: %d user(s) currently have this role assigned. Reassign all users first."
 msgstr "No se puede eliminar el rol: %d usuario(s) tienen asignado este rol actualmente. Reasigne a todos los usuarios primero."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:333
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:280
 msgid "Role deleted"
 msgstr "Rol eliminado"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:336
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:283
 msgid "Custom role '%s' has been deleted successfully."
 msgstr "El rol personalizado «%s» se ha eliminado correctamente."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:342
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:289
 msgid "Failed to delete role"
 msgstr "Error al eliminar el rol"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:343
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:290
 msgid "Could not delete custom role."
 msgstr "No se pudo eliminar el rol personalizado."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:439
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:386
 msgid "Loading role definitions..."
 msgstr "Cargando definiciones de roles..."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:447
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:394
 msgid "Error Loading Roles"
 msgstr "Error al cargar los roles"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:453
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:400
 msgid "Could not load role definitions."
 msgstr "No se pudieron cargar las definiciones de roles."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:560
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:513
 msgid "Reset %s capabilities?"
 msgstr "¿Restablecer las capacidades de %s?"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:563
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:516
 msgid "Reset role capabilities?"
 msgstr "¿Restablecer capacidades del rol?"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:570
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:523
 msgid "This will restore the shipped default permissions for the %s role. Any custom capabilities assigned to this role will be reverted. Other roles will remain unaffected."
 msgstr "Esto restaurará los permisos predeterminados de fábrica para el rol %s. Se revertirá cualquier capacidad personalizada asignada a este rol. Los demás roles no se verán afectados."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:577
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:530
 msgid "This will restore the creation-time snapshot for the %s role. Any capability modifications made since this role was created will be reverted."
 msgstr "Esto restaurará la instantánea original de creación para el rol %s. Se revertirá cualquier modificación realizada desde su creación."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:582
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:535
 msgid "This will restore default capabilities for the selected role."
 msgstr "Esto restaurará las capacidades predeterminadas para el rol seleccionado."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:588
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:541
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:27
 msgid "Reset to Defaults"
 msgstr "Restablecer a valores predeterminados"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:589
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:542
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/DrawerFooter.tsx:26
 msgid "Reset to Snapshot"
 msgstr "Restablecer a instantánea"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:604
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:557
 msgid "Delete %s role?"
 msgstr "¿Eliminar el rol %s?"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:607
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:560
 msgid "Delete role?"
 msgstr "¿Eliminar rol?"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:613
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:566
 msgid "Are you sure you want to delete the custom role '%s'? This action cannot be undone."
 msgstr "¿Seguro que desea eliminar el rol personalizado «%s»? Esta acción no se puede deshacer."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:618
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:571
 msgid "Are you sure you want to delete this custom role?"
 msgstr "¿Seguro que desea eliminar este rol personalizado?"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:622
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:575
 #: client/pages/dashboard/users/components/ManageRolesDrawer/components/RoleMetadataCard.tsx:120
 msgid "Delete Role"
 msgstr "Eliminar rol"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:632
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:585
 msgid "Discard unsaved changes?"
 msgstr "¿Descartar los cambios no guardados?"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:633
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:586
 msgid "You have unsaved changes to role capabilities. If you close now, your modifications will be discarded."
 msgstr "Tiene cambios no guardados en las capacidades de los roles. Si cierra ahora, sus modificaciones se descartarán."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:636
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:589
 msgid "Discard changes"
 msgstr "Descartar cambios"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:637
+#: client/pages/dashboard/users/components/ManageRolesDrawer/ManageRolesDrawer.tsx:590
 msgid "Keep editing"
 msgstr "Seguir editando"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:65
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:53
 msgid "Default"
 msgstr "Predeterminado"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:71
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:59
 msgid "Unsaved changes"
 msgstr "Cambios sin guardar"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:88
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:172
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/RolesTabs.tsx:76
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:164
 msgid "Create Role"
 msgstr "Crear rol"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:55
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:59
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:53
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:41
 msgid "Role name is required."
 msgstr "El nombre del rol es obligatorio."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:66
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:64
 msgid "Role identifier must be 1–32 characters, start with a lowercase letter, and contain only lowercase letters, digits, and single underscores."
 msgstr "El identificador del rol debe tener entre 1 y 32 caracteres, comenzar por letra minúscula y contener únicamente letras minúsculas, dígitos y guiones bajos simples."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:74
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:72
 msgid "The role identifier is reserved."
 msgstr "El identificador del rol está reservado."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:97
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:89
 msgid "Failed to create custom role."
 msgstr "Error al crear el rol personalizado."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:106
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:98
 msgid "Create Custom Role"
 msgstr "Crear rol personalizado"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:113
-msgid "The new role will clone the current Editor capability snapshot. You can customize its permissions independently, and future changes to Editor will not affect this role."
-msgstr "El nuevo rol clonará la instantánea actual de capacidades de Editor. Puede personalizar sus permisos de forma independiente y los cambios futuros en Editor no le afectarán."
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:105
+msgid "The new role starts with the saved Editor permissions. Manage MCP Server starts off and can be granted separately. You can edit this role independently."
+msgstr "El nuevo rol comienza con los permisos guardados de Editor. El permiso «Administrar servidor MCP» comienza desactivado y puede concederse por separado. Puede editar este rol de forma independiente."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:126
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:100
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:118
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:90
 msgid "Role Display Name"
 msgstr "Nombre visible del rol"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:129
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:121
 msgid "e.g. Content Manager"
 msgstr "p. ej., Gestor de contenido"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:135
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:109
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:127
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:99
 msgid "Role Identifier"
 msgstr "Identificador del rol"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:138
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:130
 msgid "e.g. content_manager"
 msgstr "p. ej., content_manager"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:139
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:131
 msgid "Unique machine key up to 32 characters. Lowercase letters, numbers, and underscores (e.g. content_manager)."
 msgstr "Clave única del sistema de hasta 32 caracteres. Letras minúsculas, números y guiones bajos (p. ej., content_manager)."
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:150
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:128
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CreateRoleDialog.tsx:142
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:118
 msgid "Optional summary of what this role is for..."
 msgstr "Resumen opcional de la función de este rol..."
 
@@ -12781,11 +12728,11 @@ msgstr[2] "%d usuarios asignados"
 msgid "%1$d / %2$d enabled"
 msgstr "%1$d / %2$d activados"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:109
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:112
 msgid "Admin only"
 msgstr "Solo administradores"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:120
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/CapabilityGroupCard.tsx:123
 msgid "default"
 msgstr "predeterminado"
 
@@ -12811,13 +12758,13 @@ msgstr "Configure las capacidades permitidas para los roles del sitio. Los cambi
 msgid "Close roles drawer"
 msgstr "Cerrar panel de roles"
 
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:72
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:50
+msgid "Use up to 100 characters for the name and 500 for the description."
+msgstr "Utilice hasta 100 caracteres para el nombre y hasta 500 para la descripción."
+
+#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:66
 msgid "Failed to update role details."
 msgstr "Error al actualizar los detalles del rol."
-
-#: client/pages/dashboard/users/components/ManageRolesDrawer/components/EditRoleDialog.tsx:88
-msgid "Edit Role"
-msgstr "Editar rol"
 
 #: client/pages/dashboard/users/components/UsersOverview/UsersOverview.tsx:18
 msgid "Manage user accounts and access permissions. Administrators have complete access to system settings, while Editors manage short links."

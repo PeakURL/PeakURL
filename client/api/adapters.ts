@@ -439,6 +439,7 @@ export function mapApiRoleCapability(
 		description: apiCapability.description,
 		group: apiCapability.group,
 		groupLabel: apiCapability.group_label,
+		requires: apiCapability.requires,
 		enabled: Boolean(apiCapability.enabled),
 		default: Boolean(apiCapability.default),
 		protected: Boolean(apiCapability.protected),

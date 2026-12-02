@@ -11,7 +11,8 @@ import type {
 import baseApi from "./base";
 import type { ApiDataResponse } from "./types";
 
-const ROLES_TAGS = ["Roles"] as const;
+// A role definition includes the number of users currently assigned to it.
+const ROLES_TAGS = ["Roles", "Users"] as const;
 const ROLES_CHANGE_TAGS = ["Roles", "AuthSession", "Profile", "Users"] as const;
 
 export const rolesApi = baseApi.injectEndpoints({

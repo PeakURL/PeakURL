@@ -7,66 +7,60 @@ import { __, sprintf } from "@/i18n";
 import { extractErrorMessage } from "@/shared/errors";
 
 export interface EditRoleDialogProps {
-	isOpen: boolean;
-	role?: RoleDefinition;
+	role: RoleDefinition;
 	onClose: () => void;
 	onSubmit: (payload: {
 		role: string;
-		name: string;
-		description: string;
+		name?: string;
+		description?: string;
 	}) => Promise<void> | void;
 	isSubmitting?: boolean;
 }
 
 export function EditRoleDialog({
-	isOpen,
 	role,
 	onClose,
 	onSubmit,
 	isSubmitting = false,
 }: EditRoleDialogProps) {
-	const [name, setName] = useState(() => role?.name || "");
-	const [description, setDescription] = useState(
-		() => role?.description || ""
-	);
+	const [name, setName] = useState(role.name);
+	const [description, setDescription] = useState(role.description);
 	const [error, setError] = useState<string | null>(null);
-
-	const [prevSyncKey, setPrevSyncKey] = useState(() =>
-		isOpen && role ? `${role.id}-${role.name}-${role.description}` : ""
-	);
-
-	const currentSyncKey =
-		isOpen && role ? `${role.id}-${role.name}-${role.description}` : "";
-
-	if (currentSyncKey !== prevSyncKey) {
-		setPrevSyncKey(currentSyncKey);
-		if (isOpen && role) {
-			setName(role.name || "");
-			setDescription(role.description || "");
-			setError(null);
-		}
-	}
+	const cleanName = name.trim();
+	const cleanDescription = description.trim();
+	const hasChanges =
+		cleanName !== role.name || cleanDescription !== role.description;
 
 	const handleSubmit = async (e: FormEvent) => {
 		e.preventDefault();
-		if (!role) return;
 		setError(null);
 
-		const cleanName = name.trim();
-		const cleanDesc = description.trim();
+		if (!hasChanges || isSubmitting) return;
 
 		if (!cleanName) {
 			setError(__("Role name is required."));
 			return;
 		}
 
+		if (
+			Array.from(cleanName).length > 100 ||
+			Array.from(cleanDescription).length > 500
+		) {
+			setError(
+				__(
+					"Use up to 100 characters for the name and 500 for the description."
+				)
+			);
+			return;
+		}
 		try {
 			await onSubmit({
 				role: role.id,
-				name: cleanName,
-				description: cleanDesc,
+				...(cleanName !== role.name && { name: cleanName }),
+				...(cleanDescription !== role.description && {
+					description: cleanDescription,
+				}),
 			});
-			onClose();
 		} catch (err: unknown) {
 			setError(
 				extractErrorMessage(err) || __("Failed to update role details.")
@@ -76,17 +70,13 @@ export function EditRoleDialog({
 
 	return (
 		<Modal
-			isOpen={isOpen}
+			isOpen
 			onClose={isSubmitting ? () => {} : onClose}
-			title={
-				role
-					? sprintf(
-							/* translators: %s is role name */
-							__("Edit %s"),
-							role.name
-						)
-					: __("Edit Role")
-			}
+			title={sprintf(
+				/* translators: %s is role name */
+				__("Edit %s"),
+				role.name
+			)}
 			size="md"
 		>
 			<form onSubmit={handleSubmit} className="space-y-4">
@@ -114,7 +104,7 @@ export function EditRoleDialog({
 					<div className="form-field-control">
 						<input
 							type="text"
-							value={role?.id || ""}
+							value={role.id}
 							disabled
 							className="form-control-base form-field-input form-field-input-no-icon settings-general-readonly-input"
 						/>
@@ -145,7 +135,7 @@ export function EditRoleDialog({
 					<Button
 						type="submit"
 						size="sm"
-						disabled={isSubmitting || !name.trim()}
+						disabled={isSubmitting || !cleanName || !hasChanges}
 					>
 						{isSubmitting ? __("Saving...") : __("Save Changes")}
 					</Button>

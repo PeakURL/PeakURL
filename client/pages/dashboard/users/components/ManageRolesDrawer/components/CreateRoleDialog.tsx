@@ -9,7 +9,6 @@ import { extractErrorMessage } from "@/shared/errors";
 import { isValidRoleId, suggestRoleId } from "../../../lib";
 
 export interface CreateRoleDialogProps {
-	isOpen: boolean;
 	onClose: () => void;
 	onSubmit: (payload: {
 		id: string;
@@ -20,7 +19,6 @@ export interface CreateRoleDialogProps {
 }
 
 export function CreateRoleDialog({
-	isOpen,
 	onClose,
 	onSubmit,
 	isSubmitting = false,
@@ -56,7 +54,7 @@ export function CreateRoleDialog({
 			return;
 		}
 
-		if (cleanName.length > 100) {
+		if (Array.from(cleanName).length > 100) {
 			setError(__("Role name must be between 1 and 100 characters."));
 			return;
 		}
@@ -75,7 +73,7 @@ export function CreateRoleDialog({
 			return;
 		}
 
-		if (cleanDesc.length > 500) {
+		if (Array.from(cleanDesc).length > 500) {
 			setError(__("Role description must not exceed 500 characters."));
 			return;
 		}
@@ -86,12 +84,6 @@ export function CreateRoleDialog({
 				name: cleanName,
 				description: cleanDesc,
 			});
-			setName("");
-			setSlug("");
-			setDescription("");
-			setIsCustomSlug(false);
-			setError(null);
-			onClose();
 		} catch (err: unknown) {
 			setError(
 				extractErrorMessage(err) || __("Failed to create custom role.")
@@ -101,7 +93,7 @@ export function CreateRoleDialog({
 
 	return (
 		<Modal
-			isOpen={isOpen}
+			isOpen
 			onClose={isSubmitting ? () => {} : onClose}
 			title={__("Create Custom Role")}
 			size="md"
@@ -111,7 +103,7 @@ export function CreateRoleDialog({
 					<Info size={16} className="text-accent shrink-0 mt-0.5" />
 					<span>
 						{__(
-							"The new role will clone the current Editor capability snapshot. You can customize its permissions independently, and future changes to Editor will not affect this role."
+							"The new role starts with the saved Editor permissions. Manage MCP Server starts off and can be granted separately. You can edit this role independently."
 						)}
 					</span>
 				</div>

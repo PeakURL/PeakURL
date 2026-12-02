@@ -14,6 +14,7 @@ export interface ApiRoleCapability {
 	description: string;
 	group: string;
 	group_label: string;
+	requires: string | null;
 	enabled: boolean;
 	default: boolean;
 	protected: boolean;
@@ -45,6 +46,7 @@ export interface RoleCapability {
 	description: string;
 	group: string;
 	groupLabel: string;
+	requires: string | null;
 	enabled: boolean;
 	default: boolean;
 	protected: boolean;

@@ -2210,6 +2210,78 @@ class RolesApiTest extends TestCase {
 		$this->assertFalse( $this->roles->is_admin( $this->editor_user ) );
 	}
 
+	public function test_optional_settings_grants_can_be_changed_independently_on_editor_and_custom_roles(): void {
+		$permissions = array( 'manage_mail_delivery', 'manage_location_data', 'manage_updates' );
+		$enabled     = array_fill_keys( $permissions, true );
+		$disabled    = array_fill_keys( $permissions, false );
+		$this->roles->update_role_definition( 'editor', array( 'capabilities' => $enabled ) );
+		$this->roles->create_custom_role( 'operator', 'Operator' );
+		$this->roles->update_role_definition( 'editor', array( 'capabilities' => $disabled ) );
+
+		$operator = array( 'role' => 'operator' );
+		foreach ( $permissions as $permission ) {
+			$this->assertFalse( $this->roles->has_capability( $this->editor_user, $permission ) );
+			$this->assertTrue( $this->roles->has_capability( $operator, $permission ) );
+		}
+		$this->roles->update_role_definition( 'operator', array( 'capabilities' => $disabled ) );
+		foreach ( $permissions as $permission ) {
+			$this->assertFalse( $this->roles->has_capability( $operator, $permission ) );
+		}
+		$this->roles->reset_role_capabilities( 'operator' );
+		foreach ( $permissions as $permission ) {
+			$this->assertTrue( $this->roles->has_capability( $operator, $permission ) );
+			$this->assertFalse( $this->roles->has_capability( $this->editor_user, $permission ) );
+		}
+	}
+
+	public function test_link_permission_dependencies_use_effective_defaults_and_reject_invalid_batches(): void {
+		$this->stored_options[ Constants::SETTING_ROLE_CAPABILITIES ] = '{"editor":{"manage_integrations":true}}';
+		$this->roles->create_custom_role( 'author', 'Author' );
+		foreach ( array( 'editor', 'author' ) as $role ) {
+			$user = array( 'role' => $role );
+			$this->roles->update_role_definition( $role, array( 'capabilities' => array( 'edit_any_link' => true ) ) );
+			$this->assertTrue( $this->roles->has_capability( $user, 'edit_any_link' ) );
+			$this->roles->update_role_definition( $role, array( 'capabilities' => array( 'edit_links' => false ) ) );
+			$this->assertFalse( $this->roles->has_capability( $user, 'edit_any_link' ) );
+			$before = $this->stored_options[ Constants::SETTING_ROLE_CAPABILITIES ];
+			try {
+				$this->roles->update_role_definition(
+					$role,
+					array(
+						'capabilities' => array(
+							'delete_any_link'     => true,
+							'manage_integrations' => false,
+						),
+					)
+				);
+				$this->fail( 'A permission with a missing prerequisite was accepted.' );
+			} catch ( ApiException $e ) {
+				$this->assertSame( 422, $e->getCode() );
+			}
+			$this->assertSame( $before, $this->stored_options[ Constants::SETTING_ROLE_CAPABILITIES ] );
+		}
+	}
+
+	public function test_role_listing_counts_assignments_in_one_query(): void {
+		$this->roles->create_custom_role( 'author', 'Author' );
+		$this->users_api->expects( $this->once() )->method( 'get_role_assignment_counts' )
+			->willReturn(
+				array(
+					'admin'  => 1,
+					'author' => 2,
+				)
+			);
+		$this->users_api->expects( $this->never() )->method( 'count_users_by_role' );
+		$this->assertSame(
+			array(
+				'admin'  => 1,
+				'editor' => 0,
+				'author' => 2,
+			),
+			array_column( $this->roles->get_role_definitions(), 'user_count', 'id' )
+		);
+	}
+
 	/**
 	 * Verify RolesController create, update metadata, and delete endpoints.
 	 */

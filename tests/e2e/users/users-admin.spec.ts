@@ -2,6 +2,7 @@ import {
 	test,
 	expect,
 	ensureEditorUser,
+	generateTestId,
 	DEFAULT_EDITOR_CREDENTIALS,
 } from "../fixtures/auth.fixture";
 import {
@@ -274,12 +275,100 @@ test.describe("Users & Roles Admin Journeys", () => {
 		// Editor tab displays Admin only badge for reserved capabilities
 		await expect(drawer.getByText(/admin only/i).first()).toBeVisible();
 
+		for (const permission of [
+			"manage_updates",
+			"manage_mail_delivery",
+			"manage_location_data",
+		]) {
+			await expect(
+				drawer.locator(`#cap-toggle-${permission}`)
+			).toBeEnabled();
+		}
+
 		// Protected badges are not displayed (immutable superuser is not configurable)
 		await expect(drawer.getByText(/protected/i)).not.toBeVisible();
 
 		// Close drawer without edits closes cleanly
 		await page.keyboard.press("Escape");
 		await expect(drawerTitle).not.toBeVisible();
+	});
+
+	test("canceling role creation clears the form and dependent link permissions follow their prerequisite", async ({
+		authenticatedPage: page,
+	}) => {
+		await page.goto("/dashboard/users");
+		await page
+			.getByRole("button", { name: /manage roles & capabilities/i })
+			.click();
+		const drawer = page.getByRole("dialog", {
+			name: /manage roles & capabilities/i,
+		});
+		const parent = drawer.locator("#cap-toggle-edit_links");
+		const child = drawer.locator("#cap-toggle-edit_any_link");
+		const original = await parent.isChecked();
+		if (!original) await parent.press("Space");
+		await expect(child).toBeEnabled();
+		await parent.press("Space");
+		await expect(child).toBeDisabled();
+		await expect(child).not.toBeChecked();
+		if (original) await parent.press("Space");
+		await expect(
+			drawer.getByRole("button", { name: "Save Changes" })
+		).toBeDisabled();
+
+		await drawer.getByRole("button", { name: /create role/i }).click();
+		const dialog = page.getByRole("dialog", { name: "Create Custom Role" });
+		await dialog.getByLabel("Role Display Name").fill("Canceled role");
+		await dialog.getByRole("button", { name: /cancel/i }).click();
+		await drawer.getByRole("button", { name: /create role/i }).click();
+		await expect(dialog.getByLabel("Role Display Name")).toHaveValue("");
+		await expect(dialog.getByLabel("Role Identifier")).toHaveValue("");
+	});
+
+	test("renaming a custom role preserves a description saved by another administrator", async ({
+		authenticatedPage: page,
+	}) => {
+		test.skip(
+			!isSafeTestHostname(page.url()) ||
+				!isExplicitlyAuthorizedTestInstance(),
+			"Requires a disposable installation."
+		);
+		const id = generateTestId("role").replace(/-/g, "_");
+		const roleUrl = `/api/v1/roles/${id}`;
+		const created = await page.request.post("/api/v1/roles", {
+			data: { id, name: id, description: "Original" },
+		});
+		expect(created.status()).toBe(201);
+		try {
+			await page.goto("/dashboard/users");
+			await page
+				.getByRole("button", { name: /manage roles & capabilities/i })
+				.click();
+			const drawer = page.getByRole("dialog", {
+				name: /manage roles & capabilities/i,
+			});
+			await drawer.getByRole("button", { name: new RegExp(id) }).click();
+			await drawer.getByRole("button", { name: "Edit Details" }).click();
+			const dialog = page.getByRole("dialog", { name: `Edit ${id}` });
+			await dialog.getByLabel("Role Display Name").fill("Renamed role");
+			const otherEdit = await page.request.put(roleUrl, {
+				data: { description: "Updated elsewhere" },
+			});
+			expect(otherEdit.ok()).toBe(true);
+			await dialog.getByRole("button", { name: "Save Changes" }).click();
+			await expect(dialog).not.toBeVisible();
+			const response = await page.request.get("/api/v1/roles");
+			expect(response.ok()).toBe(true);
+			expect((await response.json()).data).toContainEqual(
+				expect.objectContaining({
+					id,
+					name: "Renamed role",
+					description: "Updated elsewhere",
+				})
+			);
+		} finally {
+			expect((await page.request.delete(roleUrl)).ok()).toBe(true);
+		}
 	});
 
 	test("manage roles drawer prompts for confirmation when closing with unsaved changes", async ({

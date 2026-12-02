@@ -114,7 +114,7 @@ class Roles {
 		),
 		'manage_site_settings' => array(
 			'label'            => 'Manage Site Settings',
-			'description'      => 'Configure general site settings, branding, timezone, and defaults.',
+			'description'      => 'Configure general site settings, branding, timezone, and defaults. Also grants access to the plugin management API.',
 			'group'            => 'site_integrations',
 			'group_label'      => 'Site & Integrations',
 			'applicable_roles' => array( 'admin', 'editor' ),
@@ -146,7 +146,7 @@ class Roles {
 		),
 		'manage_updates'       => array(
 			'label'            => 'Manage System Updates',
-			'description'      => 'Check for and apply application software and database upgrades.',
+			'description'      => 'Check for and apply application updates and repair the database. Also grants access to the system status, scheduled jobs, and plugin management APIs.',
 			'group'            => 'site_integrations',
 			'group_label'      => 'Site & Integrations',
 			'applicable_roles' => array( 'admin', 'editor' ),
@@ -193,6 +193,7 @@ class Roles {
 			'protected_roles'  => array(),
 		),
 		'edit_any_link'        => array(
+			'requires'         => 'edit_links',
 			'label'            => 'Edit Links Across Accounts',
 			'description'      => 'Also edit short links owned by other users, including administrators. Requires Edit Own Links.',
 			'group'            => 'links',
@@ -217,6 +218,7 @@ class Roles {
 			'protected_roles'  => array(),
 		),
 		'delete_any_link'      => array(
+			'requires'         => 'delete_links',
 			'label'            => 'Permanently Delete Links Across Accounts',
 			'description'      => 'Also permanently remove links owned by other users, including administrators. Requires Permanently Delete Own Links.',
 			'group'            => 'links',
@@ -445,36 +447,7 @@ class Roles {
 				);
 			}
 
-			$role_caps = array();
-			foreach ( (array) $raw_obj->editor as $cap_id => $cap_val ) {
-				$cap_id = (string) $cap_id;
-				if ( ! is_bool( $cap_val ) ) {
-					throw new ApiException(
-						__( 'Invalid or corrupted role capabilities configuration in storage.', 'peakurl' ),
-						500
-					);
-				}
-
-				if ( ! array_key_exists( $cap_id, self::CAPABILITIES_CATALOG ) ) {
-					throw new ApiException(
-						__( 'Invalid or corrupted role capabilities configuration in storage.', 'peakurl' ),
-						500
-					);
-				}
-
-				$meta             = self::CAPABILITIES_CATALOG[ $cap_id ];
-				$applicable_roles = $meta['applicable_roles'] ?? array( 'admin', 'editor' );
-				if ( ! in_array( 'editor', $applicable_roles, true ) ) {
-					throw new ApiException(
-						__( 'Invalid or corrupted role capabilities configuration in storage.', 'peakurl' ),
-						500
-					);
-				}
-
-				$role_caps[ $cap_id ] = $cap_val;
-			}
-
-			$result['editor'] = $role_caps;
+			$result['editor'] = $this->parse_stored_capabilities( $raw_obj->editor );
 		}
 
 		if ( property_exists( $raw_obj, 'custom_roles' ) ) {
@@ -557,44 +530,11 @@ class Roles {
 					);
 				}
 
-				$parse_cap_map = function ( \stdClass $raw_map ): array {
-					$parsed_caps = array();
-					foreach ( (array) $raw_map as $c_id => $c_val ) {
-						$c_id = (string) $c_id;
-						if ( ! is_bool( $c_val ) ) {
-							throw new ApiException(
-								__( 'Invalid or corrupted role capabilities configuration in storage.', 'peakurl' ),
-								500
-							);
-						}
-
-						if ( ! array_key_exists( $c_id, self::CAPABILITIES_CATALOG ) ) {
-							throw new ApiException(
-								__( 'Invalid or corrupted role capabilities configuration in storage.', 'peakurl' ),
-								500
-							);
-						}
-
-						$meta             = self::CAPABILITIES_CATALOG[ $c_id ];
-						$applicable_roles = $meta['applicable_roles'] ?? array( 'admin', 'editor' );
-						if ( ! in_array( 'editor', $applicable_roles, true ) ) {
-							throw new ApiException(
-								__( 'Invalid or corrupted role capabilities configuration in storage.', 'peakurl' ),
-								500
-							);
-						}
-
-						$parsed_caps[ $c_id ] = $c_val;
-					}
-
-					return $parsed_caps;
-				};
-
 				$custom_roles[ $slug ] = array(
 					'name'                 => $name,
 					'description'          => $description,
-					'initial_capabilities' => $parse_cap_map( $entry->initial_capabilities ),
-					'capabilities'         => $parse_cap_map( $entry->capabilities ),
+					'initial_capabilities' => $this->parse_stored_capabilities( $entry->initial_capabilities ),
+					'capabilities'         => $this->parse_stored_capabilities( $entry->capabilities ),
 				);
 			}
 
@@ -602,6 +542,24 @@ class Roles {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Validate the permissions in an editor override, custom role or reset snapshot.
+	 *
+	 * @param \stdClass $stored Stored editor overrides, custom permissions or reset snapshot.
+	 * @return array<string, bool> Valid grants for the current policy.
+	 */
+	private function parse_stored_capabilities( \stdClass $stored ): array {
+		$grants = array();
+		foreach ( (array) $stored as $id => $value ) {
+			$meta = self::CAPABILITIES_CATALOG[ $id ] ?? null;
+			if ( ! is_bool( $value ) || null === $meta || ! in_array( 'editor', $meta['applicable_roles'], true ) ) {
+				throw new ApiException( __( 'Invalid or corrupted role capabilities configuration in storage.', 'peakurl' ), 500 );
+			}
+			$grants[ $id ] = $value;
+		}
+		return $grants;
 	}
 
 	/**
@@ -698,31 +656,41 @@ class Roles {
 	 * @since 1.7.2
 	 */
 	public function resolve_editor_capabilities( array $editor_overrides = array() ): array {
-		$defaults = self::ROLE_CAPABILITIES['editor'] ?? array();
-		$resolved = array();
+		return $this->resolve_delegable_capabilities( $editor_overrides + self::ROLE_CAPABILITIES['editor'] );
+	}
 
-		foreach ( self::CAPABILITIES_CATALOG as $cap_id => $cap_meta ) {
-			$applicable_roles = $cap_meta['applicable_roles'] ?? array( 'admin', 'editor' );
-			if ( ! in_array( 'editor', $applicable_roles, true ) ) {
+	/** Apply the same eligibility and prerequisite rules to saved permissions and drafts. */
+	private function resolve_delegable_capabilities( array $values ): array {
+		$resolved = array();
+		foreach ( self::CAPABILITIES_CATALOG as $id => $meta ) {
+			if ( ! in_array( 'editor', $meta['applicable_roles'], true ) ) {
 				continue;
 			}
+			$requires        = $meta['requires'] ?? null;
+			$resolved[ $id ] = true === ( $values[ $id ] ?? false )
+				&& ( null === $requires || true === ( $values[ $requires ] ?? false ) );
+		}
+		return $resolved;
+	}
 
-			if ( isset( $editor_overrides[ $cap_id ] ) && is_bool( $editor_overrides[ $cap_id ] ) ) {
-				$resolved[ $cap_id ] = $editor_overrides[ $cap_id ];
-			} else {
-				$resolved[ $cap_id ] = ! empty( $defaults[ $cap_id ] );
+	/** Merge an admin's edits with the locked role and reject an unsatisfiable grant. */
+	private function apply_capability_changes( array $current, array $changes ): array {
+		$values = $changes + $current;
+		foreach ( $changes as $id => $enabled ) {
+			$requires = self::CAPABILITIES_CATALOG[ $id ]['requires'] ?? null;
+			if ( $enabled && null !== $requires && empty( $values[ $requires ] ) ) {
+				throw new ApiException(
+					sprintf(
+						/* translators: 1: permission being enabled, 2: required permission. */
+						__( '%1$s requires %2$s.', 'peakurl' ),
+						self::CAPABILITIES_CATALOG[ $id ]['label'],
+						self::CAPABILITIES_CATALOG[ $requires ]['label']
+					),
+					422
+				);
 			}
 		}
-
-		if ( empty( $resolved['edit_links'] ) ) {
-			$resolved['edit_any_link'] = false;
-		}
-
-		if ( empty( $resolved['delete_links'] ) ) {
-			$resolved['delete_any_link'] = false;
-		}
-
-		return $resolved;
+		return $this->resolve_delegable_capabilities( $values );
 	}
 
 	/**
@@ -743,80 +711,17 @@ class Roles {
 	 * @since 1.7.2 Added custom role support and immutable admin resolution.
 	 */
 	public function capabilities_for_role( string $role ): array {
-		if ( ! self::is_valid_role_id( $role ) ) {
-			$caps = array();
-			foreach ( self::CAPABILITIES_CATALOG as $key => $meta ) {
-				$caps[ $key ] = false;
-			}
+		$caps = array_fill_keys( array_keys( self::CAPABILITIES_CATALOG ), 'admin' === $role );
+		if ( 'admin' === $role || ! self::is_valid_role_id( $role ) ) {
 			return $caps;
 		}
-
-		// 1. Immutable Administrator superuser
-		if ( 'admin' === $role ) {
-			$caps = array();
-			foreach ( self::CAPABILITIES_CATALOG as $key => $meta ) {
-				$caps[ $key ] = true;
-			}
-			return $caps;
-		}
-
 		$stored = $this->get_role_settings();
-
-		// 2. Editor role resolution
 		if ( 'editor' === $role ) {
-			$editor_caps = $this->resolve_editor_capabilities( $stored['editor'] ?? array() );
-			$caps        = array();
-
-			foreach ( self::CAPABILITIES_CATALOG as $key => $meta ) {
-				$caps[ $key ] = $editor_caps[ $key ] ?? false;
-			}
-
-			return $caps;
+			return array_replace( $caps, $this->resolve_editor_capabilities( $stored['editor'] ?? array() ) );
 		}
-
-		// 3. Custom roles resolution
-		$custom_roles = $stored['custom_roles'] ?? array();
-		if ( isset( $custom_roles[ $role ] ) && is_array( $custom_roles[ $role ] ) ) {
-			$custom_def = $custom_roles[ $role ];
-			$caps       = array();
-
-			foreach ( self::CAPABILITIES_CATALOG as $key => $meta ) {
-				$caps[ $key ] = false;
-			}
-
-			if ( isset( $custom_def['capabilities'] ) && is_array( $custom_def['capabilities'] ) ) {
-				foreach ( $custom_def['capabilities'] as $key => $val ) {
-					if ( array_key_exists( $key, self::CAPABILITIES_CATALOG ) && is_bool( $val ) ) {
-						$caps[ $key ] = $val;
-					}
-				}
-			}
-
-			// Enforce capability applicability ceiling (same as editor)
-			foreach ( self::CAPABILITIES_CATALOG as $key => $meta ) {
-				$applicable_roles = $meta['applicable_roles'] ?? array( 'admin', 'editor' );
-				if ( ! in_array( 'editor', $applicable_roles, true ) ) {
-					$caps[ $key ] = false;
-				}
-			}
-
-			if ( empty( $caps['edit_links'] ) ) {
-				$caps['edit_any_link'] = false;
-			}
-
-			if ( empty( $caps['delete_links'] ) ) {
-				$caps['delete_any_link'] = false;
-			}
-
-			return $caps;
+		if ( isset( $stored['custom_roles'][ $role ] ) ) {
+			return array_replace( $caps, $this->resolve_delegable_capabilities( $stored['custom_roles'][ $role ]['capabilities'] ) );
 		}
-
-		// 4. Unknown or deleted role: all capabilities false (fail closed)
-		$caps = array();
-		foreach ( self::CAPABILITIES_CATALOG as $key => $meta ) {
-			$caps[ $key ] = false;
-		}
-
 		return $caps;
 	}
 
@@ -893,20 +798,18 @@ class Roles {
 	 *
 	 * @param array<string, bool> $current_caps  Effective capability map.
 	 * @param array<string, bool> $baseline_caps Baseline capability map (shipped defaults or initial snapshot).
-	 * @param bool                $is_admin      Whether building for an admin descriptor.
 	 * @return array<int, array<string, mixed>> List of structured capability objects.
 	 * @since 1.7.2
 	 */
 	private function get_capability_descriptors(
 		array $current_caps,
-		array $baseline_caps,
-		bool $is_admin
+		array $baseline_caps
 	): array {
 		$capabilities = array();
 
 		foreach ( self::CAPABILITIES_CATALOG as $cap_id => $cap_meta ) {
 			$applicable_roles  = $cap_meta['applicable_roles'] ?? array( 'admin', 'editor' );
-			$is_applicable     = $is_admin || in_array( 'editor', $applicable_roles, true );
+			$is_applicable     = in_array( 'editor', $applicable_roles, true );
 			$applicable_reason = ! $is_applicable ? __( 'Reserved for administrators.', 'peakurl' ) : null;
 			$default_val       = ! empty( $baseline_caps[ $cap_id ] );
 			$enabled_val       = ! empty( $current_caps[ $cap_id ] );
@@ -917,6 +820,7 @@ class Roles {
 				'description'       => $cap_meta['description'],
 				'group'             => $cap_meta['group'],
 				'group_label'       => $cap_meta['group_label'],
+				'requires'          => $cap_meta['requires'] ?? null,
 				'enabled'           => $enabled_val,
 				'default'           => $default_val,
 				'protected'         => false,
@@ -943,109 +847,50 @@ class Roles {
 	 * @since 1.7.2
 	 */
 	public function get_role_definitions(): array {
-		$result = array();
-
-		// 1. Read-only non-configurable admin descriptor for user assignment/display
-		$result[] = array(
-			'id'              => 'admin',
-			'name'            => self::ROLES_METADATA['admin']['name'],
-			'description'     => self::ROLES_METADATA['admin']['description'],
-			'is_builtin'      => true,
-			'is_configurable' => false,
-			'is_customized'   => false,
-			'capabilities'    => array(),
-			'user_count'      => $this->users_api ? $this->users_api->count_users_by_role( 'admin' ) : 0,
-		);
-
-		// 2. Configurable Editor definition
-		$editor_defaults     = self::ROLE_CAPABILITIES['editor'] ?? array();
-		$editor_current_caps = $this->capabilities_for_role( 'editor' );
-		$editor_customized   = false;
-
-		foreach ( self::CAPABILITIES_CATALOG as $cap_id => $cap_meta ) {
-			if ( ! in_array( 'editor', $cap_meta['applicable_roles'] ?? array(), true ) ) {
-				continue;
-			}
-			if ( ( $editor_current_caps[ $cap_id ] ?? false ) !== ( $editor_defaults[ $cap_id ] ?? false ) ) {
-				$editor_customized = true;
-				break;
-			}
+		$counts      = $this->users_api?->get_role_assignment_counts() ?? array();
+		$definitions = array();
+		foreach ( self::ROLES_METADATA + $this->get_custom_roles() as $id => $metadata ) {
+			$definitions[] = $this->describe_role( $id, $metadata, $counts[ $id ] ?? 0 );
 		}
-
-		$result[] = array(
-			'id'              => 'editor',
-			'name'            => self::ROLES_METADATA['editor']['name'],
-			'description'     => self::ROLES_METADATA['editor']['description'],
-			'is_builtin'      => true,
-			'is_configurable' => true,
-			'is_customized'   => $editor_customized,
-			'capabilities'    => $this->get_capability_descriptors(
-				$editor_current_caps,
-				$editor_defaults,
-				false
-			),
-			'user_count'      => $this->users_api ? $this->users_api->count_users_by_role( 'editor' ) : 0,
-		);
-
-		// 3. Registered custom roles
-		$stored       = $this->get_role_settings();
-		$custom_roles = $stored['custom_roles'] ?? array();
-
-		foreach ( $custom_roles as $role_id => $custom_def ) {
-			$initial_caps  = $custom_def['initial_capabilities'] ?? array();
-			$current_caps  = $this->capabilities_for_role( $role_id );
-			$is_customized = false;
-
-			foreach ( self::CAPABILITIES_CATALOG as $cap_id => $cap_meta ) {
-				if ( ! in_array( 'editor', $cap_meta['applicable_roles'] ?? array(), true ) ) {
-					continue;
-				}
-				if ( ( $current_caps[ $cap_id ] ?? false ) !== ( $initial_caps[ $cap_id ] ?? false ) ) {
-					$is_customized = true;
-					break;
-				}
-			}
-
-			$result[] = array(
-				'id'              => $role_id,
-				'name'            => $custom_def['name'],
-				'description'     => $custom_def['description'] ?? '',
-				'is_builtin'      => false,
-				'is_configurable' => true,
-				'is_customized'   => $is_customized,
-				'capabilities'    => $this->get_capability_descriptors(
-					$current_caps,
-					$initial_caps,
-					false
-				),
-				'user_count'      => $this->users_api ? $this->users_api->count_users_by_role( $role_id ) : 0,
-			);
-		}
-
-		return $result;
+		return $definitions;
 	}
 
-	/**
-	 * Return the definition object for a single role.
-	 *
-	 * @param string $role Target role identifier.
-	 * @return array<string, mixed> Role definition object.
-	 *
-	 * @throws ApiException When role is not found.
-	 * @since 1.7.2
-	 */
+	/** Return the same descriptor used by the list, for one requested role. */
 	public function get_role_definition( string $role ): array {
 		if ( ! self::is_valid_role_id( $role ) ) {
 			throw new ApiException( __( 'Role not found.', 'peakurl' ), 404 );
 		}
+		$metadata = self::ROLES_METADATA[ $role ] ?? $this->get_custom_roles()[ $role ] ?? null;
+		if ( null === $metadata ) {
+			throw new ApiException( __( 'Role not found.', 'peakurl' ), 404 );
+		}
+		return $this->describe_role( $role, $metadata, $this->users_api?->count_users_by_role( $role ) ?? 0 );
+	}
 
-		foreach ( $this->get_role_definitions() as $def ) {
-			if ( $def['id'] === $role ) {
-				return $def;
+	/** Describe permissions relative to the shipped defaults or the custom role's creation snapshot. */
+	private function describe_role( string $id, array $metadata, int $user_count ): array {
+		$caps       = array();
+		$customized = false;
+		if ( 'admin' !== $id ) {
+			$baseline = $this->resolve_delegable_capabilities( $metadata['initial_capabilities'] ?? self::ROLE_CAPABILITIES['editor'] );
+			$caps     = $this->get_capability_descriptors( $this->capabilities_for_role( $id ), $baseline );
+			foreach ( $caps as $cap ) {
+				if ( $cap['enabled'] !== $cap['default'] ) {
+					$customized = true;
+					break;
+				}
 			}
 		}
-
-		throw new ApiException( __( 'Role not found.', 'peakurl' ), 404 );
+		return array(
+			'id'              => $id,
+			'name'            => $metadata['name'],
+			'description'     => $metadata['description'] ?? '',
+			'is_builtin'      => isset( self::ROLES_METADATA[ $id ] ),
+			'is_configurable' => 'admin' !== $id,
+			'is_customized'   => $customized,
+			'capabilities'    => $caps,
+			'user_count'      => $user_count,
+		);
 	}
 
 	/**
@@ -1169,7 +1014,7 @@ class Roles {
 					'is_builtin'      => false,
 					'is_configurable' => true,
 					'is_customized'   => false,
-					'capabilities'    => $this->get_capability_descriptors( $snapshot, $snapshot, false ),
+					'capabilities'    => $this->get_capability_descriptors( $snapshot, $snapshot ),
 					'user_count'      => 0,
 				);
 
@@ -1322,40 +1167,13 @@ class Roles {
 				$stored_settings = $this->parse_role_settings( $raw ) ?? array();
 
 				if ( 'editor' === $role ) {
-					$defaults  = self::ROLE_CAPABILITIES['editor'] ?? array();
-					$role_caps = $stored_settings['editor'] ?? $defaults;
-
-					if ( null !== $input_caps ) {
-						foreach ( $input_caps as $k => $v ) {
-							$role_caps[ $k ] = (bool) $v;
-						}
-					}
-
-					if ( empty( $role_caps['edit_links'] ) ) {
-						$role_caps['edit_any_link'] = false;
-					}
-					if ( empty( $role_caps['delete_links'] ) ) {
-						$role_caps['delete_any_link'] = false;
-					}
-
-					// Check if updated role capabilities effectively match shipped defaults
-					$matches_defaults = true;
-					foreach ( self::CAPABILITIES_CATALOG as $cap_id => $cap_meta ) {
-						if ( ! in_array( 'editor', $cap_meta['applicable_roles'] ?? array(), true ) ) {
-							continue;
-						}
-						$eff_val = ! empty( $role_caps[ $cap_id ] );
-						$def_val = ! empty( $defaults[ $cap_id ] );
-						if ( $eff_val !== $def_val ) {
-							$matches_defaults = false;
-							break;
-						}
-					}
-
-					if ( $matches_defaults ) {
+					$existing = $this->resolve_editor_capabilities( $stored_settings['editor'] ?? array() );
+					$resolved = $this->apply_capability_changes( $existing, $input_caps ?? array() );
+					$changes  = array_diff_assoc( $resolved, $this->resolve_editor_capabilities() );
+					if ( empty( $changes ) ) {
 						unset( $stored_settings['editor'] );
 					} else {
-						$stored_settings['editor'] = $role_caps;
+						$stored_settings['editor'] = $changes;
 					}
 				} else {
 					$custom_roles = $stored_settings['custom_roles'] ?? array();
@@ -1372,17 +1190,10 @@ class Roles {
 					}
 
 					if ( null !== $input_caps ) {
-						$caps = $custom_roles[ $role ]['capabilities'] ?? array();
-						foreach ( $input_caps as $k => $v ) {
-							$caps[ $k ] = (bool) $v;
-						}
-						if ( empty( $caps['edit_links'] ) ) {
-							$caps['edit_any_link'] = false;
-						}
-						if ( empty( $caps['delete_links'] ) ) {
-							$caps['delete_any_link'] = false;
-						}
-						$custom_roles[ $role ]['capabilities'] = $caps;
+						$custom_roles[ $role ]['capabilities'] = $this->apply_capability_changes(
+							$custom_roles[ $role ]['capabilities'],
+							$input_caps
+						);
 					}
 
 					$stored_settings['custom_roles'] = $custom_roles;

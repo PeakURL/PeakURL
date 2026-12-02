@@ -9,7 +9,7 @@ export interface RolesTabsProps {
 	roles: RoleDefinition[];
 	selectedRoleId: string;
 	onSelectRole: (roleId: string) => void;
-	roleDrafts: Record<string, Record<string, boolean>>;
+	dirtyRoles: ReadonlySet<string>;
 	onCreateRoleClick?: () => void;
 	disabled?: boolean;
 }
@@ -18,7 +18,7 @@ export function RolesTabs({
 	roles,
 	selectedRoleId,
 	onSelectRole,
-	roleDrafts,
+	dirtyRoles,
 	onCreateRoleClick,
 	disabled,
 }: RolesTabsProps) {
@@ -27,18 +27,6 @@ export function RolesTabs({
 			<div className="flex flex-wrap items-center gap-1.5 min-w-0">
 				{roles.map((role) => {
 					const isActive = role.id === selectedRoleId;
-					const drafts = roleDrafts[role.id];
-					const roleHasDraftDirty = Boolean(
-						drafts &&
-						role.capabilities.some(
-							(cap) =>
-								cap.applicable !== false &&
-								!cap.protected &&
-								drafts[cap.id] !== undefined &&
-								drafts[cap.id] !== cap.enabled
-						)
-					);
-
 					return (
 						<button
 							key={role.id}
@@ -65,7 +53,7 @@ export function RolesTabs({
 									{__("Default")}
 								</span>
 							)}
-							{roleHasDraftDirty ? (
+							{dirtyRoles.has(role.id) ? (
 								<span
 									className="h-2 w-2 rounded-full bg-action animate-pulse"
 									title={__("Unsaved changes")}

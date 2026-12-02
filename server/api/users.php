@@ -150,6 +150,12 @@ class UsersApi {
 		return $locked;
 	}
 
+	/** Return assignment counts for the entire role editor in one grouped query. */
+	public function get_role_assignment_counts(): array {
+		$rows = $this->db->get_results( 'SELECT role, COUNT(*) AS total FROM users GROUP BY role' );
+		return array_map( 'intval', array_column( $rows, 'total', 'role' ) );
+	}
+
 	/**
 	 * Count users with a specific role.
 	 *

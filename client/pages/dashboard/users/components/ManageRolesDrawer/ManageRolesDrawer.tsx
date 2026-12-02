@@ -2,7 +2,11 @@ import { useMemo, useState } from "react";
 import { DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { ShieldAlert } from "lucide-react";
 
-import type { RoleCapability, RoleDefinition } from "@/api";
+import type {
+	RoleCapability,
+	RoleDefinition,
+	UpdateRoleCapabilitiesPayload,
+} from "@/api";
 import {
 	DrawerDialog,
 	Button,
@@ -30,6 +34,7 @@ import {
 	RolesHeader,
 	RolesTabs,
 } from "./components";
+import { getRoleDraft } from "./draft";
 
 export interface ManageRolesDrawerProps {
 	isOpen: boolean;
@@ -76,11 +81,11 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 	const [roleDrafts, setRoleDrafts] = useState<
 		Record<string, Record<string, boolean>>
 	>({});
-	const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+	const [resetRoleId, setResetRoleId] = useState<string | null>(null);
 	const [confirmDiscardOpen, setConfirmDiscardOpen] = useState(false);
-	const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+	const [deleteRoleId, setDeleteRoleId] = useState<string | null>(null);
 	const [createDialogOpen, setCreateDialogOpen] = useState(false);
-	const [editDialogOpen, setEditDialogOpen] = useState(false);
+	const [editingRole, setEditingRole] = useState<RoleDefinition | null>(null);
 
 	const activeRole: RoleDefinition | undefined = useMemo(() => {
 		if (!configurableRoles.length) return undefined;
@@ -91,82 +96,44 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 		);
 	}, [configurableRoles, selectedRoleId]);
 
-	const activeDraft = useMemo<Record<string, boolean>>(() => {
-		if (!activeRole) return {};
-		const base: Record<string, boolean> = {};
-		for (const cap of activeRole.capabilities) {
-			base[cap.id] = cap.applicable !== false ? cap.enabled : false;
-		}
-		const drafts = roleDrafts[activeRole.id] || {};
-		return { ...base, ...drafts };
-	}, [activeRole, roleDrafts]);
-
-	// Dirty tracking for currently selected active role
-	const isDirty = useMemo(() => {
-		if (!activeRole) return false;
-		const drafts = roleDrafts[activeRole.id];
-		if (!drafts) return false;
-		return activeRole.capabilities.some(
-			(cap) =>
-				cap.applicable !== false &&
-				!cap.protected &&
-				drafts[cap.id] !== undefined &&
-				drafts[cap.id] !== cap.enabled
-		);
-	}, [activeRole, roleDrafts]);
-
-	// Global dirty tracking across all configurable roles for close confirmation
-	const hasAnyUnsavedChanges = useMemo(() => {
-		for (const role of configurableRoles) {
-			const drafts = roleDrafts[role.id];
-			if (drafts) {
-				const isRoleDirty = role.capabilities.some(
-					(cap) =>
-						cap.applicable !== false &&
-						!cap.protected &&
-						drafts[cap.id] !== undefined &&
-						drafts[cap.id] !== cap.enabled
-				);
-				if (isRoleDirty) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}, [configurableRoles, roleDrafts]);
+	const drafts = new Map(
+		configurableRoles.map((role) => [
+			role.id,
+			getRoleDraft(role, roleDrafts[role.id]),
+		])
+	);
+	const activeDraft = activeRole && drafts.get(activeRole.id);
+	const dirtyRoles = new Set(
+		configurableRoles
+			.filter((role) => drafts.get(role.id)?.isDirty)
+			.map((role) => role.id)
+	);
 
 	const handleToggleCapability = (capId: string, nextValue: boolean) => {
-		if (!activeRole) return;
-		setRoleDrafts((prev) => ({
-			...prev,
-			[activeRole.id]: {
-				...(prev[activeRole.id] || {}),
-				[capId]: nextValue,
-			},
-		}));
+		if (!activeRole || isSaving) return;
+		const roleId = activeRole.id;
+		const capability = activeRole.capabilities.find(
+			(cap) => cap.id === capId
+		);
+		if (!capability) return;
+		setRoleDrafts((prev) => {
+			const edits = { ...prev[roleId] };
+			if (nextValue === capability.enabled) delete edits[capId];
+			else edits[capId] = nextValue;
+			return { ...prev, [roleId]: edits };
+		});
 	};
 
 	const handleSaveChanges = async () => {
-		if (!activeRole || !isDirty || isSaving) return;
+		if (!activeRole || !activeDraft?.isDirty || isSaving) return;
 
 		const targetRoleId = activeRole.id;
 		const targetRoleName = activeRole.name;
 
-		const changedCapabilities: Record<string, boolean> = {};
-		for (const cap of activeRole.capabilities) {
-			if (cap.applicable === false || cap.protected) continue;
-			const draftVal = roleDrafts[targetRoleId]?.[cap.id];
-			if (draftVal !== undefined && draftVal !== cap.enabled) {
-				changedCapabilities[cap.id] = draftVal;
-			}
-		}
-
-		if (Object.keys(changedCapabilities).length === 0) return;
-
 		try {
 			await updateRole({
 				role: targetRoleId,
-				capabilities: changedCapabilities,
+				capabilities: activeDraft.changes,
 			}).unwrap();
 
 			setRoleDrafts((prev) => {
@@ -195,7 +162,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 	};
 
 	const handleConfirmReset = async () => {
-		if (!activeRole || isSaving) return;
+		if (!activeRole || activeRole.id !== resetRoleId || isSaving) return;
 
 		const targetRoleId = activeRole.id;
 		const targetRoleName = activeRole.name;
@@ -210,7 +177,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 				return next;
 			});
 
-			setConfirmResetOpen(false);
+			setResetRoleId(null);
 
 			notification.success(
 				isBuiltin
@@ -244,60 +211,40 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 		name: string;
 		description: string;
 	}) => {
-		try {
-			await createRole(payload).unwrap();
-			setSelectedRoleId(payload.id);
-			setCreateDialogOpen(false);
-			notification.success(
-				__("Custom role created"),
-				sprintf(
-					/* translators: %s is role display name */
-					__(
-						"Custom role '%s' created from current Editor permissions."
-					),
-					payload.name
-				)
-			);
-		} catch (error) {
-			notification.error(
-				__("Failed to create role"),
-				getErrorMessage(error, __("Could not create custom role."))
-			);
-			throw error;
-		}
+		const created = await createRole(payload).unwrap();
+		setSelectedRoleId(created.id);
+		setCreateDialogOpen(false);
+		notification.success(
+			__("Custom role created"),
+			sprintf(__("Custom role '%s' created."), created.name)
+		);
 	};
 
-	const handleEditRole = async (payload: {
-		role: string;
-		name: string;
-		description: string;
-	}) => {
-		try {
-			await updateRole({
-				role: payload.role,
-				name: payload.name,
-				description: payload.description,
-			}).unwrap();
-			setEditDialogOpen(false);
-			notification.success(
-				__("Role updated"),
-				sprintf(
-					/* translators: %s is role display name */
-					__("Custom role '%s' details updated successfully."),
-					payload.name
-				)
-			);
-		} catch (error) {
-			notification.error(
-				__("Failed to update role"),
-				getErrorMessage(error, __("Could not update role details."))
-			);
-			throw error;
-		}
+	const handleEditRole = async (
+		payload: Pick<
+			UpdateRoleCapabilitiesPayload,
+			"role" | "name" | "description"
+		>
+	) => {
+		const updated = await updateRole(payload).unwrap();
+		setEditingRole(null);
+		notification.success(
+			__("Role updated"),
+			sprintf(
+				__("Custom role '%s' details updated successfully."),
+				updated.name
+			)
+		);
 	};
 
 	const handleConfirmDelete = async () => {
-		if (!activeRole || activeRole.isBuiltin || isSaving) return;
+		if (
+			!activeRole ||
+			activeRole.id !== deleteRoleId ||
+			activeRole.isBuiltin ||
+			isSaving
+		)
+			return;
 
 		if (activeRole.userCount > 0) {
 			notification.error(
@@ -310,7 +257,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 					activeRole.userCount
 				)
 			);
-			setConfirmDeleteOpen(false);
+			setDeleteRoleId(null);
 			return;
 		}
 
@@ -327,7 +274,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 			});
 
 			setSelectedRoleId("editor");
-			setConfirmDeleteOpen(false);
+			setDeleteRoleId(null);
 
 			notification.success(
 				__("Role deleted"),
@@ -347,7 +294,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 
 	const handleAttemptClose = () => {
 		if (isSaving) return;
-		if (hasAnyUnsavedChanges) {
+		if (dirtyRoles.size > 0) {
 			setConfirmDiscardOpen(true);
 		} else {
 			setRoleDrafts({});
@@ -472,7 +419,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 												activeRole?.id ?? "editor"
 											}
 											onSelectRole={setSelectedRoleId}
-											roleDrafts={roleDrafts}
+											dirtyRoles={dirtyRoles}
 											onCreateRoleClick={() =>
 												setCreateDialogOpen(true)
 											}
@@ -484,10 +431,12 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 											<RoleMetadataCard
 												role={activeRole}
 												onEditRoleClick={() =>
-													setEditDialogOpen(true)
+													setEditingRole(activeRole)
 												}
 												onDeleteRoleClick={() =>
-													setConfirmDeleteOpen(true)
+													setDeleteRoleId(
+														activeRole.id
+													)
 												}
 												disabled={isSaving}
 											/>
@@ -505,7 +454,8 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 															group.capabilities
 														}
 														draftValues={
-															activeDraft
+															activeDraft?.values ??
+															{}
 														}
 														onToggleCapability={
 															handleToggleCapability
@@ -522,9 +472,11 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 							{/* Drawer Footer */}
 							<DrawerFooter
 								activeRole={activeRole}
-								isDirty={isDirty}
+								isDirty={Boolean(activeDraft?.isDirty)}
 								isSaving={isSaving}
-								onResetClick={() => setConfirmResetOpen(true)}
+								onResetClick={() =>
+									setResetRoleId(activeRole?.id ?? null)
+								}
 								onCancelClick={handleAttemptClose}
 								onSaveClick={handleSaveChanges}
 							/>
@@ -534,25 +486,26 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 			</DrawerDialog>
 
 			{/* Create Role Modal */}
-			<CreateRoleDialog
-				isOpen={createDialogOpen}
-				onClose={() => setCreateDialogOpen(false)}
-				onSubmit={handleCreateRole}
-				isSubmitting={isCreating}
-			/>
+			{createDialogOpen && (
+				<CreateRoleDialog
+					onClose={() => setCreateDialogOpen(false)}
+					onSubmit={handleCreateRole}
+					isSubmitting={isCreating}
+				/>
+			)}
 
-			{/* Edit Role Modal */}
-			<EditRoleDialog
-				isOpen={editDialogOpen}
-				role={activeRole}
-				onClose={() => setEditDialogOpen(false)}
-				onSubmit={handleEditRole}
-				isSubmitting={isUpdating}
-			/>
+			{editingRole && activeRole?.id === editingRole.id && (
+				<EditRoleDialog
+					role={editingRole}
+					onClose={() => setEditingRole(null)}
+					onSubmit={handleEditRole}
+					isSubmitting={isUpdating}
+				/>
+			)}
 
 			{/* Confirm Reset Dialog */}
 			<ConfirmDialog
-				open={confirmResetOpen}
+				open={!!activeRole && activeRole.id === resetRoleId}
 				title={
 					activeRole
 						? sprintf(
@@ -591,12 +544,12 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 				cancelText={__("Cancel")}
 				confirmVariant="danger"
 				onConfirm={handleConfirmReset}
-				onClose={() => setConfirmResetOpen(false)}
+				onClose={() => setResetRoleId(null)}
 			/>
 
 			{/* Confirm Delete Dialog */}
 			<ConfirmDialog
-				open={confirmDeleteOpen}
+				open={!!activeRole && activeRole.id === deleteRoleId}
 				title={
 					activeRole
 						? sprintf(
@@ -623,7 +576,7 @@ export function ManageRolesDrawer({ isOpen, onClose }: ManageRolesDrawerProps) {
 				cancelText={__("Cancel")}
 				confirmVariant="danger"
 				onConfirm={handleConfirmDelete}
-				onClose={() => setConfirmDeleteOpen(false)}
+				onClose={() => setDeleteRoleId(null)}
 			/>
 
 			{/* Confirm Discard Dialog */}

@@ -78,7 +78,10 @@ export function CapabilityGroupCard({
 						? Boolean(draftValues[cap.id])
 						: false;
 					const isToggleDisabled =
-						!isApplicable || isProtected || Boolean(disabled);
+						!isApplicable ||
+						isProtected ||
+						Boolean(disabled) ||
+						Boolean(cap.requires && !draftValues[cap.requires]);
 
 					return (
 						<div

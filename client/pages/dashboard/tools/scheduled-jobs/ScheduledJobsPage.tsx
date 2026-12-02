@@ -111,6 +111,13 @@ export function ScheduledJobsPage() {
 							__(job.title)
 						)
 				);
+			} else if (result.status === "retrying") {
+				notification.warning(
+					sprintf(
+						__("Job [%s] failed and is scheduled for retry."),
+						__(job.title)
+					)
+				);
 			} else if (result.success) {
 				notification.success(
 					formatJobOutputSummary(result.summary) ||

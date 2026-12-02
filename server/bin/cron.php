@@ -20,6 +20,11 @@ use PeakURL\Core\Config\Environment;
 use PeakURL\Core\Scheduler\BackgroundRunnerFactory;
 use PeakURL\Services\Database\Connection;
 
+if ( 'cli' !== PHP_SAPI ) {
+	http_response_code( 404 );
+	exit;
+}
+
 $is_server_subdir = 'server' === basename( dirname( __DIR__ ) );
 $release_root     = $is_server_subdir ? dirname( __DIR__, 2 ) : dirname( __DIR__ );
 
@@ -74,7 +79,7 @@ try {
 	$has_failure = false;
 
 	foreach ( $results as $outcome ) {
-		if ( 'failed' === ( $outcome['status'] ?? '' ) ) {
+		if ( in_array( $outcome['status'] ?? '', array( 'failed', 'retrying' ), true ) ) {
 			$has_failure = true;
 		}
 	}

@@ -101,8 +101,8 @@ class BackgroundDispatcher {
 			 WHERE is_enabled = 1
 			 AND status != 'waiting'
 			 AND (
-				 (status != 'running' AND next_run_at <= NOW())
-				 OR (status = 'running' AND lock_expires_at IS NOT NULL AND lock_expires_at < NOW())
+				 (status != 'running' AND next_run_at <= UTC_TIMESTAMP())
+				 OR (status = 'running' AND lock_expires_at IS NOT NULL AND lock_expires_at <= UTC_TIMESTAMP())
 			 )
 			 LIMIT 1"
 		);
@@ -113,8 +113,8 @@ class BackgroundDispatcher {
 
 		$has_due_webhooks = false !== $db->get_var(
 			"SELECT 1 FROM webhook_deliveries
-			 WHERE (status = 'pending' AND next_attempt_at <= NOW())
-			 OR (status = 'processing' AND updated_at <= DATE_SUB(NOW(), INTERVAL 5 MINUTE))
+			 WHERE (status = 'pending' AND next_attempt_at <= UTC_TIMESTAMP())
+			 OR (status = 'processing' AND updated_at <= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 MINUTE))
 			 LIMIT 1"
 		);
 

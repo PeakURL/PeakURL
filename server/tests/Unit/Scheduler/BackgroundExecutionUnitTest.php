@@ -75,7 +75,7 @@ class BackgroundExecutionUnitTest extends TestCase {
 
 		$scheduler->expects( $this->once() )
 			->method( 'run_job' )
-			->with( 'peakurl_link_health_check:link_abc', true );
+			->with( 'peakurl_link_health_check:link_abc', false );
 
 		$webhooks_service->expects( $this->once() )
 			->method( 'process_pending_deliveries' )
@@ -299,7 +299,7 @@ class BackgroundExecutionUnitTest extends TestCase {
 		$scheduler = $this->createMock( Scheduler::class );
 		$scheduler->expects( $this->once() )
 			->method( 'run_job' )
-			->with( 'peakurl_link_health_check:link_xyz', true );
+			->with( 'peakurl_link_health_check:link_xyz', false );
 
 		$runner = new BackgroundRunner( $scheduler );
 		$runner->enqueue_targeted_job( 'peakurl_link_health_check:link_xyz' );

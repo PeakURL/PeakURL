@@ -248,6 +248,107 @@ class SchedulerIntegrationTest extends TestCase {
 		$this->assertSame( 'Simulated failure', $record['last_error'] );
 	}
 
+	public function test_retry_budget_and_history_follow_each_recurring_occurrence(): void {
+		$id       = $this->test_prefix . 'retry_cycle';
+		$attempts = array();
+		$handler  = static function ( ExecutionContext $context ) use ( &$attempts ): ExecutionResult {
+			$attempts[] = $context->get_attempt();
+			return ExecutionResult::failure( 'Temporary failure' );
+		};
+		$this->registry->register( new JobDefinition( $id, 'Recurring', 3600, $handler, new RetryPolicy( 2, 60, 1, 60 ) ) );
+
+		$this->assertSame( 'retrying', $this->scheduler->run_job( $id, true, '2030-01-01 10:00:00' )->get_status() );
+		$this->scheduler->update_job( $id, array( 'retention_days' => 7 ) );
+		$this->assertSame( '2030-01-01 10:01:00', $this->repository->get_job( $id )['next_run_at'] );
+		$this->assertSame( 0, $this->repository->clear_history( $id ) );
+		$this->assertArrayNotHasKey( $id, $this->scheduler->run_due_jobs( '2030-01-01 10:00:59' ) );
+		$this->assertSame( 'failed', $this->scheduler->run_due_jobs( '2030-01-01 10:01:00' )[ $id ]['status'] );
+		$this->assertSame( 2, $this->repository->clear_history( $id ) );
+		$this->assertSame( 'retrying', $this->scheduler->run_due_jobs( '2030-01-01 11:01:00' )[ $id ]['status'] );
+		$this->assertSame( array( 1, 2, 1 ), $attempts );
+	}
+
+	public function test_worker_completion_preserves_a_pause_and_cleared_preferred_time(): void {
+		$id      = $this->test_prefix . 'edited';
+		$handler = function () use ( $id ): ExecutionResult {
+			$this->scheduler->update_job(
+				$id,
+				array(
+					'is_enabled'         => false,
+					'preferred_run_time' => null,
+				)
+			);
+			return ExecutionResult::success();
+		};
+		$this->registry->register( new JobDefinition( $id, 'Edited schedule', 86400, $handler ) );
+		$this->scheduler->update_job( $id, array( 'preferred_run_time' => '02:00' ) );
+		$this->scheduler->run_job( $id, true, '2030-01-01 10:00:00' );
+
+		$row = $this->repository->get_job( $id );
+		$this->assertSame( 0, (int) $row['is_enabled'] );
+		$this->assertNull( $row['preferred_run_time'] );
+		$this->assertSame( '2030-01-02 10:00:00', $row['next_run_at'] );
+		$this->assertTrue( $this->scheduler->run_job( $id )->is_skipped() );
+	}
+
+	public function test_overlap_allows_a_second_occurrence_and_only_its_owner_advances_the_schedule(): void {
+		$id      = $this->test_prefix . 'overlap';
+		$runs    = 0;
+		$handler = function () use ( $id, &$runs ): ExecutionResult {
+			++$runs;
+			if ( 1 === $runs ) {
+				$this->assertArrayNotHasKey( $id, $this->scheduler->run_due_jobs( '2030-01-01 10:00:59' ) );
+				$this->assertSame( 'success', $this->scheduler->run_due_jobs( '2030-01-01 10:01:00' )[ $id ]['status'] );
+			}
+			return ExecutionResult::success();
+		};
+		$this->registry->register( new JobDefinition( $id, 'Overlapping job', 60, $handler, null, JobDefinition::OVERLAP_ALLOW ) );
+		$this->assertTrue( $this->scheduler->run_job( $id, true, '2030-01-01 10:00:00' )->is_success() );
+
+		$this->assertSame( 2, $runs );
+		$this->assertSame( '2030-01-01 10:02:00', $this->repository->get_job( $id )['next_run_at'] );
+		$this->assertSame( array( 'success', 'success' ), array_column( $this->repository->get_job_runs( $id ), 'status' ) );
+	}
+
+	public function test_overlapping_worker_failure_only_reports_a_retry_when_it_owns_the_schedule(): void {
+		$id        = $this->test_prefix . 'overlap_failure';
+		$first_run = true;
+		$handler   = function () use ( $id, &$first_run ): ExecutionResult {
+			if ( $first_run ) {
+				$first_run = false;
+				$this->scheduler->run_job( $id, true, '2030-01-01 10:00:01' );
+				return ExecutionResult::failure( 'Older occurrence failed' );
+			}
+			return ExecutionResult::success();
+		};
+		$this->registry->register( new JobDefinition( $id, 'Overlapping failures', 600, $handler, null, JobDefinition::OVERLAP_ALLOW ) );
+		$result = $this->scheduler->run_job( $id, true, '2030-01-01 10:00:00' );
+		$this->assertSame( 'failed', $result->get_status() );
+		$this->assertSame( array( 'success', 'failed' ), array_column( $this->repository->get_job_runs( $id ), 'status' ) );
+		$this->assertSame( '2030-01-01 10:10:01', $this->repository->get_job( $id )['next_run_at'] );
+	}
+
+	public function test_reclaim_closes_abandoned_history_and_late_completion_cannot_change_it(): void {
+		$id = $this->test_prefix . 'abandoned';
+		$this->registry->register( new JobDefinition( $id, 'Abandoned', 600, static fn () => ExecutionResult::success() ) );
+		$this->scheduler->sync();
+		$this->assertSame( 1, $this->repository->start_run( $id, 'expired', 60, true, '2030-01-01 10:00:00', null ) );
+		$this->assertSame( 2, $this->repository->start_run( $id, 'current', 60, false, '2030-01-01 10:01:00', null ) );
+		$this->repository->record_success( $id, 'expired', 'expired', '2030-01-01 10:00:00', '2030-01-01 10:10:00', 100 );
+		$runs = array_column( $this->repository->get_job_runs( $id ), null, 'id' );
+
+		$this->assertSame( 'failed', $runs['expired']['status'] );
+		$this->assertSame( 'running', $runs['current']['status'] );
+		$this->assertSame( 'current', $this->repository->get_job( $id )['lock_token'] );
+	}
+
+	public function test_skipped_output_fits_the_history_column_with_multibyte_text(): void {
+		$id = $this->test_prefix . 'skipped_detail';
+		$this->registry->register( new JobDefinition( $id, 'Detailed skip', 600, static fn () => ExecutionResult::skipped( str_repeat( 'é', 255 ) ) ) );
+		$this->assertTrue( $this->scheduler->run_job( $id )->is_skipped() );
+		$this->assertSame( 'Skipped: ' . str_repeat( 'é', 246 ), $this->repository->get_job_runs( $id )[0]['output_summary'] );
+	}
+
 	public function test_scheduler_skipped_job_releases_lock_and_advances_next_run(): void {
 		$job_id  = $this->test_prefix . 'skipped_test';
 		$handler = new class() implements JobHandlerInterface {

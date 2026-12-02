@@ -38,6 +38,12 @@ class SchedulerRepository {
 	 */
 	private PeakURL_DB $db;
 
+	/** Shared by automatic retention and manual history clearing. */
+	private const string FINISHED_HISTORY = "cr.status != 'running' AND (
+		cr.status != 'retrying' OR (cr.finished_at IS NOT NULL AND
+			(queue.attempts = 0 OR queue.status NOT IN ('idle', 'running')))
+	)";
+
 	/**
 	 * Create a new scheduler repository.
 	 *
@@ -51,50 +57,41 @@ class SchedulerRepository {
 	/**
 	 * Synchronize declared JobDefinitions with the database table.
 	 *
-	 * Inserts missing jobs and updates titles/cadences without overwriting
-	 * dynamic run state (such as last_run_at or lock status).
+	 * Inserts missing jobs and refreshes titles and retry policies. Dashboard
+	 * overrides and worker state survive synchronization.
 	 *
 	 * @param array<string, JobDefinition> $definitions Registered definitions.
 	 * @return void
 	 * @since 1.7.0
 	 */
 	public function sync_registered_jobs( array $definitions ): void {
-		$now = Date::now();
+		$now  = Date::now();
+		$ids  = array_map( static fn ( JobDefinition $job ): string => $job->get_id(), $definitions );
+		$rows = $this->get_jobs_by_id( array_values( $ids ) );
 
 		foreach ( $definitions as $def ) {
-			$existing = $this->db->get_row_by( 'cron_jobs', array( 'id' => $def->get_id() ) );
-			$retry    = $def->get_retry_policy();
-
-			if ( empty( $existing ) ) {
-				$this->db->insert(
-					'cron_jobs',
-					array(
-						'id'                => $def->get_id(),
-						'title'             => $def->get_title(),
-						'schedule_interval' => $def->get_interval_seconds(),
-						'retention_days'    => null,
-						'status'            => 'idle',
-						'next_run_at'       => $now,
-						'attempts'          => 0,
-						'max_attempts'      => $retry->get_max_attempts(),
-						'retry_delay'       => $retry->get_initial_delay(),
-						'is_enabled'        => $def->is_enabled() ? 1 : 0,
-						'created_at'        => $now,
-						'updated_at'        => $now,
-					)
-				);
-			} else {
-				$this->db->update(
-					'cron_jobs',
-					array(
-						'title'        => $def->get_title(),
-						'max_attempts' => $retry->get_max_attempts(),
-						'retry_delay'  => $retry->get_initial_delay(),
-						'updated_at'   => $now,
-					),
-					array( 'id' => $def->get_id() )
-				);
+			$retry = $def->get_retry_policy();
+			$row   = $rows[ $def->get_id() ] ?? null;
+			if ( null !== $row && $row['title'] === $def->get_title()
+				&& (int) $row['max_attempts'] === $retry->get_max_attempts()
+				&& (int) $row['retry_delay'] === $retry->get_initial_delay() ) {
+				continue;
 			}
+			$this->db->upsert(
+				'cron_jobs',
+				array(
+					'id'                => $def->get_id(),
+					'title'             => $def->get_title(),
+					'schedule_interval' => $def->get_interval_seconds(),
+					'next_run_at'       => $now,
+					'max_attempts'      => $retry->get_max_attempts(),
+					'retry_delay'       => $retry->get_initial_delay(),
+					'is_enabled'        => $def->is_enabled() ? 1 : 0,
+					'created_at'        => $now,
+					'updated_at'        => $now,
+				),
+				array( 'title', 'max_attempts', 'retry_delay' )
+			);
 		}
 	}
 
@@ -120,135 +117,43 @@ class SchedulerRepository {
 		int $max_attempts = 3,
 		int $retry_delay = 60
 	): string {
-		$now      = Date::now();
-		$next_run = $run_at ?? $now;
+		$now     = Date::now();
+		$primary = str_ends_with( $job_id, ':next' ) ? substr( $job_id, 0, -5 ) : $job_id;
+		$next    = $primary . ':next';
+		$fields  = array(
+			'id'                => $primary,
+			'title'             => $title,
+			'schedule_interval' => $interval_seconds,
+			'next_run_at'       => $run_at ?? $now,
+			'max_attempts'      => $max_attempts,
+			'retry_delay'       => $retry_delay,
+			'created_at'        => $now,
+			'updated_at'        => $now,
+		);
+		return $this->transaction(
+			function () use ( $primary, $next, $fields ): string {
+				// Inserting first also serializes two producers creating the same new target.
+				$this->db->upsert( 'cron_jobs', $fields, array( 'id' ) );
+				$rows = $this->lock_job_slots( $primary, $next );
 
-		$is_next_target = str_ends_with( $job_id, ':next' );
-		$primary_id     = $is_next_target ? substr( $job_id, 0, -5 ) : $job_id;
-		$next_id        = $primary_id . ':next';
+				$primary_running = 'running' === $rows[ $primary ]['status'];
+				$next_row        = $rows[ $next ] ?? array();
+				$next_running    = 'running' === ( $next_row['status'] ?? '' );
+				$target          = $primary_running || $next_running || ! empty( $next_row['is_enabled'] ) ? $next : $primary;
 
-		$did_begin = false;
-		if ( ! $this->db->in_transaction() ) {
-			$this->db->begin_transaction();
-			$did_begin = true;
-		}
-
-		try {
-			// 1. Atomically lock and inspect primary job state.
-			$primary_row = $this->db->get_row(
-				'SELECT * FROM cron_jobs WHERE id = :id FOR UPDATE',
-				array( 'id' => $primary_id )
-			);
-
-			$primary_is_running = ! empty( $primary_row )
-				&& 'running' === (string) ( $primary_row['status'] ?? '' )
-				&& ( empty( $primary_row['lock_expires_at'] ) || strtotime( (string) $primary_row['lock_expires_at'] ) >= strtotime( $now . ' UTC' ) );
-
-			// 2. If primary is not running, also lock and inspect :next to prevent concurrent overlap.
-			$next_row = null;
-			if ( ! $primary_is_running ) {
-				$next_row = $this->db->get_row(
-					'SELECT * FROM cron_jobs WHERE id = :id FOR UPDATE',
-					array( 'id' => $next_id )
-				);
+				$fields['id']       = $target;
+				$fields['attempts'] = 0;
+				$updates            = array( 'title', 'next_run_at', 'attempts', 'updated_at' );
+				if ( ! $next_running ) {
+					$fields['status']     = $primary_running ? 'waiting' : 'idle';
+					$fields['is_enabled'] = $primary_running ? 0 : 1;
+					$updates[]            = 'status';
+					$updates[]            = 'is_enabled';
+				}
+				$this->db->upsert( 'cron_jobs', $fields, $updates );
+				return $target;
 			}
-
-			$next_is_running = ! empty( $next_row )
-				&& 'running' === (string) ( $next_row['status'] ?? '' )
-				&& ( empty( $next_row['lock_expires_at'] ) || strtotime( (string) $next_row['lock_expires_at'] ) >= strtotime( $now . ' UTC' ) );
-
-			if ( $primary_is_running ) {
-				// Primary is executing: enqueue into :next slot, held in non-runnable 'waiting' state until primary finishes.
-				$target_id = $next_id;
-				$sql       = 'INSERT INTO cron_jobs (
-					id, title, schedule_interval, status, next_run_at, attempts, max_attempts, retry_delay, is_enabled, created_at, updated_at
-				) VALUES (
-					:id, :title, :schedule_interval, :waiting_status, :next_run, 0, :max_attempts, :retry_delay, 0, :created_at, :updated_at
-				) ON DUPLICATE KEY UPDATE
-					title = VALUES(title),
-					next_run_at = VALUES(next_run_at),
-					status = IF(status = :running_status, status, :waiting_status2),
-					attempts = 0,
-					is_enabled = IF(status = :running_status2, is_enabled, 0),
-					updated_at = VALUES(updated_at)';
-
-				$this->db->query(
-					$sql,
-					array(
-						'id'                => $target_id,
-						'title'             => $title,
-						'schedule_interval' => $interval_seconds,
-						'waiting_status'    => 'waiting',
-						'waiting_status2'   => 'waiting',
-						'next_run'          => $next_run,
-						'max_attempts'      => $max_attempts,
-						'retry_delay'       => $retry_delay,
-						'created_at'        => $now,
-						'updated_at'        => $now,
-						'running_status'    => 'running',
-						'running_status2'   => 'running',
-					)
-				);
-			} elseif ( $next_is_running ) {
-				// :next is executing: mark :next for follow-up upon completion so primary does not run concurrently.
-				$target_id = $next_id;
-				$this->db->query(
-					'UPDATE cron_jobs
-					SET title = :title,
-						next_run_at = :next_run,
-						attempts = 0,
-						updated_at = :now
-					WHERE id = :id',
-					array(
-						'id'       => $target_id,
-						'title'    => $title,
-						'next_run' => $next_run,
-						'now'      => $now,
-					)
-				);
-			} else {
-				// Neither is running: activate primary slot.
-				$target_id = $primary_id;
-				$sql       = 'INSERT INTO cron_jobs (
-					id, title, schedule_interval, status, next_run_at, attempts, max_attempts, retry_delay, is_enabled, created_at, updated_at
-				) VALUES (
-					:id, :title, :schedule_interval, :idle_status, :next_run, 0, :max_attempts, :retry_delay, 1, :created_at, :updated_at
-				) ON DUPLICATE KEY UPDATE
-					title = VALUES(title),
-					next_run_at = VALUES(next_run_at),
-					status = :idle_status2,
-					attempts = 0,
-					is_enabled = 1,
-					updated_at = VALUES(updated_at)';
-
-				$this->db->query(
-					$sql,
-					array(
-						'id'                => $target_id,
-						'title'             => $title,
-						'schedule_interval' => $interval_seconds,
-						'idle_status'       => 'idle',
-						'idle_status2'      => 'idle',
-						'next_run'          => $next_run,
-						'max_attempts'      => $max_attempts,
-						'retry_delay'       => $retry_delay,
-						'created_at'        => $now,
-						'updated_at'        => $now,
-					)
-				);
-			}
-
-			if ( $did_begin ) {
-				$this->db->commit();
-			}
-
-			return $target_id;
-		} catch ( \Throwable $e ) {
-			if ( $did_begin ) {
-				$this->db->roll_back();
-			}
-			throw $e;
-		}
+		);
 	}
 
 	/**
@@ -267,7 +172,7 @@ class SchedulerRepository {
 			AND (
 				( status != :running_status AND next_run_at <= :now_time_due )
 				OR
-				( status = :running_status_lock AND lock_expires_at IS NOT NULL AND lock_expires_at < :now_time_stale )
+				( status = :running_status_lock AND lock_expires_at IS NOT NULL AND lock_expires_at <= :now_time_stale )
 			)
 			ORDER BY next_run_at ASC';
 
@@ -307,129 +212,126 @@ class SchedulerRepository {
 		bool $force = false,
 		?string $now = null
 	): bool {
-		$now_time   = $now ?? Date::now();
-		$base_epoch = strtotime( $now_time . ' UTC' );
-		if ( false === $base_epoch ) {
-			$base_epoch = time();
+		return $this->transaction(
+			fn () => $this->claim_locked_job( $job_id, $lock_token, $lease_seconds, $force, $now ?? Date::now(), null ) > 0
+		);
+	}
+
+	/**
+	 * Reserve an occurrence and insert its history in the same transaction.
+	 * For overlapping recurring jobs the next occurrence may start on schedule.
+	 * The run ID also identifies the owner of the current schedule.
+	 */
+	public function start_run( string $job_id, string $run_id, int $lease_seconds, bool $force, string $now, ?callable $next_occurrence ): int {
+		return $this->transaction(
+			function () use ( $job_id, $run_id, $lease_seconds, $force, $now, $next_occurrence ): int {
+				$attempt = $this->claim_locked_job( $job_id, $run_id, $lease_seconds, $force, $now, $next_occurrence );
+				if ( $attempt > 0 ) {
+					$this->record_run_start( $job_id, $attempt, $now, $run_id );
+				}
+				return $attempt;
+			}
+		);
+	}
+
+	/** Lock both queue slots in a consistent order before deciding who can run. */
+	private function claim_locked_job( string $job_id, string $token, int $lease_seconds, bool $force, string $now, ?callable $next_occurrence ): int {
+		$is_next = str_ends_with( $job_id, ':next' );
+		$primary = $is_next ? substr( $job_id, 0, -5 ) : $job_id;
+		$next    = $primary . ':next';
+		$rows    = $this->lock_job_slots( $primary, $next );
+		$row     = $rows[ $job_id ] ?? null;
+		$sibling = $rows[ $is_next ? $primary : $next ] ?? null;
+		if ( empty( $row['is_enabled'] ) || 'waiting' === $row['status'] ) {
+			return 0;
 		}
-		$lock_expires = gmdate( 'Y-m-d H:i:s', $base_epoch + max( 30, $lease_seconds ) );
-
-		$is_next_target = str_ends_with( $job_id, ':next' );
-		$primary_id     = $is_next_target ? substr( $job_id, 0, -5 ) : $job_id;
-		$next_id        = $primary_id . ':next';
-
-		$did_begin = false;
-		if ( ! $this->db->in_transaction() ) {
-			$this->db->begin_transaction();
-			$did_begin = true;
+		if ( 'running' === ( $sibling['status'] ?? '' ) && ( null === $sibling['lock_expires_at'] || $sibling['lock_expires_at'] > $now ) ) {
+			return 0;
 		}
 
-		try {
-			// Deterministically lock primary and :next rows in alphabetical order.
-			$locked_rows = $this->db->get_results(
-				'SELECT * FROM cron_jobs WHERE id IN (:id1, :id2) ORDER BY id ASC FOR UPDATE',
+		$overlap_next_run = null !== $next_occurrence ? $next_occurrence( $row ) : null;
+		$running          = 'running' === $row['status'];
+		if ( $running ) {
+			$lease_active = null === $row['lock_expires_at'] || $row['lock_expires_at'] > $now;
+			if ( $lease_active && ! ( $force && null !== $overlap_next_run ) ) {
+				return 0;
+			}
+			if ( null === $overlap_next_run ) {
+				$this->db->update(
+					'cron_runs',
+					array(
+						'status'        => 'failed',
+						'finished_at'   => $now,
+						'error_message' => 'Worker lease expired.',
+					),
+					array(
+						'id'     => $row['lock_token'],
+						'job_id' => $job_id,
+						'status' => 'running',
+					)
+				);
+			}
+		} elseif ( ! $force && $row['next_run_at'] > $now ) {
+			return 0;
+		}
+
+		if ( null !== $overlap_next_run ) {
+			// Several history rows may be active, but each worker still has a bounded lease.
+			$this->db->query(
+				"UPDATE cron_runs SET status = 'failed', finished_at = :now, error_message = 'Worker lease expired.'
+				WHERE job_id = :job_id AND status = 'running' AND started_at <= :cutoff",
 				array(
-					'id1' => $primary_id,
-					'id2' => $next_id,
+					'now'    => $now,
+					'job_id' => $job_id,
+					'cutoff' => gmdate( 'Y-m-d H:i:s', strtotime( $now . ' UTC' ) - max( 30, $lease_seconds ) ),
 				)
 			);
+		}
 
-			$other_id  = $is_next_target ? $primary_id : $next_id;
-			$other_row = null;
-			foreach ( $locked_rows as $row ) {
-				if ( (string) $row['id'] === $other_id ) {
-					$other_row = $row;
-					break;
-				}
-			}
+		$attempt = 'failed' === $row['status'] || ( $running && null !== $overlap_next_run ) ? 1 : (int) $row['attempts'] + 1;
+		$fields  = array(
+			'status'          => 'running',
+			'attempts'        => $attempt,
+			'locked_at'       => $now,
+			'lock_token'      => $token,
+			'lock_expires_at' => $overlap_next_run ?? gmdate( 'Y-m-d H:i:s', strtotime( $now . ' UTC' ) + max( 30, $lease_seconds ) ),
+			'updated_at'      => $now,
+		);
+		if ( null !== $overlap_next_run ) {
+			$fields['next_run_at'] = $overlap_next_run;
+		}
+		$this->db->update( 'cron_jobs', $fields, array( 'id' => $job_id ) );
+		return $attempt;
+	}
 
-			// Mutual exclusivity guard: if the related slot is actively running with an unexpired lease, reject claim.
-			if ( ! empty( $other_row ) && 'running' === (string) ( $other_row['status'] ?? '' ) ) {
-				$expires          = (string) ( $other_row['lock_expires_at'] ?? '' );
-				$is_other_running = '' === $expires || strtotime( $expires . ' UTC' ) >= $base_epoch;
-				if ( $is_other_running ) {
-					if ( $did_begin ) {
-						$this->db->commit();
-					}
-					return false;
-				}
-			}
+	/** Read primary and follow-up queue slots under lock. */
+	private function lock_job_slots( string $primary, string $next ): array {
+		return array_column(
+			$this->db->get_results(
+				'SELECT * FROM cron_jobs WHERE id IN (:primary_id, :next_id) ORDER BY id FOR UPDATE',
+				array(
+					'primary_id' => $primary,
+					'next_id'    => $next,
+				)
+			),
+			null,
+			'id'
+		);
+	}
 
-			if ( $force ) {
-				$sql = 'UPDATE cron_jobs
-					SET status = :status_running,
-						locked_at = :locked_at,
-						lock_token = :lock_token,
-						lock_expires_at = :lock_expires,
-						attempts = attempts + 1,
-						updated_at = :updated_at
-					WHERE id = :job_id
-					AND is_enabled = 1
-					AND status != :waiting_status
-					AND (
-						status != :status_check
-						OR ( status = :status_check_stale AND lock_expires_at IS NOT NULL AND lock_expires_at < :now_stale )
-					)';
-
-				$affected = $this->db->query(
-					$sql,
-					array(
-						'status_running'     => 'running',
-						'locked_at'          => $now_time,
-						'lock_token'         => $lock_token,
-						'lock_expires'       => $lock_expires,
-						'updated_at'         => $now_time,
-						'job_id'             => $job_id,
-						'waiting_status'     => 'waiting',
-						'status_check'       => 'running',
-						'status_check_stale' => 'running',
-						'now_stale'          => $now_time,
-					)
-				);
-			} else {
-				$sql = 'UPDATE cron_jobs
-					SET status = :status_running,
-						locked_at = :locked_at,
-						lock_token = :lock_token,
-						lock_expires_at = :lock_expires,
-						attempts = attempts + 1,
-						updated_at = :updated_at
-					WHERE id = :job_id
-					AND is_enabled = 1
-					AND status != :waiting_status
-					AND (
-						( status != :status_check AND next_run_at <= :now_due )
-						OR ( status = :status_check_stale AND lock_expires_at IS NOT NULL AND lock_expires_at < :now_stale )
-					)';
-
-				$affected = $this->db->query(
-					$sql,
-					array(
-						'status_running'     => 'running',
-						'locked_at'          => $now_time,
-						'lock_token'         => $lock_token,
-						'lock_expires'       => $lock_expires,
-						'updated_at'         => $now_time,
-						'job_id'             => $job_id,
-						'waiting_status'     => 'waiting',
-						'status_check'       => 'running',
-						'now_due'            => $now_time,
-						'status_check_stale' => 'running',
-						'now_stale'          => $now_time,
-					)
-				);
-			}
-
-			if ( $did_begin ) {
-				$this->db->commit();
-			}
-
-			return 1 === $affected;
-		} catch ( \Throwable $e ) {
-			if ( $did_begin ) {
-				$this->db->roll_back();
-			}
-			throw $e;
+	/** Join the caller's transaction, or commit this queue transition atomically. */
+	private function transaction( callable $operation ): mixed {
+		if ( $this->db->in_transaction() ) {
+			return $operation();
+		}
+		$this->db->begin_transaction();
+		try {
+			$result = $operation();
+			$this->db->commit();
+			return $result;
+		} catch ( \Throwable $exception ) {
+			$this->db->roll_back();
+			throw $exception;
 		}
 	}
 
@@ -439,11 +341,12 @@ class SchedulerRepository {
 	 * @param string      $job_id     Job identifier.
 	 * @param int         $attempt    Attempt number.
 	 * @param string|null $started_at Start timestamp.
-	 * @return string Generated run ID.
+	 * @param string|null $run_id Optional ID shared with the worker claim.
+	 * @return string Run ID.
 	 * @since 1.7.0
 	 */
-	public function record_run_start( string $job_id, int $attempt, ?string $started_at = null ): string {
-		$run_id     = Str::random_id();
+	public function record_run_start( string $job_id, int $attempt, ?string $started_at = null, ?string $run_id = null ): string {
+		$run_id   ??= Str::random_id();
 		$start_time = $started_at ?? Date::now();
 
 		$this->db->insert(
@@ -468,7 +371,7 @@ class SchedulerRepository {
 	 * @param string      $run_id         Run execution identifier.
 	 * @param string      $lock_token     Lock token held by the current runner.
 	 * @param string      $started_at     Timestamp when execution began.
-	 * @param string      $next_run_at    Calculated timestamp for next run.
+	 * @param string|callable $next_run_at Next timestamp or a calculation using the locked schedule.
 	 * @param int         $duration_ms    Duration in milliseconds.
 	 * @param string|null $output_summary Summary message.
 	 * @param string|null $now            Current timestamp override.
@@ -480,66 +383,12 @@ class SchedulerRepository {
 		string $run_id,
 		string $lock_token,
 		string $started_at,
-		string $next_run_at,
+		string|callable $next_run_at,
 		int $duration_ms,
 		?string $output_summary = null,
 		?string $now = null
 	): void {
-		$now_time    = $now ?? Date::now();
-		$job_row     = $this->get_job( $job_id );
-		$is_one_off  = empty( $job_row ) || (int) ( $job_row['schedule_interval'] ?? 0 ) <= 0;
-		$re_enqueued = $is_one_off && (
-			0 === (int) ( $job_row['attempts'] ?? -1 )
-			|| ( ! empty( $job_row['locked_at'] ) && ! empty( $job_row['updated_at'] ) && strtotime( (string) $job_row['updated_at'] ) > strtotime( (string) $job_row['locked_at'] ) )
-		);
-
-		$status     = $re_enqueued ? 'idle' : ( $is_one_off ? 'success' : 'idle' );
-		$is_enabled = ( $re_enqueued || ! $is_one_off ) ? 1 : 0;
-		$next_run   = $re_enqueued ? $now_time : $next_run_at;
-
-		$affected = $this->db->query(
-			'UPDATE cron_jobs
-			SET status = :status,
-				locked_at = NULL,
-				lock_token = NULL,
-				lock_expires_at = NULL,
-				attempts = 0,
-				last_run_at = :last_run,
-				last_finished_at = :last_finished,
-				last_error = NULL,
-				next_run_at = :next_run,
-				is_enabled = :is_enabled,
-				updated_at = :updated_at
-			WHERE id = :job_id
-			AND lock_token = :lock_token',
-			array(
-				'status'        => $status,
-				'last_run'      => $started_at,
-				'last_finished' => $now_time,
-				'next_run'      => $next_run,
-				'is_enabled'    => $is_enabled,
-				'updated_at'    => $now_time,
-				'job_id'        => $job_id,
-				'lock_token'    => $lock_token,
-			)
-		);
-
-		$summary = null !== $output_summary ? substr( trim( $output_summary ), 0, 255 ) : null;
-
-		$this->db->update(
-			'cron_runs',
-			array(
-				'status'         => 'success',
-				'finished_at'    => $now_time,
-				'duration_ms'    => max( 0, $duration_ms ),
-				'output_summary' => $summary,
-			),
-			array( 'id' => $run_id )
-		);
-
-		if ( $affected > 0 ) {
-			$this->promote_next_job_if_waiting( $job_id, $now_time );
-		}
+		$this->finish_run( $job_id, $run_id, $lock_token, $started_at, $next_run_at, $duration_ms, 'success', $output_summary, null, $now ?? Date::now() );
 	}
 
 	/**
@@ -549,7 +398,7 @@ class SchedulerRepository {
 	 * @param string      $run_id         Run execution identifier.
 	 * @param string      $lock_token     Lock token held by current runner.
 	 * @param string      $started_at     Timestamp when execution began.
-	 * @param string      $next_run_at    Calculated timestamp for next run.
+	 * @param string|callable $next_run_at Next timestamp or a calculation using the locked schedule.
 	 * @param int         $duration_ms    Duration in milliseconds.
 	 * @param string|null $output_summary Summary or skip reason.
 	 * @param string|null $now            Current timestamp override.
@@ -561,69 +410,12 @@ class SchedulerRepository {
 		string $run_id,
 		string $lock_token,
 		string $started_at,
-		string $next_run_at,
+		string|callable $next_run_at,
 		int $duration_ms,
 		?string $output_summary = null,
 		?string $now = null
 	): void {
-		$now_time    = $now ?? Date::now();
-		$job_row     = $this->get_job( $job_id );
-		$is_one_off  = empty( $job_row ) || (int) ( $job_row['schedule_interval'] ?? 0 ) <= 0;
-		$re_enqueued = $is_one_off && (
-			0 === (int) ( $job_row['attempts'] ?? -1 )
-			|| ( ! empty( $job_row['locked_at'] ) && ! empty( $job_row['updated_at'] ) && strtotime( (string) $job_row['updated_at'] ) > strtotime( (string) $job_row['locked_at'] ) )
-		);
-
-		$status     = $re_enqueued ? 'idle' : ( $is_one_off ? 'skipped' : 'idle' );
-		$is_enabled = ( $re_enqueued || ! $is_one_off ) ? 1 : 0;
-		$next_run   = $re_enqueued ? $now_time : $next_run_at;
-
-		$affected = $this->db->query(
-			'UPDATE cron_jobs
-			SET status = :status,
-				locked_at = NULL,
-				lock_token = NULL,
-				lock_expires_at = NULL,
-				attempts = 0,
-				last_run_at = :last_run,
-				last_finished_at = :last_finished,
-				last_error = NULL,
-				next_run_at = :next_run,
-				is_enabled = :is_enabled,
-				updated_at = :updated_at
-			WHERE id = :job_id
-			AND lock_token = :lock_token',
-			array(
-				'status'        => $status,
-				'last_run'      => $started_at,
-				'last_finished' => $now_time,
-				'next_run'      => $next_run,
-				'is_enabled'    => $is_enabled,
-				'updated_at'    => $now_time,
-				'job_id'        => $job_id,
-				'lock_token'    => $lock_token,
-			)
-		);
-
-		$summary = null !== $output_summary ? substr( trim( $output_summary ), 0, 255 ) : null;
-		if ( null !== $summary && 0 !== strpos( $summary, 'Skipped: ' ) ) {
-			$summary = 'Skipped: ' . $summary;
-		}
-
-		$this->db->update(
-			'cron_runs',
-			array(
-				'status'         => 'skipped',
-				'finished_at'    => $now_time,
-				'duration_ms'    => max( 0, $duration_ms ),
-				'output_summary' => $summary,
-			),
-			array( 'id' => $run_id )
-		);
-
-		if ( $affected > 0 ) {
-			$this->promote_next_job_if_waiting( $job_id, $now_time );
-		}
+		$this->finish_run( $job_id, $run_id, $lock_token, $started_at, $next_run_at, $duration_ms, 'skipped', $output_summary, null, $now ?? Date::now() );
 	}
 
 	/**
@@ -633,12 +425,12 @@ class SchedulerRepository {
 	 * @param string      $run_id        Run execution identifier.
 	 * @param string      $lock_token    Lock token held by current runner.
 	 * @param string      $started_at    Timestamp when execution started.
-	 * @param string      $next_run_at   Calculated timestamp for next retry or regular run.
+	 * @param string|callable $next_run_at Timestamp or calculation for the next occurrence.
 	 * @param bool        $is_terminal   True if max attempts reached or fatal error.
 	 * @param int         $duration_ms   Duration in milliseconds.
 	 * @param string      $error_message Sanitized error message.
 	 * @param string|null $now           Current timestamp override.
-	 * @return void
+	 * @return bool Whether this run scheduled a retry.
 	 * @since 1.7.0
 	 */
 	public function record_failure(
@@ -646,69 +438,84 @@ class SchedulerRepository {
 		string $run_id,
 		string $lock_token,
 		string $started_at,
-		string $next_run_at,
+		string|callable $next_run_at,
 		bool $is_terminal,
 		int $duration_ms,
 		string $error_message,
 		?string $now = null
-	): void {
-		$now_time    = $now ?? Date::now();
-		$job_row     = $this->get_job( $job_id );
-		$is_one_off  = empty( $job_row ) || (int) ( $job_row['schedule_interval'] ?? 0 ) <= 0;
-		$re_enqueued = $is_one_off && (
-			0 === (int) ( $job_row['attempts'] ?? -1 )
-			|| ( ! empty( $job_row['locked_at'] ) && ! empty( $job_row['updated_at'] ) && strtotime( (string) $job_row['updated_at'] ) > strtotime( (string) $job_row['locked_at'] ) )
+	): bool {
+		return $this->finish_run( $job_id, $run_id, $lock_token, $started_at, $next_run_at, $duration_ms, $is_terminal ? 'failed' : 'retrying', null, $error_message, $now ?? Date::now() );
+	}
+
+	/**
+	 * Finish history and advance the owning schedule together. Evaluate the next
+	 * occurrence under the row lock so edits and re-enqueues survive completion.
+	 */
+	private function finish_run( string $job_id, string $run_id, string $token, string $started_at, string|callable $next_run_at, int $duration_ms, string $status, ?string $summary, ?string $error, string $now ): bool {
+		return $this->transaction(
+			function () use ( $job_id, $run_id, $token, $started_at, $next_run_at, $duration_ms, $status, $summary, $error, $now ): bool {
+				$row = $this->db->get_row( 'SELECT * FROM cron_jobs WHERE id = :id FOR UPDATE', array( 'id' => $job_id ) );
+
+				$owns_schedule = ( $row['lock_token'] ?? null ) === $token;
+				$one_off       = isset( $row['schedule_interval'] ) && 0 === (int) $row['schedule_interval'];
+				$requeued      = $one_off && 0 === (int) $row['attempts'];
+				if ( 'retrying' === $status && ( ! $owns_schedule || empty( $row['is_enabled'] ) || $requeued ) ) {
+					$status = 'failed';
+				}
+				$error = null !== $error ? mb_strcut( $error, 0, 65535, 'UTF-8' ) : null;
+				if ( null !== $summary ) {
+					$summary = trim( $summary );
+					if ( 'skipped' === $status && ! str_starts_with( $summary, 'Skipped: ' ) ) {
+						$summary = 'Skipped: ' . $summary;
+					}
+					$summary = mb_substr( $summary, 0, 255, 'UTF-8' );
+				}
+				$this->db->update(
+					'cron_runs',
+					array(
+						'status'         => $status,
+						'finished_at'    => $now,
+						'duration_ms'    => max( 0, $duration_ms ),
+						'output_summary' => $summary,
+						'error_message'  => $error,
+					),
+					array(
+						'id'     => $run_id,
+						'job_id' => $job_id,
+						'status' => 'running',
+					)
+				);
+				if ( ! $owns_schedule ) {
+					return false;
+				}
+
+				$terminal   = $one_off && ! $requeued && 'retrying' !== $status;
+				$job_status = $terminal || ( 'failed' === $status && ! $requeued ) ? $status : 'idle';
+				$next_run   = $requeued ? $row['next_run_at'] : ( is_string( $next_run_at ) ? $next_run_at : $next_run_at( $row ) );
+
+				$this->db->update(
+					'cron_jobs',
+					array(
+						'status'           => $job_status,
+						'locked_at'        => null,
+						'lock_token'       => null,
+						'lock_expires_at'  => null,
+						'attempts'         => $requeued || null === $error ? 0 : $row['attempts'],
+						'last_run_at'      => $started_at,
+						'last_finished_at' => $now,
+						'last_error'       => $error,
+						'next_run_at'      => $next_run,
+						'is_enabled'       => $one_off ? (int) ! $terminal : $row['is_enabled'],
+						'updated_at'       => $now,
+					),
+					array( 'id' => $job_id )
+				);
+				if ( $one_off ) {
+					$this->promote_next_job_if_waiting( $job_id, $now );
+				}
+				return 'retrying' === $status;
+			}
 		);
-
-		$next_status = $re_enqueued ? 'idle' : ( $is_terminal ? 'failed' : 'idle' );
-		$run_status  = $is_terminal ? 'failed' : 'retrying';
-		$is_enabled  = ( $re_enqueued || ! ( $is_terminal && $is_one_off ) ) ? 1 : 0;
-		$next_run    = $re_enqueued ? $now_time : $next_run_at;
-		$attempts    = $re_enqueued ? 0 : (int) ( $job_row['attempts'] ?? 0 );
-
-		$affected = $this->db->query(
-			'UPDATE cron_jobs
-			SET status = :next_status,
-				locked_at = NULL,
-				lock_token = NULL,
-				lock_expires_at = NULL,
-				attempts = :attempts,
-				last_run_at = :last_run,
-				last_finished_at = :last_finished,
-				last_error = :error_message,
-				next_run_at = :next_run,
-				is_enabled = :is_enabled,
-				updated_at = :updated_at
-			WHERE id = :job_id
-			AND lock_token = :lock_token',
-			array(
-				'next_status'   => $next_status,
-				'attempts'      => $attempts,
-				'last_run'      => $started_at,
-				'last_finished' => $now_time,
-				'error_message' => $error_message,
-				'next_run'      => $next_run,
-				'is_enabled'    => $is_enabled,
-				'updated_at'    => $now_time,
-				'job_id'        => $job_id,
-				'lock_token'    => $lock_token,
-			)
-		);
-
-		$this->db->update(
-			'cron_runs',
-			array(
-				'status'        => $run_status,
-				'finished_at'   => $now_time,
-				'duration_ms'   => max( 0, $duration_ms ),
-				'error_message' => $error_message,
-			),
-			array( 'id' => $run_id )
-		);
-
-		if ( $affected > 0 ) {
-			$this->promote_next_job_if_waiting( $job_id, $now_time );
-		}
 	}
 
 	/**
@@ -760,17 +567,13 @@ class SchedulerRepository {
 	}
 
 	/**
-	 * Retrieve all persistent job rows.
+	 * Retrieve the registered schedules displayed by the dashboard.
 	 *
-	 * @return array<int, array<string, mixed>> All registered jobs.
-	 * @since 1.7.0
+	 * @param string[] $ids Registered job IDs.
+	 * @return array<string, array<string, mixed>> Rows indexed by job ID.
 	 */
-	public function get_all_jobs(): array {
-		$results = $this->db->get_results(
-			'SELECT * FROM cron_jobs ORDER BY id ASC'
-		);
-
-		return is_array( $results ) ? $results : array();
+	public function get_jobs_by_id( array $ids ): array {
+		return array_column( $this->db->get_results_where_in( 'cron_jobs', 'id', $ids ), null, 'id' );
 	}
 
 	/**
@@ -815,7 +618,7 @@ class SchedulerRepository {
 	/**
 	 * Prune old terminal execution history records according to per-job effective retention.
 	 *
-	 * Preserves 'running' and 'retrying' runs under all circumstances.
+	 * Preserves active runs and attempts that are still awaiting a retry.
 	 * Bounded batch deletion with safety limit iterations.
 	 *
 	 * @param int         $global_retention_days Fallback global retention in days (0 disables automatic pruning for inherited jobs).
@@ -839,10 +642,9 @@ class SchedulerRepository {
 			SELECT id FROM (
 				SELECT cr.id
 				FROM cron_runs AS cr
-				LEFT JOIN cron_jobs AS cj ON cj.id = SUBSTRING_INDEX(cr.job_id, \':\', 1)
-				WHERE cr.status != :running_status
-				AND cr.status != :retrying_status
-				AND cj.id IS NOT NULL
+				INNER JOIN cron_jobs AS cj ON cj.id = SUBSTRING_INDEX(cr.job_id, \':\', 1)
+				INNER JOIN cron_jobs AS queue ON queue.id = cr.job_id
+				WHERE ' . self::FINISHED_HISTORY . '
 				AND (
 					(cj.retention_days IS NOT NULL AND cj.retention_days > 0 AND cr.created_at < DATE_SUB(:now_time, INTERVAL cj.retention_days DAY))
 					OR
@@ -856,8 +658,6 @@ class SchedulerRepository {
 			$deleted = $this->db->query(
 				$sql,
 				array(
-					'running_status'   => 'running',
-					'retrying_status'  => 'retrying',
 					'now_time'         => $now_time,
 					'global_retention' => $global_days,
 					'global_cutoff'    => $cutoff,
@@ -874,38 +674,32 @@ class SchedulerRepository {
 	/**
 	 * Clear finished execution run history across all jobs or for a specific job.
 	 *
-	 * Runs with 'running' or 'retrying' status are strictly excluded to protect
-	 * active executions.
+	 * Active runs and attempts awaiting a retry are protected.
 	 *
 	 * @param string|null $job_id Optional job identifier to scope deletion.
 	 * @return int Total number of deleted history rows.
 	 * @since 1.7.0
 	 */
 	public function clear_history( ?string $job_id = null ): int {
-		$clean_job_id = ( null !== $job_id && '' !== trim( $job_id ) ) ? trim( $job_id ) : null;
-
-		if ( null !== $clean_job_id ) {
-			return $this->db->query(
-				'DELETE FROM cron_runs
-				WHERE job_id = :job_id
-				AND status != :running_status
-				AND status != :retrying_status',
-				array(
-					'job_id'          => $clean_job_id,
-					'running_status'  => 'running',
-					'retrying_status' => 'retrying',
-				)
-			);
+		$sql = 'DELETE cr FROM cron_runs AS cr
+			INNER JOIN cron_jobs AS queue ON queue.id = cr.job_id
+			WHERE ' . self::FINISHED_HISTORY;
+		if ( null !== $job_id && '' !== trim( $job_id ) ) {
+			return $this->db->query( $sql . ' AND cr.job_id = :job_id', array( 'job_id' => trim( $job_id ) ) );
 		}
+		return $this->db->query( $sql );
+	}
 
-		return $this->db->query(
-			'DELETE FROM cron_runs
-			WHERE status != :running_status
-			AND status != :retrying_status',
-			array(
-				'running_status'  => 'running',
-				'retrying_status' => 'retrying',
-			)
+	/** Serialize a dashboard edit with worker claims, completions and other edits. */
+	public function edit_schedule( string $job_id, callable $edit ): void {
+		$this->transaction(
+			function () use ( $job_id, $edit ): void {
+				$row = $this->db->get_row( 'SELECT * FROM cron_jobs WHERE id = :id FOR UPDATE', array( 'id' => $job_id ) );
+				if ( null === $row ) {
+					throw new \InvalidArgumentException( sprintf( 'Background job row not found: %s', $job_id ) );
+				}
+				$edit( $row );
+			}
 		);
 	}
 

@@ -23,6 +23,16 @@ use PeakURL\Core\Config\Constants;
 
 class SchedulerUnitTest extends TestCase {
 
+	private function mock_editable_repository(): SchedulerRepository {
+		$repository = $this->createMock( SchedulerRepository::class );
+		$repository->method( 'edit_schedule' )->willReturnCallback(
+			static function ( string $id, callable $edit ) use ( $repository ): void {
+				$edit( $repository->get_job( $id ) );
+			}
+		);
+		return $repository;
+	}
+
 	public function test_retry_policy_exponential_backoff_calculation(): void {
 		$policy = new RetryPolicy( 5, 60, 2, 1800 );
 
@@ -220,8 +230,7 @@ class SchedulerUnitTest extends TestCase {
 				),
 			)
 		);
-		$repository->method( 'claim_job' )->willReturn( true );
-		$repository->method( 'record_run_start' )->willReturn( 'run_abc123' );
+		$repository->method( 'start_run' )->willReturn( 1 );
 		$repository->method( 'record_success' );
 
 		// Pruning throws an exception (e.g. database table lock or temporary glitch)
@@ -288,6 +297,7 @@ class SchedulerUnitTest extends TestCase {
 		// Weekly (604800) at 03:00 from 2026-09-14 10:00:00 -> 7 days later at 03:00
 		$next_weekly = $scheduler->calculate_next_run( 604800, '03:00', '2026-09-14 10:00:00' );
 		$this->assertSame( '2026-09-21 03:00:00', $next_weekly );
+		$this->assertSame( '2026-09-28 03:00:00', $scheduler->calculate_next_run( 14 * 86400, '03:00', '2026-09-14 10:00:00' ) );
 	}
 
 	public function test_calculate_next_run_with_site_timezone(): void {
@@ -322,7 +332,7 @@ class SchedulerUnitTest extends TestCase {
 		$job      = new JobDefinition( 'test_job', 'Test Job', 3600, $handler );
 		$registry->register( $job );
 
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		$scheduler  = new Scheduler( $registry, $repository );
 
 		$this->expectException( \InvalidArgumentException::class );
@@ -332,7 +342,7 @@ class SchedulerUnitTest extends TestCase {
 
 	public function test_update_job_rejects_unknown_job(): void {
 		$registry   = new JobRegistry();
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		$scheduler  = new Scheduler( $registry, $repository );
 
 		$this->expectException( \InvalidArgumentException::class );
@@ -346,10 +356,10 @@ class SchedulerUnitTest extends TestCase {
 		$job      = new JobDefinition( 'test_job', 'Test Job', 3600, $handler );
 		$registry->register( $job );
 
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		$repository->expects( $this->once() )
 			->method( 'update_job_schedule' )
-			->with( 'test_job', 7200, '04:00', false, $this->isType( 'string' ), false, null )
+			->with( 'test_job', 7200, '04:00', false, null, false, null )
 			->willReturn( true );
 
 		$repository->method( 'get_job' )
@@ -387,7 +397,7 @@ class SchedulerUnitTest extends TestCase {
 		$job      = new JobDefinition( 'test_job', 'Test Job', 86400, $handler );
 		$registry->register( $job );
 
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		$repository->expects( $this->once() )
 			->method( 'reset_job_schedule' )
 			->with( 'test_job', 86400, true, $this->isType( 'string' ) )
@@ -446,7 +456,7 @@ class SchedulerUnitTest extends TestCase {
 		$job      = new JobDefinition( 'running_job', 'Running Job', 3600, $handler );
 		$registry->register( $job );
 
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		// When job is currently running, next_run_at passed to repository MUST be null
 		$repository->expects( $this->once() )
 			->method( 'update_job_schedule' )
@@ -484,7 +494,7 @@ class SchedulerUnitTest extends TestCase {
 		$job      = new JobDefinition( 'test_job', 'Test Job', 86400, $handler );
 		$registry->register( $job );
 
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		$repository->method( 'get_job' )
 			->willReturn(
 				array(
@@ -654,7 +664,7 @@ class SchedulerUnitTest extends TestCase {
 		$job      = new JobDefinition( 'test_job', 'Test Job', 3600, $handler );
 		$registry->register( $job );
 
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		$repository->method( 'get_job' )
 			->willReturn(
 				array(
@@ -701,7 +711,7 @@ class SchedulerUnitTest extends TestCase {
 		$job = new JobDefinition( 'test_job', 'Test Job', 3600, $handler );
 		$registry->register( $job );
 
-		$repository = $this->createMock( SchedulerRepository::class );
+		$repository = $this->mock_editable_repository();
 		$repository->method( 'get_job' )
 			->willReturn(
 				array(

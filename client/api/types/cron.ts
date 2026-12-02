@@ -18,7 +18,8 @@ export type CronJobStatus = CronJobKnownStatus | (string & {});
 /**
  * Known execution history statuses recorded in cron_runs.
  */
-export type CronRunKnownStatus = "running" | "success" | "failed" | "retrying";
+export type CronRunKnownStatus =
+	"running" | "success" | "failed" | "retrying" | "skipped";
 
 /**
  * Domain status for a recorded run execution supporting extensibility.
@@ -28,7 +29,8 @@ export type CronRunStatus = CronRunKnownStatus | (string & {});
 /**
  * Known outcome statuses for job execution results.
  */
-export type CronExecutionKnownStatus = "success" | "failed" | "skipped";
+export type CronExecutionKnownStatus =
+	"success" | "failed" | "retrying" | "skipped";
 
 /**
  * Domain status for an execution attempt outcome supporting extensibility.

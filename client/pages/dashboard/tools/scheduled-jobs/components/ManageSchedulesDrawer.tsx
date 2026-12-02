@@ -153,7 +153,7 @@ export function ManageSchedulesDrawer({
 			...prev,
 			[job.id]: {
 				intervalSeconds: job.intervalSeconds,
-				preferredRunTime: job.preferredRunTime || "02:00",
+				preferredRunTime: job.preferredRunTime ?? "",
 				isEnabled: job.isEnabled,
 				retentionDays: job.retentionDays,
 			},
@@ -403,8 +403,7 @@ export function ManageSchedulesDrawer({
 												intervalSeconds:
 													job.intervalSeconds,
 												preferredRunTime:
-													job.preferredRunTime ||
-													"02:00",
+													job.preferredRunTime ?? "",
 												isEnabled: job.isEnabled,
 												retentionDays:
 													job.retentionDays,

@@ -22,9 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class ExecutionResult {
 
-	public const string STATUS_SUCCESS = 'success';
-	public const string STATUS_FAILURE = 'failed';
-	public const string STATUS_SKIPPED = 'skipped';
+	public const string STATUS_SUCCESS  = 'success';
+	public const string STATUS_FAILURE  = 'failed';
+	public const string STATUS_RETRYING = 'retrying';
+	public const string STATUS_SKIPPED  = 'skipped';
 
 	/**
 	 * Execution status.
@@ -114,6 +115,11 @@ class ExecutionResult {
 		return new self( self::STATUS_FAILURE, null, $error, $is_fatal );
 	}
 
+	/** A failed attempt for which the scheduler has assigned a retry. */
+	public static function retrying( string $error ): self {
+		return new self( self::STATUS_RETRYING, null, $error );
+	}
+
 	/**
 	 * Create a skipped execution result (e.g. overlap prevented or conditions not met).
 	 *
@@ -142,7 +148,7 @@ class ExecutionResult {
 	 * @since 1.7.0
 	 */
 	public function is_failure(): bool {
-		return self::STATUS_FAILURE === $this->status;
+		return self::STATUS_FAILURE === $this->status || self::STATUS_RETRYING === $this->status;
 	}
 
 	/**

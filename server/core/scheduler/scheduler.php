@@ -94,18 +94,7 @@ class Scheduler {
 		$this->logger       = $logger;
 		$this->settings_api = $settings_api;
 
-		if ( null !== $retention_days ) {
-			$this->retention_days = max( 0, $retention_days );
-		} elseif ( null !== $this->settings_api ) {
-			$stored_retention = $this->settings_api->get_option( Constants::SETTING_CRON_HISTORY_RETENTION_DAYS );
-			if ( null !== $stored_retention && '' !== trim( (string) $stored_retention ) && is_numeric( $stored_retention ) && (int) $stored_retention >= 0 ) {
-				$this->retention_days = (int) $stored_retention;
-			} else {
-				$this->retention_days = Constants::DEFAULT_CRON_HISTORY_RETENTION_DAYS;
-			}
-		} else {
-			$this->retention_days = Constants::DEFAULT_CRON_HISTORY_RETENTION_DAYS;
-		}
+		$this->retention_days = max( 0, $retention_days ?? Constants::DEFAULT_CRON_HISTORY_RETENTION_DAYS );
 	}
 
 	/**
@@ -146,7 +135,12 @@ class Scheduler {
 				continue;
 			}
 
-			$execution_result = $this->execute_job( $definition, $due_job_row, false, $now );
+			try {
+				$execution_result = $this->execute_job( $definition, $job_id, false, $now );
+			} catch ( \Throwable $exception ) {
+				$this->log( sprintf( 'Could not process job [%s]: %s', $job_id, $exception->getMessage() ) );
+				$execution_result = ExecutionResult::failure( $exception->getMessage() );
+			}
 
 			$outcomes[ $job_id ] = array(
 				'status'  => $execution_result->get_status(),
@@ -192,10 +186,10 @@ class Scheduler {
 			);
 		}
 
-		$this->sync();
-		$job_row = $this->repository->get_job( $target_id );
-
-		return $this->execute_job( $definition, $job_row, $force, $now, $payload, $target_id );
+		if ( $target_id === $definition->get_id() ) {
+			$this->repository->sync_registered_jobs( array( $definition ) );
+		}
+		return $this->execute_job( $definition, $target_id, $force, $now, $payload );
 	}
 
 	/**
@@ -278,126 +272,52 @@ class Scheduler {
 	public function get_status(): array {
 		$this->sync();
 
-		$db_jobs = $this->repository->get_all_jobs();
-		$jobs    = array();
-
-		foreach ( $this->registry->all() as $job_id => $definition ) {
-			$matching_row = null;
-			foreach ( $db_jobs as $job_row ) {
-				if ( ( $job_row['id'] ?? '' ) === $job_id ) {
-					$matching_row = $job_row;
-					break;
-				}
-			}
-
-			$recent_runs = $this->repository->get_job_runs( $job_id, 5 );
-
-			$persisted_interval  = isset( $matching_row['schedule_interval'] )
-				? (int) $matching_row['schedule_interval']
-				: $definition->get_interval_seconds();
-			$persisted_pref_time = isset( $matching_row['preferred_run_time'] ) && '' !== trim( (string) $matching_row['preferred_run_time'] )
-				? (string) $matching_row['preferred_run_time']
-				: null;
-			$persisted_enabled   = ! empty( $matching_row['is_enabled'] );
-
-			$persisted_retention = ( isset( $matching_row['retention_days'] ) && is_numeric( $matching_row['retention_days'] ) && (int) $matching_row['retention_days'] >= 0 )
-				? (int) $matching_row['retention_days']
-				: null;
-
-			$retention_is_customized  = ( null !== $persisted_retention );
-			$effective_retention_days = null !== $persisted_retention ? $persisted_retention : $this->get_retention_days();
-
-			$is_customized = ( $persisted_interval !== $definition->get_interval_seconds() )
-				|| ( null !== $persisted_pref_time )
-				|| ( $persisted_enabled !== $definition->is_enabled() )
-				|| $retention_is_customized;
-
-			$jobs[] = array(
-				'id'                           => $job_id,
-				'title'                        => $definition->get_title(),
-				'interval_seconds'             => $persisted_interval,
-				'recommended_interval_seconds' => $definition->get_interval_seconds(),
-				'preferred_run_time'           => $persisted_pref_time,
-				'is_customized'                => $is_customized,
-				'status'                       => (string) ( $matching_row['status'] ?? 'idle' ),
-				'is_enabled'                   => $persisted_enabled,
-				'retention_days'               => $persisted_retention,
-				'retention_is_customized'      => $retention_is_customized,
-				'effective_retention_days'     => $effective_retention_days,
-				'next_run_at'                  => ! empty( $matching_row['next_run_at'] ) ? Date::to_iso( (string) $matching_row['next_run_at'] ) : null,
-				'last_run_at'                  => ! empty( $matching_row['last_run_at'] ) ? Date::to_iso( (string) $matching_row['last_run_at'] ) : null,
-				'last_finished_at'             => ! empty( $matching_row['last_finished_at'] ) ? Date::to_iso( (string) $matching_row['last_finished_at'] ) : null,
-				'attempts'                     => (int) ( $matching_row['attempts'] ?? 0 ),
-				'max_attempts'                 => (int) ( $matching_row['max_attempts'] ?? $definition->get_retry_policy()->get_max_attempts() ),
-				'last_error'                   => $matching_row['last_error'] ?? null,
-				'recent_runs'                  => array_map(
-					function ( array $run_record ): array {
-						return array(
-							'id'             => (string) ( $run_record['id'] ?? '' ),
-							'status'         => (string) ( $run_record['status'] ?? '' ),
-							'attempt'        => (int) ( $run_record['attempt'] ?? 1 ),
-							'started_at'     => Date::to_iso( (string) ( $run_record['started_at'] ?? '' ) ),
-							'finished_at'    => ! empty( $run_record['finished_at'] ) ? Date::to_iso( (string) $run_record['finished_at'] ) : null,
-							'duration_ms'    => isset( $run_record['duration_ms'] ) ? (int) $run_record['duration_ms'] : null,
-							'output_summary' => $run_record['output_summary'] ?? null,
-							'error_message'  => $run_record['error_message'] ?? null,
-						);
-					},
-					$recent_runs
-				),
-			);
+		$rows      = $this->repository->get_jobs_by_id( $this->registry->get_registered_ids() );
+		$retention = $this->get_retention_days();
+		$jobs      = array();
+		foreach ( $this->registry->all() as $definition ) {
+			$id     = $definition->get_id();
+			$jobs[] = $this->format_job_status( $id, $definition, $rows[ $id ] ?? array(), $retention );
 		}
 
 		return array(
 			'jobs'           => $jobs,
 			'jobs_count'     => count( $jobs ),
-			'retention_days' => $this->get_retention_days(),
+			'retention_days' => $retention,
 			'timezone'       => $this->get_site_timezone(),
 		);
 	}
 
 	/**
-	 * Execute a single claimed job definition with locking and result handling.
+	 * Claim the requested occurrence, run its handler and persist the outcome.
 	 *
 	 * @param JobDefinition             $definition    Job definition.
-	 * @param array<string, mixed>|null $job_row       Database row state if available.
-	 * @param bool                      $force         Whether this is an unconstrained manual run.
+	 * @param string                    $job_id       Recurring or targeted job identifier.
+	 * @param bool                      $force         Whether to bypass the due time for a manual run.
 	 * @param string|null               $now           Optional MySQL datetime timestamp override.
 	 * @param array<string, mixed>      $payload       Optional execution context payload data.
-	 * @param string|null               $custom_job_id Explicit job identifier override.
 	 * @return ExecutionResult Outcome.
 	 * @since 1.7.0
 	 */
 	private function execute_job(
 		JobDefinition $definition,
-		?array $job_row,
+		string $job_id,
 		bool $force,
 		?string $now,
-		array $payload = array(),
-		?string $custom_job_id = null
+		array $payload = array()
 	): ExecutionResult {
-		$job_id     = $custom_job_id ?? ( (string) ( $job_row['id'] ?? '' ) !== '' ? (string) $job_row['id'] : $definition->get_id() );
-		$lock_token = Str::random_id();
-
-		if ( $definition->prevents_overlap() ) {
-			$claimed = $this->repository->claim_job(
-				$job_id,
-				$lock_token,
-				$definition->get_lease_seconds(),
-				$force,
-				$now
-			);
-
-			if ( ! $claimed ) {
-				$reason = sprintf( 'Job [%s] is already locked/running in another process.', $job_id );
-				$this->log( $reason );
-				return ExecutionResult::skipped( $reason );
-			}
+		$run_id    = Str::random_id();
+		$now_time  = $now ?? Date::now();
+		$next_slot = null;
+		if ( ! $definition->prevents_overlap() && $job_id === $definition->get_id() ) {
+			$next_slot = fn ( array $row ): string => $this->calculate_next_run( (int) $row['schedule_interval'], $row['preferred_run_time'], $now_time );
 		}
-
-		$now_time        = $now ?? Date::now();
-		$current_attempt = (int) ( ( $job_row['attempts'] ?? 0 ) + 1 );
-		$run_id          = $this->repository->record_run_start( $job_id, $current_attempt, $now_time );
+		$current_attempt = $this->repository->start_run( $job_id, $run_id, $definition->get_lease_seconds(), $force, $now_time, $next_slot );
+		if ( 0 === $current_attempt ) {
+			$reason = sprintf( 'Job [%s] is unavailable, paused, already running, or not yet due.', $job_id );
+			$this->log( $reason );
+			return ExecutionResult::skipped( $reason );
+		}
 
 		if ( empty( $payload ) && str_contains( $job_id, ':' ) ) {
 			$parts              = explode( ':', $job_id );
@@ -420,110 +340,30 @@ class Scheduler {
 
 		$duration_ms = (int) round( ( microtime( true ) - $start_ts ) * 1000 );
 
-		// Query freshest job row to respect any runtime schedule or preference updates.
-		$fresh_job_row      = $this->repository->get_job( $job_id );
-		$interval_seconds   = (int) ( $fresh_job_row['schedule_interval'] ?? ( $job_row['schedule_interval'] ?? $definition->get_interval_seconds() ) );
-		$preferred_run_time = isset( $fresh_job_row['preferred_run_time'] ) && '' !== trim( (string) $fresh_job_row['preferred_run_time'] )
-			? (string) $fresh_job_row['preferred_run_time']
-			: ( isset( $job_row['preferred_run_time'] ) && '' !== trim( (string) $job_row['preferred_run_time'] ) ? (string) $job_row['preferred_run_time'] : null );
+		$finished_at = $now ?? Date::now();
+		$next_run    = fn ( array $row ): string => $this->calculate_next_run(
+			(int) $row['schedule_interval'],
+			$row['preferred_run_time'],
+			$finished_at
+		);
 
 		if ( $result->is_success() ) {
-			// Catch-up policy: advances to future timestamp based on current time
-			// so downtime never replays every missed interval infinitely.
-			$next_run_at = $this->calculate_next_run( $interval_seconds, $preferred_run_time, $now_time );
-
-			$this->repository->record_success(
-				$job_id,
-				$run_id,
-				$lock_token,
-				$now_time,
-				$next_run_at,
-				$duration_ms,
-				$result->get_summary(),
-				$now
-			);
-
-			$this->log(
-				sprintf(
-					'Job [%s] succeeded in %dms. Next run: %s. %s',
-					$job_id,
-					$duration_ms,
-					$next_run_at,
-					(string) $result->get_summary()
-				)
-			);
+			$this->repository->record_success( $job_id, $run_id, $run_id, $now_time, $next_run, $duration_ms, $result->get_summary(), $finished_at );
 		} elseif ( $result->is_skipped() ) {
-			$next_run_at = $this->calculate_next_run( $interval_seconds, $preferred_run_time, $now_time );
-
-			$this->repository->record_skipped(
-				$job_id,
-				$run_id,
-				$lock_token,
-				$now_time,
-				$next_run_at,
-				$duration_ms,
-				$result->get_summary(),
-				$now
-			);
-
-			$this->log(
-				sprintf(
-					'Job [%s] skipped in %dms: %s. Next run: %s.',
-					$job_id,
-					$duration_ms,
-					(string) $result->get_summary(),
-					$next_run_at
-				)
-			);
+			$this->repository->record_skipped( $job_id, $run_id, $run_id, $now_time, $next_run, $duration_ms, $result->get_summary(), $finished_at );
 		} else {
-			// Failed execution: apply bounded retry policy.
-			$retry_policy = $definition->get_retry_policy();
-			$is_retryable = ( ! $result->is_fatal() ) && $retry_policy->is_retryable( $current_attempt );
-			$base_epoch   = (int) strtotime( $now_time . ' UTC' );
-
-			if ( $is_retryable ) {
-				$next_epoch  = $retry_policy->calculate_next_retry( $current_attempt, $base_epoch );
-				$next_run_at = gmdate( 'Y-m-d H:i:s', $next_epoch );
-				$is_terminal = false;
-
-				$this->log(
-					sprintf(
-						'Job [%s] failed (Attempt %d/%d): %s. Retrying at: %s.',
-						$job_id,
-						$current_attempt,
-						$retry_policy->get_max_attempts(),
-						(string) $result->get_error(),
-						$next_run_at
-					)
-				);
-			} else {
-				// Terminal failure: schedule next regular occurrence so it doesn't loop infinitely.
-				$next_run_at = $this->calculate_next_run( $interval_seconds, $preferred_run_time, $now_time );
-				$is_terminal = true;
-
-				$this->log(
-					sprintf(
-						'Job [%s] failed terminally after %d attempts: %s. Next scheduled attempt: %s.',
-						$job_id,
-						$current_attempt,
-						(string) $result->get_error(),
-						$next_run_at
-					)
-				);
+			$policy = $definition->get_retry_policy();
+			$retry  = ! $result->is_fatal() && $policy->is_retryable( $current_attempt );
+			if ( $retry ) {
+				$retry_at = $policy->calculate_next_retry( $current_attempt, (int) strtotime( $finished_at . ' UTC' ) );
+				$next_run = gmdate( 'Y-m-d H:i:s', $retry_at );
 			}
-
-			$this->repository->record_failure(
-				$job_id,
-				$run_id,
-				$lock_token,
-				$now_time,
-				$next_run_at,
-				$is_terminal,
-				$duration_ms,
-				(string) $result->get_error(),
-				$now
-			);
+			$retry_scheduled = $this->repository->record_failure( $job_id, $run_id, $run_id, $now_time, $next_run, ! $retry, $duration_ms, (string) $result->get_error(), $finished_at );
+			if ( $retry_scheduled ) {
+				$result = ExecutionResult::retrying( (string) $result->get_error() );
+			}
 		}
+		$this->log( sprintf( 'Job [%s] %s in %dms. %s', $job_id, $result->get_status(), $duration_ms, $result->get_error() ?? $result->get_summary() ) );
 
 		return $result;
 	}
@@ -675,7 +515,7 @@ class Scheduler {
 	): string {
 		$clean_pref = ( null !== $preferred_run_time && '' !== trim( $preferred_run_time ) ) ? trim( $preferred_run_time ) : null;
 
-		if ( null !== $clean_pref && preg_match( '/^([01][0-9]|2[0-3]):[0-5][0-9]$/', $clean_pref ) && $interval_seconds >= 86400 ) {
+		if ( null !== $clean_pref && preg_match( '/^([01][0-9]|2[0-3]):[0-5][0-9]$/', $clean_pref ) && $interval_seconds >= 86400 && 0 === $interval_seconds % 86400 ) {
 			try {
 				$site_tz   = new \DateTimeZone( $this->get_site_timezone() );
 				$utc_tz    = new \DateTimeZone( 'UTC' );
@@ -686,11 +526,8 @@ class Scheduler {
 				$candidate               = $ref_local->setTime( (int) $hours, (int) $minutes, 0 );
 
 				if ( $candidate <= $ref_local ) {
-					if ( $interval_seconds >= 604800 ) {
-						$candidate = $candidate->modify( '+1 week' );
-					} else {
-						$candidate = $candidate->modify( '+1 day' );
-					}
+					$days      = intdiv( $interval_seconds, 86400 );
+					$candidate = $candidate->modify( "+{$days} days" );
 				}
 
 				return $candidate->setTimezone( $utc_tz )->format( 'Y-m-d H:i:s' );
@@ -744,7 +581,12 @@ class Scheduler {
 			);
 		}
 
-		$job_row     = $this->repository->get_job( $job_id ) ?? array();
+		$row = $this->repository->get_job( $job_id ) ?? array();
+		return $this->format_job_status( $job_id, $definition, $row, $this->get_retention_days() );
+	}
+
+	/** Format a registered job and its five most recent runs for the dashboard. */
+	private function format_job_status( string $job_id, JobDefinition $definition, array $job_row, int $retention_days ): array {
 		$recent_runs = $this->repository->get_job_runs( $job_id, 5 );
 
 		$persisted_interval  = isset( $job_row['schedule_interval'] )
@@ -760,7 +602,7 @@ class Scheduler {
 			: null;
 
 		$retention_is_customized  = ( null !== $persisted_retention );
-		$effective_retention_days = null !== $persisted_retention ? $persisted_retention : $this->get_retention_days();
+		$effective_retention_days = null !== $persisted_retention ? $persisted_retention : $retention_days;
 
 		$is_customized = ( $persisted_interval !== $definition->get_interval_seconds() )
 			|| ( null !== $persisted_pref_time )
@@ -817,7 +659,7 @@ class Scheduler {
 		$clean_id   = trim( $job_id );
 		$definition = $this->registry->get( $clean_id );
 
-		if ( null === $definition ) {
+		if ( null === $definition || $clean_id !== $definition->get_id() ) {
 			throw new \InvalidArgumentException(
 				sprintf( 'Unknown background job identifier: %s', $clean_id )
 			);
@@ -833,25 +675,16 @@ class Scheduler {
 			}
 		}
 
-		$this->sync();
-		$current_row = $this->repository->get_job( $clean_id );
-		if ( empty( $current_row ) ) {
-			throw new \InvalidArgumentException(
-				sprintf( 'Background job row not found: %s', $clean_id )
-			);
-		}
+		$this->repository->sync_registered_jobs( array( $definition ) );
+		$this->repository->edit_schedule(
+			$clean_id,
+			fn ( array $row ) => $this->update_locked_schedule( $clean_id, $row, $params, $interval ?? (int) $row['schedule_interval'] )
+		);
+		return $this->get_single_job_status( $clean_id );
+	}
 
-		if ( null === $interval ) {
-			$interval = (int) ( $current_row['schedule_interval'] ?? $definition->get_interval_seconds() );
-		}
-
-		// Minimum allowed interval across all background jobs is 300 seconds (5 minutes).
-		if ( $interval < 300 ) {
-			throw new \InvalidArgumentException(
-				'Recurrence interval must be at least 300 seconds (5 minutes).'
-			);
-		}
-
+	/** Apply only the requested preferences to the latest persisted schedule. */
+	private function update_locked_schedule( string $clean_id, array $current_row, array $params, int $interval ): void {
 		$preferred_run_time = null;
 		if ( array_key_exists( 'preferred_run_time', $params ) ) {
 			if ( null !== $params['preferred_run_time'] && '' !== trim( (string) $params['preferred_run_time'] ) ) {
@@ -890,9 +723,12 @@ class Scheduler {
 		}
 
 		// Calculate next_run_at if the job is not currently active/running.
-		$next_run_at = null;
-		$is_running  = 'running' === ( $current_row['status'] ?? '' );
-		if ( ! $is_running ) {
+		$next_run_at      = null;
+		$is_running       = 'running' === ( $current_row['status'] ?? '' );
+		$schedule_changed = $interval !== (int) $current_row['schedule_interval']
+			|| ( $current_row['preferred_run_time'] ?? null ) !== $preferred_run_time
+			|| ( true === $is_enabled && empty( $current_row['is_enabled'] ) );
+		if ( ! $is_running && $schedule_changed ) {
 			$next_run_at = $this->calculate_next_run( $interval, $preferred_run_time, Date::now() );
 		}
 
@@ -905,8 +741,6 @@ class Scheduler {
 			$update_retention,
 			$retention_days
 		);
-
-		return $this->get_single_job_status( $clean_id );
 	}
 
 	/**
@@ -922,33 +756,21 @@ class Scheduler {
 		$clean_id   = trim( $job_id );
 		$definition = $this->registry->get( $clean_id );
 
-		if ( null === $definition ) {
+		if ( null === $definition || $clean_id !== $definition->get_id() ) {
 			throw new \InvalidArgumentException(
 				sprintf( 'Unknown background job identifier: %s', $clean_id )
 			);
 		}
 
-		$this->sync();
-		$current_row = $this->repository->get_job( $clean_id );
-		if ( empty( $current_row ) ) {
-			throw new \InvalidArgumentException(
-				sprintf( 'Background job row not found: %s', $clean_id )
-			);
-		}
-
-		$next_run_at = null;
-		$is_running  = 'running' === ( $current_row['status'] ?? '' );
-		if ( ! $is_running ) {
-			$next_run_at = $this->calculate_next_run( $definition->get_interval_seconds(), null, Date::now() );
-		}
-
-		$this->repository->reset_job_schedule(
+		$this->repository->sync_registered_jobs( array( $definition ) );
+		$this->repository->edit_schedule(
 			$clean_id,
-			$definition->get_interval_seconds(),
-			$definition->is_enabled(),
-			$next_run_at
+			function ( array $row ) use ( $clean_id, $definition ): void {
+				$interval = $definition->get_interval_seconds();
+				$next_run = 'running' === $row['status'] ? null : $this->calculate_next_run( $interval );
+				$this->repository->reset_job_schedule( $clean_id, $interval, $definition->is_enabled(), $next_run );
+			}
 		);
-
 		return $this->get_single_job_status( $clean_id );
 	}
 }

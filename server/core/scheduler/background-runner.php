@@ -218,7 +218,7 @@ class BackgroundRunner {
 
 			foreach ( $jobs_to_run as $job_id ) {
 				try {
-					$this->scheduler->run_job( $job_id, true );
+					$this->scheduler->run_job( $job_id, false );
 				} catch ( \Throwable $e ) {
 					error_log( sprintf( 'PeakURL BackgroundRunner: targeted job [%s] failed: %s', $job_id, $e->getMessage() ) );
 				}
@@ -228,10 +228,6 @@ class BackgroundRunner {
 		// 4. Deliver pending webhook deliveries (immediate event-driven dispatch or periodic maintenance).
 		$should_process_webhooks    = $this->has_pending_webhooks;
 		$this->has_pending_webhooks = false;
-
-		if ( ! $should_process_webhooks && $process_due_scheduled_jobs ) {
-			$should_process_webhooks = true;
-		}
 
 		if ( $should_process_webhooks && null !== $this->webhooks_service ) {
 			try {

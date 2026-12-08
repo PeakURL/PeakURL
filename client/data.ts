@@ -64,7 +64,7 @@ export interface PeakURLData {
 	/** Public favicon metadata for the current install. */
 	favicon?: FaviconData | null;
 
-	/** Translation catalog consumed by `@wordpress/i18n`. */
+	/** Translation catalog consumed by the dashboard i18n module. */
 	i18n?: I18nCatalog;
 
 	/** Public CAPTCHA configuration, if enabled. */

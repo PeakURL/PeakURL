@@ -24,9 +24,9 @@ export interface InstalledLanguage {
 }
 
 /**
- * Translation entry value returned by WordPress-style locale catalogs.
+ * Translation entry value returned by dashboard locale catalogs.
  *
- * Entries may either be the traditional array form used by `@wordpress/i18n`
+ * Entries may either be the traditional array form used by gettext JSON catalogs
  * or a keyed object when plural/context variants are materialized differently.
  */
 export type LocaleMessageEntry = string[] | Record<string, string>;
@@ -50,7 +50,7 @@ export interface I18nLocaleData {
  * Translation catalog injected into `window.__PEAKURL__` or returned by the API.
  */
 export interface I18nCatalog {
-	/** Locale data consumed by `setLocaleData()`. */
+	/** Dashboard and plugin translation messages grouped by domain. */
 	locale_data?: I18nLocaleData;
 }
 

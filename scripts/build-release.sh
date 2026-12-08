@@ -86,12 +86,19 @@ verify_release_package() {
 		.version \
 		LICENSE \
 		CREDITS.txt \
+		assets/THIRD-PARTY-LICENSES.md \
+		assets/LICENSE-Tailwind-CSS.txt \
+		assets/LICENSE-Tannin-Sprintf.txt \
+		assets/LICENSE-JavaScript-MD5.txt \
+		assets/LICENSE-GPL-3.0.txt \
 		api/index.php \
 		assets/peakurl.svg \
 		assets/peakurl-wordmark.svg \
 		assets/LICENSE-PlusJakartaSans.txt \
 		assets/LICENSE-Lucide.txt \
 		assets/LICENSE-Devicons.txt \
+		assets/LICENSE-Browser-Logos.txt \
+		assets/LICENSE-Font-Awesome.txt \
 		assets/default-favicon.svg \
 		assets/default-favicon-light.svg \
 		assets/default-favicon-dark.svg \
@@ -118,6 +125,8 @@ verify_release_package() {
 		services/install/templates/setup.php \
 		services/install/templates/administrator.php \
 		utils \
+		vendor/matomo/device-detector/LICENSE \
+		vendor/phpmailer/phpmailer/LICENSE \
 		vendor/autoload.php; do
 		if [ ! -e "$RELEASE_DIR/$req" ]; then
 			printf 'Verification failure: missing required entry: %s\n' "$req" >&2
@@ -311,6 +320,11 @@ cp "$ROOT_DIR/client/assets/logo/peakurl-wordmark.svg" "$RELEASE_DIR/assets/peak
 cp "$ROOT_DIR/client/assets/logo/LICENSE-PlusJakartaSans.txt" "$RELEASE_DIR/assets/LICENSE-PlusJakartaSans.txt"
 cp "$ROOT_DIR/client/assets/logo/LICENSE-Lucide.txt" "$RELEASE_DIR/assets/LICENSE-Lucide.txt"
 cp "$ROOT_DIR/client/assets/mcp/LICENSE-Devicons.txt" "$RELEASE_DIR/assets/LICENSE-Devicons.txt"
+cp "$ROOT_DIR/client/assets/platforms/LICENSE-Browser-Logos.txt" "$RELEASE_DIR/assets/LICENSE-Browser-Logos.txt"
+cp "$ROOT_DIR/client/assets/platforms/LICENSE-Font-Awesome.txt" "$RELEASE_DIR/assets/LICENSE-Font-Awesome.txt"
+cp "$ROOT_DIR/node_modules/tailwindcss/LICENSE" "$RELEASE_DIR/assets/LICENSE-Tailwind-CSS.txt"
+copy_release_tree "$ROOT_DIR/client/assets/licenses" "$RELEASE_DIR/assets"
+cp "$ROOT_DIR/server/LICENSE-GPL-3.0.txt" "$RELEASE_DIR/assets/LICENSE-GPL-3.0.txt"
 cp "$ROOT_DIR/server/public/default-favicon.svg" "$RELEASE_DIR/assets/default-favicon.svg"
 cp "$ROOT_DIR/server/public/default-favicon-light.svg" "$RELEASE_DIR/assets/default-favicon-light.svg"
 cp "$ROOT_DIR/server/public/default-favicon-dark.svg" "$RELEASE_DIR/assets/default-favicon-dark.svg"

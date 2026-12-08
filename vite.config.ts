@@ -35,10 +35,12 @@ export default defineConfig({
 	plugins: [react({ include: /\.[jt]sx?$/ }), tailwindcss()],
 	build: {
 		outDir: "build",
+		license: { fileName: "assets/THIRD-PARTY-LICENSES.md" },
 		cssCodeSplit: false,
 		chunkSizeWarningLimit: 1500,
 		rollupOptions: {
 			output: {
+				comments: { legal: true },
 				entryFileNames: "assets/app-[hash].js",
 				chunkFileNames: "assets/chunk-[hash].js",
 				assetFileNames: (assetInfo) => {

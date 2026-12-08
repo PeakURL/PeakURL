@@ -1,3 +1,12 @@
+/*!
+ * Adapted from Sebastian Tschan's JavaScript MD5 (MIT, copyright 2011).
+ * Based on Paul Johnston's JavaScript MD5 2.2 (BSD, copyright 1999–2009).
+ * Contributors: Greg Holt, Andrew Kepert, Ydnar, Lostinet.
+ * This work is derived from the RSA Data Security, Inc. MD5 Message-Digest Algorithm.
+ * License notices: client/assets/licenses/LICENSE-JavaScript-MD5.txt in source,
+ * assets/LICENSE-JavaScript-MD5.txt in the release archive.
+ */
+
 "use strict";
 
 /**

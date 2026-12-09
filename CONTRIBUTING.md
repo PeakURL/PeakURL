@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to PeakURL!
 
-PeakURL is an open-source, self-hosted URL shortener and link management platform designed to be secure, fast, and easy to maintain. We welcome contributions of all kinds, including bug fixes, feature enhancements, documentation improvements, and quality assurance.
+PeakURL is a self-hosted URL shortener and link management platform designed to be secure, fast, and easy to maintain. We welcome contributions of all kinds, including bug fixes, feature enhancements, documentation improvements, and quality assurance.
 
 ---
 
@@ -15,6 +15,10 @@ Before getting started, please take a moment to review:
 - [Linting and Formatting Guide](docs/dev/LINTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security Policy](SECURITY.md)
+
+### Contribution rights
+
+Review the [Core license](LICENSE) and [third-party notices](CREDITS.txt). Submit material you have authority to contribute. Identify copied or adapted material, give its source and license, and preserve its notices. Flag any employer or co-author permission that applies. Maintainers will document any separate licensing permission with the relevant rightsholder.
 
 ---
 
@@ -140,6 +144,10 @@ npm run lint:php:syntax
 ```bash
 npm run build
 ```
+
+Use `npm run release:build` to verify the self-hosted package locally. The
+repository’s `.version` file sets the package version. CI checks the ZIP,
+metadata checksum, and packaged license and notices.
 
 For complete specifications regarding coding standards, ESLint configuration, and PHPCS rules, please refer to the [Linting and Formatting Guide](docs/dev/LINTING.md).
 

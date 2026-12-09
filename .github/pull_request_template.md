@@ -33,3 +33,4 @@ Please describe how you tested these changes:
 - [ ] Verified code formatting and quality (`npm run format:check`, `npm run lint`, `npm run lint:php:syntax`, and `npm run build`)
 - [ ] Updated relevant documentation if functionality, configuration, or workflows changed
 - [ ] Included only changes related to this pull request
+- [ ] Identified any third-party material, its license and attribution, and any permission needed to submit it

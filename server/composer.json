@@ -2,6 +2,7 @@
 	"name": "peakurl/server",
 	"description": "PHP application runtime for the PeakURL dashboard.",
 	"type": "project",
+	"license": "SUL-1.0",
 	"require": {
 		"php": "^8.3",
 		"ext-curl": "*",

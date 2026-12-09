@@ -15,6 +15,10 @@ on:
       handoff_recovery:
         description: Optional recovery reference for interrupted publication.
         type: string
+      retire_historical:
+        description: Historical packages are cleared for retirement under applicable source obligations.
+        type: boolean
+        default: false
 
 env:
   APPROVED_SOURCE_COMMIT: ${{ inputs.source_commit }}
@@ -111,6 +115,16 @@ jobs:
           [ "$(git -C automation rev-parse HEAD)" = "$TOOLS_SHA" ]
           python3 -B automation/scripts/archive-release.py --core core checkout
 
+      - name: Check Publication Credentials
+        if: github.actor_id == vars.PEAKURL_RELEASE_OWNER_ID && github.triggering_actor == github.actor
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          ARCHIVE_WRITE_TOKEN: ${{ secrets.PEAKURL_RELEASE_ARCHIVE_TOKEN }}
+          PEAKURL_ORG_UPDATE_TOKEN: ${{ secrets.PEAKURL_ORG_UPDATE_TOKEN }}
+          PEAKURL_CONTAINERS_TRIGGER_TOKEN: ${{ secrets.PEAKURL_CONTAINERS_TRIGGER_TOKEN }}
+          HANDOFF_RECOVERY: ${{ inputs.handoff_recovery }}
+        run: python3 -B automation/scripts/archive-release.py --core core credentials
+
       - name: Restore Package
         id: restore
         if: inputs.mode == 'publish'
@@ -166,7 +180,7 @@ jobs:
       github.triggering_actor == github.actor
     environment: release
     runs-on: ubuntu-24.04
-    timeout-minutes: 210
+    timeout-minutes: 230
     permissions:
       contents: read
     steps:
@@ -246,6 +260,19 @@ jobs:
           GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_ARCHIVE_TOKEN }}
           RELEASE_RESULT: ${{ job.status }}
         run: python3 -B automation/scripts/archive-release.py --core core outcome
+
+      - name: Retire Superseded Packages
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          RETIRE_HISTORICAL: ${{ inputs.retire_historical }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: python3 -B automation/scripts/archive-release.py --core core retire
 
       - name: Release Summary
         if: always()

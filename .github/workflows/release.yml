@@ -15,10 +15,6 @@ on:
       handoff_recovery:
         description: Optional recovery reference for interrupted publication.
         type: string
-      retire_historical:
-        description: Historical packages are cleared for retirement under applicable source obligations.
-        type: boolean
-        default: false
 
 env:
   APPROVED_SOURCE_COMMIT: ${{ inputs.source_commit }}
@@ -264,7 +260,6 @@ jobs:
       - name: Retire Superseded Packages
         env:
           GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
-          RETIRE_HISTORICAL: ${{ inputs.retire_historical }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto

@@ -2,7 +2,7 @@
 
 This guide explains how TypeScript is used in the PeakURL dashboard codebase.
 
-PeakURL is an open-source project, so the goal is not only to satisfy the compiler. The code should also stay easy for other contributors to read, review, and extend.
+Keep dashboard code easy for contributors to read, review, and extend.
 
 The main TypeScript surface in this repo is the React dashboard under `client/`. The PHP runtime in `server/` and root entrypoints follows separate standards.
 

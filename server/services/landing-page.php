@@ -78,13 +78,13 @@ if ( ! function_exists( 'get_landing_page_data' ) ) {
 
 		$page_title = sprintf(
 			/* translators: %s: site name */
-			__( '%s - Open-Source Self-Hosted URL Shortener', 'peakurl' ),
+			__( '%s - Self-Hosted URL Shortener', 'peakurl' ),
 			$site_name,
 		);
 
 		$meta_description = sprintf(
 			/* translators: %s: site name */
-			__( '%s is an open-source, self-hosted URL shortener built for speed, privacy, and control.', 'peakurl' ),
+			__( '%s is a self-hosted URL shortener built for speed, privacy, and control.', 'peakurl' ),
 			$site_name,
 		);
 

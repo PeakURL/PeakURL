@@ -57,14 +57,14 @@ export function Overview() {
 				))}
 			</ul>
 			<div className="about-license">
-				<h3>{__("MIT License")}</h3>
+				<h3>{__("Sustainable Use License v1.0")}</h3>
 				<p>
 					{__(
-						"PeakURL is released under the MIT License. You can use it for personal or commercial work, read the source, and make changes to suit your installation."
+						"PeakURL is free to self-host for personal and internal business use."
 					)}
 				</p>
 				<a
-					href="https://go.peakurl.org/license"
+					href="https://peakurl.org/licensing"
 					target="_blank"
 					rel="noopener noreferrer"
 					className="about-text-link"

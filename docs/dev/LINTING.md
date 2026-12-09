@@ -2,7 +2,7 @@
 
 This document explains the linting, formatting, git hook, and continuous integration (CI) quality workflows for PeakURL.
 
-PeakURL uses a modern, high-performance quality toolchain tailored to our open-source architecture:
+PeakURL uses a modern, high-performance quality toolchain tailored to the self-hosted app:
 
 - **Web & Dashboard UI**: Modern ESLint Flat Config (`eslint.config.js`) with TypeScript-ESLint, React Hooks, JSX A11y accessibility standards, and Prettier formatting.
 - **PHP Application Runtime**: PHP_CodeSniffer and PHPCBF using WordPress Coding Standards (WordPressCS) via `phpcs.xml`.

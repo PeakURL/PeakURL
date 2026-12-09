@@ -8,8 +8,8 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-02 23:26+0000\n"
-"POT-Creation-Date: 2026-12-02 23:21+0000\n"
+"PO-Revision-Date: 2026-12-08 22:19+0000\n"
+"POT-Creation-Date: 2026-12-08 22:19+0000\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: PeakURL 1.9.2\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
@@ -3673,12 +3673,12 @@ msgid "Go to homepage"
 msgstr "Siirry etusivulle"
 
 #: server/services/landing-page.php:81
-msgid "%s - Open-Source Self-Hosted URL Shortener"
-msgstr "%s - Avointa lähdekoodia oleva itse isännöity URL-lyhennin"
+msgid "%s - Self-Hosted URL Shortener"
+msgstr "%s – Itse ylläpidettävä URL-lyhentäjä"
 
 #: server/services/landing-page.php:87
-msgid "%s is an open-source, self-hosted URL shortener built for speed, privacy, and control."
-msgstr "%s on avoimen lähdekoodin itse isännöity URL-lyhennin, joka on rakennettu nopeutta, yksityisyyttä ja hallintaa varten."
+msgid "%s is a self-hosted URL shortener built for speed, privacy, and control."
+msgstr "%s on itse ylläpidettävä URL-lyhentäjä, joka on suunniteltu nopeutta, yksityisyyttä ja hallintaa varten."
 
 #: server/services/landing-page.php:93
 msgid "Welcome to your self-hosted %s installation. The platform is running securely and is ready to manage your links, analytics, and integrations."
@@ -10805,12 +10805,12 @@ msgid "PeakURL brings short links and click analytics into one dashboard. Instal
 msgstr "PeakURL yhdistää lyhytlinkit ja klikkausanalytiikan yhteen hallintapaneeliin. Asenna se omalle palvelimellesi ja säilytä jakamiesi osoitteiden ja tietojen täysi hallinta."
 
 #: client/pages/dashboard/about/Overview.tsx:60
-msgid "MIT License"
-msgstr "MIT-lisenssi"
+msgid "Sustainable Use License v1.0"
+msgstr "Kestävän käytön lisenssi v1.0"
 
 #: client/pages/dashboard/about/Overview.tsx:62
-msgid "PeakURL is released under the MIT License. You can use it for personal or commercial work, read the source, and make changes to suit your installation."
-msgstr "PeakURL on julkaistu MIT-lisenssillä. Voit käyttää sitä henkilökohtaisiin tai kaupallisiin tarkoituksiin, tutkia lähdekoodia ja muokata sitä tarpeidesi mukaan."
+msgid "PeakURL is free to self-host for personal and internal business use."
+msgstr "Voit ylläpitää PeakURLia omalla palvelimellasi maksutta henkilökohtaiseen ja yrityksen sisäiseen käyttöön."
 
 #: client/pages/dashboard/about/Overview.tsx:72
 msgid "Read the license"

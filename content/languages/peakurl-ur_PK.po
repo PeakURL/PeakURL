@@ -8,8 +8,8 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-02 23:26+0000\n"
-"POT-Creation-Date: 2026-12-02 23:21+0000\n"
+"PO-Revision-Date: 2026-12-08 22:19+0000\n"
+"POT-Creation-Date: 2026-12-08 22:19+0000\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: PeakURL 1.9.2\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
@@ -3673,12 +3673,12 @@ msgid "Go to homepage"
 msgstr "ہوم پیج پر جائیں"
 
 #: server/services/landing-page.php:81
-msgid "%s - Open-Source Self-Hosted URL Shortener"
-msgstr "%s - اوپن سورس سیلف ہوسٹڈ یو آر ایل شارٹنر"
+msgid "%s - Self-Hosted URL Shortener"
+msgstr "%s — اپنے سرور پر چلنے والا URL مختصر کنندہ"
 
 #: server/services/landing-page.php:87
-msgid "%s is an open-source, self-hosted URL shortener built for speed, privacy, and control."
-msgstr "%s ایک اوپن سورس، سیلف ہوسٹڈ URL شارٹنر ہے جو رفتار، پرائیویسی اور مکمل کنٹرول کے لیے تیار کیا گیا ہے۔"
+msgid "%s is a self-hosted URL shortener built for speed, privacy, and control."
+msgstr "%s ایک URL مختصر کنندہ ہے جو آپ کے سرور پر چلتا ہے اور رفتار، رازداری اور کنٹرول کے لیے بنایا گیا ہے۔"
 
 #: server/services/landing-page.php:93
 msgid "Welcome to your self-hosted %s installation. The platform is running securely and is ready to manage your links, analytics, and integrations."
@@ -10805,12 +10805,12 @@ msgid "PeakURL brings short links and click analytics into one dashboard. Instal
 msgstr "PeakURL مختصر لنکس اور کلک اینالیٹکس کو ایک ڈیش بورڈ میں لاتا ہے۔ اسے اپنی ہوسٹنگ پر انسٹال کریں اور اپنے شیئر کردہ پتے اور ان کے پیچھے موجود ڈیٹا پر مکمل کنٹرول رکھیں۔"
 
 #: client/pages/dashboard/about/Overview.tsx:60
-msgid "MIT License"
-msgstr "MIT لائسنس"
+msgid "Sustainable Use License v1.0"
+msgstr "پائیدار استعمال کا لائسنس v1.0"
 
 #: client/pages/dashboard/about/Overview.tsx:62
-msgid "PeakURL is released under the MIT License. You can use it for personal or commercial work, read the source, and make changes to suit your installation."
-msgstr "PeakURL کو MIT لائسنس کے تحت جاری کیا گیا ہے۔ آپ اسے ذاتی یا تجارتی کام کے لیے استعمال کر سکتے ہیں، سورس کوڈ پڑھ سکتے ہیں اور اپنی تنصیب کے مطابق تبدیلیاں کر سکتے ہیں۔"
+msgid "PeakURL is free to self-host for personal and internal business use."
+msgstr "آپ ذاتی اور اندرونی کاروباری استعمال کے لیے PeakURL کو اپنے سرور پر مفت چلا سکتے ہیں۔"
 
 #: client/pages/dashboard/about/Overview.tsx:72
 msgid "Read the license"

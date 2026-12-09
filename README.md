@@ -38,7 +38,7 @@ _Dashboard preview with illustrative demo data._
 
 | Feature                      | PeakURL (Self-Hosted)                                                               | Commercial SaaS (Bitly, Dub, Rebrandly)                             | Legacy PHP Scripts (YOURLS)           |
 | :--------------------------- | :---------------------------------------------------------------------------------- | :------------------------------------------------------------------ | :------------------------------------ |
-| **Pricing & Limits**         | **Free for personal and internal business use (unlimited clicks and links)**                              | High monthly subscriptions, paywalled custom domains & click limits | Free                                  |
+| **Pricing & Limits**         | **Free for personal and internal business use (unlimited clicks and links)**        | High monthly subscriptions, paywalled custom domains & click limits | Free                                  |
 | **Data Privacy & Ownership** | **100% Private (Your server, database, and telemetry)**                             | Third-party tracking, vendor lock-in, external compliance risks     | Self-hosted                           |
 | **Redirection Latency**      | **Sub-millisecond (< 0.1ms)** with Redis & APCu in-memory caching                   | Cloud network latency & shared edge queues                          | Relational DB query on every click    |
 | **Data Safeguards & Trash**  | **Built-in Trash retention (7–90d) & 1-click audit restoration**                    | Varies / permanent drops on lower tiers                             | Immediate permanent deletion          |

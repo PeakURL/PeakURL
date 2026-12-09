@@ -1,0 +1,263 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify or publish the release.
+        type: choice
+        options: [verify, publish]
+        default: verify
+      source_commit:
+        description: Full SHA of the approved source commit.
+        type: string
+        required: true
+      handoff_recovery:
+        description: Optional recovery reference for interrupted publication.
+        type: string
+
+env:
+  APPROVED_SOURCE_COMMIT: ${{ inputs.source_commit }}
+  GH_PROMPT_DISABLED: "1"
+  GIT_TERMINAL_PROMPT: "0"
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: Validate Release
+    if: github.repository == 'PeakURL/PeakURL' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      tooling: ${{ steps.gate.outputs.tooling }}
+    steps:
+      - name: Validate Release Configuration
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+          OWNER_ID: ${{ vars.PEAKURL_RELEASE_OWNER_ID }}
+          ACTOR_ID: ${{ github.actor_id }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          TOOLS_SHA: ${{ vars.PEAKURL_RELEASE_TOOLS_SHA }}
+          HANDOFF_RECOVERY: ${{ inputs.handoff_recovery }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$MODE" == publish && ( -z "$OWNER_ID" || "$ACTOR_ID" != "$OWNER_ID" || "$TRIGGERING_ACTOR" != "$ACTOR" ) ]]; then
+            echo "::error::Publication requires the configured release owner to dispatch or rerun it."
+            exit 1
+          fi
+          if [[ ! "$TOOLS_SHA" =~ ^[0-9a-f]{40}$ || ! "$APPROVED_SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Set the approved tooling pin and supply a full Core commit SHA."
+            exit 1
+          fi
+          if [[ -n "$HANDOFF_RECOVERY" && ! "$HANDOFF_RECOVERY" =~ ^(website|containers):(retry|[1-9][0-9]*)$ ]]; then
+            echo "::error::Invalid recovery reference. See the release runbook."
+            exit 1
+          fi
+          environment="repos/PeakURL/PeakURL/environments/release"
+          if ! gh api "$environment" 2>/dev/null | jq -e '
+            .can_admins_bypass == false and
+            .deployment_branch_policy == {protected_branches: false, custom_branch_policies: true}
+          ' >/dev/null || ! gh api "$environment/deployment-branch-policies?per_page=100" 2>/dev/null | jq -e '
+            .total_count == 1 and [.branch_policies[] | [.type, .name]] == [["branch", "main"]]
+          ' >/dev/null; then
+            echo "::error::The release environment must allow only main, exclude tags, and disable administrator bypass."
+            exit 1
+          fi
+          echo "tooling=$TOOLS_SHA" >> "$GITHUB_OUTPUT"
+
+  prepare:
+    name: Prepare Release
+    needs: authorize
+    if: >-
+      github.repository == 'PeakURL/PeakURL' && github.ref == 'refs/heads/main' &&
+      (inputs.mode == 'verify' || (github.actor_id == vars.PEAKURL_RELEASE_OWNER_ID &&
+       github.triggering_actor == github.actor))
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    outputs:
+      checksum: ${{ steps.archive.outputs.checksum }}
+      version: ${{ steps.archive.outputs.version }}
+    steps:
+      - name: Initialize Release Tools
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: PeakURL/releases
+          ref: ${{ needs.authorize.outputs.tooling }}
+          token: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          path: automation
+          persist-credentials: false
+          show-progress: false
+
+      - name: Validate Source
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          TOOLS_SHA: ${{ needs.authorize.outputs.tooling }}
+        run: |
+          set -euo pipefail
+          [ "$(git -C automation rev-parse HEAD)" = "$TOOLS_SHA" ]
+          python3 -B automation/scripts/archive-release.py --core core checkout
+
+      - name: Restore Package
+        id: restore
+        if: inputs.mode == 'publish'
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_ARCHIVE_TOKEN }}
+        run: python3 -B automation/scripts/archive-release.py --core core restore
+
+      - name: Run Release Checks
+        if: inputs.mode == 'verify'
+        run: |
+          if ! python3 -B -m unittest discover -s automation/tests/release-tools >/dev/null 2>&1; then
+            echo "::error::Release checks failed."
+            exit 1
+          fi
+
+      - name: Build Release Package
+        if: steps.restore.outputs.restored != 'true'
+        run: python3 -B automation/scripts/archive-release.py --core core build
+
+      - name: Verify Package Integrity
+        id: verify
+        if: inputs.mode == 'verify'
+        run: python3 -B automation/scripts/archive-release.py --core core verify
+
+      - name: Finalize Package
+        id: archive
+        if: inputs.mode == 'publish'
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_ARCHIVE_TOKEN }}
+          ARCHIVE_READ_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+        run: python3 -B automation/scripts/archive-release.py --core core archive
+
+      - name: Release Summary
+        if: inputs.mode == 'verify'
+        env:
+          VERSION: ${{ steps.verify.outputs.version }}
+          CHECKSUM: ${{ steps.verify.outputs.checksum }}
+        run: |
+          {
+            echo "## Release Summary"
+            echo "- Version: $VERSION"
+            echo "- Source commit: $APPROVED_SOURCE_COMMIT"
+            echo "- SHA-256: $CHECKSUM"
+            echo "- Verification: success"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Publish Release
+    needs: [authorize, prepare]
+    if: >-
+      github.repository == 'PeakURL/PeakURL' && github.ref == 'refs/heads/main' &&
+      inputs.mode == 'publish' && github.actor_id == vars.PEAKURL_RELEASE_OWNER_ID &&
+      github.triggering_actor == github.actor
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    permissions:
+      contents: read
+    steps:
+      - name: Initialize Release Tools
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: PeakURL/releases
+          ref: ${{ needs.authorize.outputs.tooling }}
+          token: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          path: automation
+          persist-credentials: false
+          show-progress: false
+
+      - name: Validate Source
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          TOOLS_SHA: ${{ needs.authorize.outputs.tooling }}
+        run: |
+          set -euo pipefail
+          [ "$(git -C automation rev-parse HEAD)" = "$TOOLS_SHA" ]
+          python3 -B automation/scripts/archive-release.py --core core checkout
+
+      - name: Retrieve Verified Package
+        id: transfer
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          EXPECTED_CHECKSUM: ${{ needs.prepare.outputs.checksum }}
+        run: python3 -B automation/scripts/archive-release.py --core core transfer
+
+      - name: Validate Publishing Configuration
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_READ_TOKEN }}
+          PEAKURL_ORG_UPDATE_TOKEN: ${{ secrets.PEAKURL_ORG_UPDATE_TOKEN }}
+          PEAKURL_CONTAINERS_TRIGGER_TOKEN: ${{ secrets.PEAKURL_CONTAINERS_TRIGGER_TOKEN }}
+          HANDOFF_RECOVERY: ${{ inputs.handoff_recovery }}
+        run: python3 -B automation/scripts/archive-release.py --core core preflight
+
+      - name: Publish Versioned Package
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: python3 -B automation/scripts/archive-release.py --core core stage
+
+      - name: Update Release Metadata
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_ARCHIVE_TOKEN }}
+          PEAKURL_ORG_UPDATE_TOKEN: ${{ secrets.PEAKURL_ORG_UPDATE_TOKEN }}
+          HANDOFF_RECOVERY: ${{ inputs.handoff_recovery }}
+        run: python3 -B automation/scripts/archive-release.py --core core handoff website
+
+      - name: Publish Latest Package
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: python3 -B automation/scripts/archive-release.py --core core promote
+
+      - name: Publish Container Images
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_ARCHIVE_TOKEN }}
+          PEAKURL_CONTAINERS_TRIGGER_TOKEN: ${{ secrets.PEAKURL_CONTAINERS_TRIGGER_TOKEN }}
+          HANDOFF_RECOVERY: ${{ inputs.handoff_recovery }}
+        run: python3 -B automation/scripts/archive-release.py --core core handoff containers
+
+      - name: Record Release Status
+        if: always() && steps.transfer.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.PEAKURL_RELEASE_ARCHIVE_TOKEN }}
+          RELEASE_RESULT: ${{ job.status }}
+        run: python3 -B automation/scripts/archive-release.py --core core outcome
+
+      - name: Release Summary
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          CHECKSUM: ${{ needs.prepare.outputs.checksum }}
+        run: |
+          {
+            echo "## Release Summary"
+            echo "- Version: $VERSION"
+            echo "- Source commit: $APPROVED_SOURCE_COMMIT"
+            echo "- SHA-256: $CHECKSUM"
+            echo "- Publication: $RESULT"
+          } >> "$GITHUB_STEP_SUMMARY"

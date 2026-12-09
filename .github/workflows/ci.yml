@@ -9,8 +9,6 @@ on:
       - ".github/FUNDING.yml"
       - ".github/ISSUE_TEMPLATE/**"
       - ".github/pull_request_template.md"
-      - "LICENSE"
-      - "CREDITS.txt"
       - ".gitignore"
       - ".editorconfig"
   pull_request:
@@ -75,11 +73,20 @@ jobs:
               - 'tests/unit/**'
               - '.github/workflows/ci.yml'
             release:
+              - 'client/**'
+              - 'server/**'
+              - 'content/**'
+              - '*.php'
+              - '.htaccess'
+              - 'readme.html'
+              - 'LICENSE'
+              - 'CREDITS.txt'
               - 'scripts/build-release.sh'
               - '.version'
               - 'package.json'
-              - 'server/composer.json'
-              - '.github/workflows/release-r2.yml'
+              - 'package-lock.json'
+              - 'vite.config.ts'
+              - '.github/workflows/ci.yml'
             any_code:
               - 'server/**'
               - 'client/**'
@@ -229,6 +236,21 @@ jobs:
 
       - name: Build release package
         run: npm run release:build
+
+      - name: Verify package integrity, version and notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(cat .version)"
+          archive="release/peakurl-$version.zip"
+          checksum="$(sha256sum "$archive" | cut -d ' ' -f 1)"
+          jq -e --arg version "$version" --arg name "$(basename "$archive")" --arg checksum "$checksum" \
+            '.version == $version and .archiveName == $name and .archiveChecksumSha256 == $checksum' \
+            release/release-metadata.json
+          unzip -tq "$archive"
+          for entry in .version LICENSE CREDITS.txt; do
+            unzip -p "$archive" "$entry" | cmp "$entry" -
+          done
 
   quality-gate:
     name: Quality Gate Summary

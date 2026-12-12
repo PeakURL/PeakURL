@@ -4,9 +4,11 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex,nofollow" />
-		<meta name="generator" content="PeakURL 1.9.4" />
+		<meta name="generator" content="PeakURL 1.9.5" />
 		<link rel="stylesheet" href="server/services/brand-tokens.css" />
-		<title>PeakURL — Self-Hosted Link Management &amp; MCP Server</title>
+		<title>
+			PeakURL Community Edition — Link Management &amp; MCP Server
+		</title>
 		<style>
 			:root {
 				--bg: var(--background);
@@ -313,13 +315,13 @@
 								height="20"
 							/>
 						</h1>
-						<span class="version-badge">v1.9.4</span>
+						<span class="version-badge">v1.9.5</span>
 					</div>
 				</div>
 				<p class="lead">
-					PeakURL is a self-hosted short link management and analytics
-					platform with native Model Context Protocol (MCP) server
-					integration.
+					PeakURL Community Edition is a self-hosted short link
+					management and analytics platform with native Model Context
+					Protocol (MCP) server integration.
 				</p>
 				<div class="meta-row">
 					<div class="meta-item">
@@ -605,9 +607,24 @@
 						>Compare Community Edition features</a
 					>.
 				</p>
+				<h3>Application updates</h3>
+				<p>
+					Writable production packages install eligible updates
+					automatically by default. To install updates manually, add
+					<code>define( 'PEAKURL_AUTO_UPDATE', false );</code> to
+					<code>config.php</code>. Manual updates remain available in
+					<strong>Settings → Updates</strong>. Update Docker
+					deployments with a new image.
+				</p>
+				<p>
+					PeakURL checks for updates every 12 hours and validates
+					registration every 24 hours. These system jobs run through
+					<code>php bin/cron.php</code> or after a response on
+					supported servers.
+				</p>
 				<h3>License and Credits</h3>
 				<p>
-					PeakURL Core is licensed under the
+					PeakURL Community Edition is licensed under the
 					<a href="LICENSE">Sustainable Use License v1.0</a> and free
 					to self-host for personal and internal business use.
 					Third-party components and bundled libraries are

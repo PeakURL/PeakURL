@@ -18,7 +18,7 @@ Before getting started, please take a moment to review:
 
 ### Contribution rights
 
-Review the [Core license](LICENSE) and [third-party notices](CREDITS.txt). Submit material you have authority to contribute. Identify copied or adapted material, give its source and license, and preserve its notices. Flag any employer or co-author permission that applies. Maintainers will document any separate licensing permission with the relevant rightsholder.
+Review the [Community Edition license](LICENSE) and [third-party notices](CREDITS.txt). Submit material you have authority to contribute. Identify copied or adapted material, give its source and license, and preserve its notices. Flag any employer or co-author permission that applies. Maintainers will document any separate licensing permission with the relevant rightsholder.
 
 ---
 

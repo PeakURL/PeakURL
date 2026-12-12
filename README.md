@@ -1,4 +1,4 @@
-# PeakURL
+# PeakURL Community Edition
 
 [![CI Quality Gate](https://github.com/PeakURL/PeakURL/actions/workflows/ci.yml/badge.svg)](https://github.com/PeakURL/PeakURL/actions/workflows/ci.yml)
 [![Containers](https://github.com/PeakURL/containers/actions/workflows/publish-image.yml/badge.svg)](https://github.com/PeakURL/containers/actions/workflows/publish-image.yml)
@@ -9,7 +9,7 @@
 [![Chrome](https://img.shields.io/chrome-web-store/users/bjnaehckdlmehelmlgikjbojbdcanimg?label=Chrome&logo=googlechrome&color=4285F4&labelColor=2f3136&style=flat)](https://chromewebstore.google.com/detail/peakurl/bjnaehckdlmehelmlgikjbojbdcanimg)
 [![Firefox](https://img.shields.io/amo/dw/peakurl?label=Firefox&logo=firefoxbrowser&color=FF7139&labelColor=2f3136&style=flat)](https://addons.mozilla.org/en-US/firefox/addon/peakurl/)
 
-**PeakURL** is a self-hosted URL shortener and link management platform for businesses, teams, and developers. Run it on your own domain and keep control of your branded links and click analytics.
+**PeakURL Community Edition** is a self-hosted URL shortener and link management platform for businesses, teams, and developers. Run it on your own domain and keep control of your branded links and click analytics.
 
 Built with a React dashboard, high-throughput in-memory caching (Redis and APCu), and a PHP 8.3 runtime, PeakURL serves as a fast, private, self-hosted alternative to Bitly, Dub, and YOURLS.
 
@@ -42,7 +42,7 @@ _Dashboard preview with illustrative demo data._
 | **Data Privacy & Ownership** | **100% Private (Your server, database, and telemetry)**                             | Third-party tracking, vendor lock-in, external compliance risks     | Self-hosted                           |
 | **Redirection Latency**      | **Sub-millisecond (< 0.1ms)** with Redis & APCu in-memory caching                   | Cloud network latency & shared edge queues                          | Relational DB query on every click    |
 | **Data Safeguards & Trash**  | **Built-in Trash retention (7–90d) & 1-click audit restoration**                    | Varies / permanent drops on lower tiers                             | Immediate permanent deletion          |
-| **Maintenance & Updates**    | **1-Click in-app updates with automated DB schema migrations**                      | Managed cloud infrastructure                                        | Manual FTP file uploads & SQL scripts |
+| **Maintenance & Updates**    | **Automatic and manual application updates**                                        | Managed cloud infrastructure                                        | Manual FTP file uploads & SQL scripts |
 | **Activity & Audit Logging** | **Searchable chronological audit trail with exact user attribution**                | Enterprise tiers only                                               | None                                  |
 | **Bot & Abuse Prevention**   | **Cloudflare Turnstile & Google reCAPTCHA v3 built-in**                             | Included only in higher tiers                                       | Requires third-party plugins          |
 | **Official Ecosystem**       | **CLI, WordPress Plugin, Chrome & Firefox Extensions, Docker**                      | Varies by provider / closed API limits                              | Community plugins only                |
@@ -360,11 +360,11 @@ Explore our in-depth engineering breakdowns, deployment walkthroughs, and operat
 | **[How to Use PeakURL for WordPress: Complete Setup and URL Shortening Guide](https://go.peakurl.org/p1800)**    | CMS Integration       | Step-by-step walkthrough on integrating the official WordPress plugin to automatically shorten URLs for published posts and pages on your branded domain.              |
 | **[PeakURL Is Now Available in 26 Languages](https://go.peakurl.org/p1855)**                                     | Internationalization  | Overview of PeakURL's localization infrastructure, supporting 26 native languages, bidirectional (LTR/RTL) rendering, and community translation workflows.             |
 
-## Core licensing
+## Community Edition licensing
 
-PeakURL Core is licensed under the [Sustainable Use License v1.0](LICENSE). Self-host for personal or internal business use with unlimited links and clicks and no recurring software subscription fees. You can customize your installation and share ordinary public short links, including for your own marketing. For commercial licensing, including offering PeakURL itself to customers as a service, [contact PeakURL](https://peakurl.org/contact).
+PeakURL Community Edition is licensed under the [Sustainable Use License v1.0](LICENSE). Self-host for personal or internal business use with unlimited links and clicks and no recurring software subscription fees. You can customize your installation and share ordinary public short links, including for your own marketing. For commercial licensing, including offering PeakURL itself to customers as a service, [contact PeakURL](https://peakurl.org/contact).
 
-Keep the applicable copyright and license notices. Include a prominent modification notice when you distribute a modified copy. See the [Core licensing guide](https://peakurl.org/licensing) for usage and contributions.
+Keep the applicable copyright and license notices. Include a prominent modification notice when you distribute a modified copy. See the [Community Edition licensing guide](https://peakurl.org/licensing) for usage and contributions.
 
 See the [credits](CREDITS.txt) for contributor and third-party notices. Official integrations have their own licenses.
 

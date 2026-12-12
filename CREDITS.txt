@@ -1,9 +1,9 @@
-PeakURL
+PeakURL Community Edition
 Credits and Third-Party Notices
 
 PeakURL
 - Copyright (c) 2026 PeakURL and Abd Ur Rehman
-- Core license: Sustainable Use License v1.0. See LICENSE.
+- Software license: Sustainable Use License v1.0. See LICENSE.
 
 Third-party components and identified contributions are covered by the
 applicable notices below. The self-hosted package includes an inventory and

@@ -1,0 +1,215 @@
+@layer components {
+	.settings-security {
+		@apply grid min-w-0 items-start gap-5;
+	}
+
+	.settings-security > .settings-section {
+		container: settings-content / inline-size;
+	}
+
+	@container settings-content (min-width: 56rem) {
+		.settings-security {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+		}
+
+		.settings-security > .settings-section:nth-child(1) {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		.settings-security > .settings-section:nth-child(2) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+
+		.settings-security > .settings-section:nth-child(3) {
+			grid-column: 1;
+			grid-row: 2;
+		}
+	}
+
+	.settings-password-fields > .form-field:first-child {
+		@apply col-span-full;
+	}
+
+	.settings-security-two-factor-header,
+	.settings-security-sessions-header {
+		@apply flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between;
+	}
+
+	.settings-security-two-factor-actions,
+	.settings-security-session-actions {
+		@apply flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-center gap-2;
+	}
+
+	.settings-security-two-factor-actions > *,
+	.settings-security-session-actions > * {
+		@apply w-full sm:w-auto;
+	}
+
+	.settings-security-two-factor-status {
+		@apply flex flex-col items-start gap-4 rounded-lg border p-4 sm:flex-row sm:items-center sm:gap-3;
+	}
+
+	.settings-security-two-factor-status > button {
+		@apply w-full justify-center sm:w-auto;
+	}
+
+	.settings-security-two-factor-status-active {
+		@apply border-emerald-200 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10;
+	}
+
+	.settings-security-two-factor-status-inactive {
+		@apply border-stroke bg-surface-alt/60;
+	}
+
+	.settings-security-two-factor-status-icon-panel {
+		@apply shrink-0 rounded-md bg-surface p-2;
+	}
+
+	.settings-security-two-factor-status-icon-active {
+		@apply text-emerald-600 dark:text-emerald-400;
+	}
+
+	.settings-security-two-factor-status-icon-inactive {
+		@apply text-text-muted;
+	}
+
+	.settings-security-two-factor-status-content {
+		text-align: start;
+		@apply flex-1;
+	}
+
+	.settings-security-two-factor-status-title,
+	.settings-security-two-factor-setup-title,
+	.settings-security-backup-codes-title,
+	.settings-security-session-title {
+		@apply text-sm font-medium text-heading;
+	}
+
+	.settings-security-two-factor-status-text,
+	.settings-security-two-factor-setup-description,
+	.settings-security-backup-codes-description {
+		@apply mt-1 text-xs text-text-muted;
+	}
+
+	.settings-security-two-factor-setup {
+		@apply grid min-w-0 gap-4 border-t border-stroke pt-4;
+	}
+
+	.settings-security-two-factor-setup-grid {
+		@apply grid min-w-0 grid-cols-1 items-start gap-5;
+	}
+
+	@container settings-content (min-width: 34rem) {
+		.settings-security-two-factor-setup-grid {
+			grid-template-columns: 12rem minmax(0, 1fr);
+		}
+	}
+
+	.settings-security-two-factor-qr {
+		@apply flex justify-center;
+	}
+
+	.settings-security-two-factor-qr-image {
+		@apply aspect-square h-auto w-48 max-w-full rounded-lg border border-stroke bg-white;
+	}
+
+	.settings-security-two-factor-qr-fallback {
+		@apply flex aspect-square w-48 max-w-full items-center justify-center rounded-lg border border-dashed border-stroke bg-surface-alt p-4 text-center text-xs text-text-muted;
+	}
+
+	.settings-security-two-factor-secret-stack {
+		@apply min-w-0 space-y-3;
+	}
+
+	.settings-security-two-factor-secret-label {
+		@apply mb-1.5 text-sm font-medium text-heading;
+	}
+
+	.settings-security-two-factor-secret-value-text {
+		@apply text-xs text-text-muted;
+	}
+
+	.settings-security-two-factor-verify-actions {
+		@apply flex flex-wrap gap-2;
+	}
+
+	.settings-security-backup-codes {
+		@apply rounded-lg border border-dashed border-stroke p-4;
+	}
+
+	.settings-security-backup-codes-header {
+		@apply flex flex-wrap items-start justify-between gap-3;
+	}
+
+	.settings-security-backup-codes-grid {
+		@apply mt-3 grid grid-cols-2 gap-2 md:grid-cols-3;
+	}
+
+	.settings-security-backup-code {
+		@apply rounded-md border border-stroke bg-surface-alt break-all px-3 py-2 font-mono text-sm text-heading;
+	}
+
+	.settings-security-sessions-list {
+		@apply space-y-0;
+	}
+
+	.settings-security-sessions-empty {
+		@apply rounded-lg border border-dashed border-stroke p-3 text-sm text-text-muted;
+	}
+
+	.settings-security-session-row {
+		@apply flex flex-col items-start justify-between gap-4 border-b border-stroke py-4 last:border-b-0 sm:flex-row sm:items-center;
+	}
+
+	.settings-security-session-row-ended {
+		@apply opacity-70;
+	}
+
+	.settings-security-session-meta {
+		@apply flex min-w-0 w-full sm:w-auto items-center gap-3;
+	}
+
+	.settings-security-session-icon-panel {
+		@apply flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-surface-alt;
+	}
+
+	.settings-security-session-icon {
+		@apply text-text-muted;
+	}
+
+	.settings-security-session-copy {
+		@apply min-w-0 flex-1 wrap-break-word;
+		text-align: start;
+	}
+
+	.settings-security-session-details {
+		@apply mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-text-muted;
+	}
+
+	.settings-security-session-detail {
+		@apply inline-flex min-w-0 max-w-full items-center gap-1;
+	}
+
+	.settings-security-session-detail-location {
+		@apply gap-2 font-semibold text-heading;
+	}
+
+	.settings-security-session-detail-flag {
+		@apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-stroke bg-surface-alt text-xl leading-none;
+	}
+
+	.settings-security-session-actions {
+		@apply shrink-0 self-end sm:self-auto;
+	}
+
+	.settings-security-session-badge-current {
+		@apply rounded bg-emerald-500/10 px-2 py-1 text-xs text-emerald-700 dark:text-emerald-300;
+	}
+
+	.settings-security-session-badge-ended {
+		@apply rounded bg-surface-alt px-2 py-1 text-xs text-text-muted;
+	}
+}

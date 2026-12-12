@@ -1,0 +1,29 @@
+@layer components {
+	.links-best-day {
+		@apply rounded-lg border border-stroke bg-surface-alt p-4;
+	}
+
+	.links-best-day-title {
+		@apply mb-3 text-base font-semibold text-heading;
+	}
+
+	.links-best-day-copy {
+		@apply mb-2 text-sm text-heading;
+	}
+
+	.links-best-day-value {
+		@apply font-semibold;
+	}
+
+	.links-best-day-unique {
+		@apply text-text-muted;
+	}
+
+	.links-best-day-toggle {
+		@apply inline-flex items-center gap-1 text-accent hover:underline;
+	}
+
+	.links-best-day-empty {
+		@apply text-sm text-text-muted;
+	}
+}

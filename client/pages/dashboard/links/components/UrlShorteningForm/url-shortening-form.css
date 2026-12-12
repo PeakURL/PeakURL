@@ -1,0 +1,18 @@
+@layer components {
+	.links-form {
+		@apply rounded-lg border border-stroke bg-surface p-4 sm:p-5;
+		container: links-form / inline-size;
+	}
+
+	.links-form-element {
+		@apply space-y-4;
+	}
+
+	.links-form-advanced-toggle {
+		@apply inline-flex min-h-8 items-center gap-2 rounded text-sm font-medium text-accent hover:text-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+	}
+
+	.links-form-advanced-toggle-icon {
+		@apply h-4 w-4;
+	}
+}

@@ -1,0 +1,159 @@
+@layer components {
+	.integrations-tab,
+	.settings-api,
+	.settings-email,
+	.settings-location,
+	.settings-performance,
+	.settings-updates {
+		@apply space-y-5;
+	}
+
+	.settings-form {
+		@apply flex flex-col gap-5;
+	}
+
+	.settings-section {
+		@apply flex min-w-0 flex-col gap-4 rounded-lg border border-stroke bg-surface p-4 sm:p-5;
+	}
+
+	.settings-documentation-link {
+		@apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-stroke bg-surface px-3 text-xs font-medium text-accent transition-colors hover:bg-selected focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+	}
+
+	.settings-section-header {
+		@apply flex min-w-0 flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between;
+	}
+
+	.settings-section-tools {
+		@apply flex flex-wrap items-center gap-3;
+	}
+	.settings-section-copy {
+		@apply min-w-0 flex-1 space-y-1.5 text-start;
+	}
+
+	.settings-section-header:not(.settings-section-heading) {
+		@apply sm:items-center;
+	}
+
+	.settings-section-header > .settings-section-copy {
+		min-width: min(100%, 18rem);
+	}
+
+	.settings-section-header > .settings-section-title {
+		@apply w-auto flex-1;
+	}
+
+	.settings-section-title-row {
+		@apply flex flex-wrap items-center gap-2;
+	}
+
+	.settings-section-title-row > .settings-section-title {
+		@apply w-auto;
+	}
+
+	.settings-intro {
+		@apply flex min-w-0 items-start gap-3;
+	}
+
+	.settings-section-title {
+		@apply flex w-full min-w-0 items-center gap-2 text-base font-semibold leading-6 text-heading;
+	}
+
+	.settings-section-heading
+		.settings-section-title
+		+ .settings-group-description {
+		@apply mt-1.5;
+	}
+
+	.settings-group-description {
+		@apply text-sm leading-6 text-text-muted max-w-2xl;
+	}
+
+	.settings-grid {
+		@apply grid grid-cols-1 gap-4;
+	}
+
+	@container settings-content (min-width: 30rem) {
+		.settings-grid {
+			@apply grid-cols-2;
+		}
+	}
+
+	.settings-section-label {
+		@apply block text-sm font-semibold text-heading;
+	}
+
+	.settings-general-actions,
+	.settings-api-modal-actions,
+	.settings-email-actions,
+	.settings-location-actions,
+	.settings-security-password-actions {
+		@apply flex flex-wrap gap-3 border-t border-stroke pt-4;
+	}
+
+	.settings-general-actions-start,
+	.settings-api-modal-actions-start,
+	.settings-email-actions-start,
+	.settings-security-password-actions-start {
+		@apply justify-start;
+	}
+
+	.settings-general-actions-end,
+	.settings-api-modal-actions-end,
+	.settings-email-actions-end,
+	.settings-security-password-actions-end {
+		@apply justify-end;
+	}
+
+	.settings-stat-grid {
+		@apply grid gap-4 rounded-lg border border-stroke/70 bg-surface-alt/60 p-4;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	}
+
+	.settings-statistic {
+		text-align: start;
+		@apply min-w-0;
+	}
+
+	.settings-stat-label {
+		@apply text-xs font-medium text-text-muted;
+	}
+
+	.settings-stat-value {
+		@apply mt-2 text-lg font-semibold text-heading;
+	}
+
+	.settings-updates-divider {
+		@apply mt-5 space-y-3 border-t border-stroke pt-5;
+	}
+	.settings-notice {
+		@apply rounded-lg border-s-2 p-4;
+	}
+	.settings-notice-layout {
+		@apply flex items-start gap-3;
+	}
+	.settings-notice-icon {
+		@apply mt-0.5 shrink-0;
+	}
+	.settings-notice-content {
+		@apply min-w-0 space-y-1 text-start;
+	}
+	.settings-notice-title {
+		@apply text-sm font-semibold;
+	}
+	.settings-notice-text {
+		@apply text-xs leading-5 opacity-80;
+	}
+	.settings-notice-success {
+		@apply border-emerald-500/50 bg-emerald-50/60 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200;
+	}
+	.settings-notice-info {
+		@apply border-blue-500/40 bg-blue-50/60 text-blue-900 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-200;
+	}
+	.settings-notice-error {
+		@apply border-red-500/50 bg-red-50/60 text-red-900 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-200;
+	}
+	.settings-notice-warning {
+		@apply border-amber-500/50 bg-amber-50/60 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200;
+	}
+}

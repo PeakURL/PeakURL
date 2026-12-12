@@ -1,0 +1,122 @@
+PeakURL
+Credits and Third-Party Notices
+
+PeakURL
+- Copyright (c) 2026 PeakURL and Abd Ur Rehman
+- Core license: Sustainable Use License v1.0. See LICENSE.
+
+Third-party components and identified contributions are covered by the
+applicable notices below. The self-hosted package includes an inventory and
+license texts for bundled JavaScript in assets/THIRD-PARTY-LICENSES.md.
+
+PHP libraries shipped as separate, readable source under vendor/
+- gettext/gettext 5.7.4 — MIT
+  vendor/gettext/gettext/LICENSE
+  https://github.com/php-gettext/Gettext/tree/v5.7.4
+- gettext/languages 2.12.2 — MIT, with Unicode data under the accompanying
+  Unicode Data Files and Software license
+  vendor/gettext/languages/LICENSE and vendor/gettext/languages/UNICODE-LICENSE.txt
+  https://github.com/php-gettext/Languages/tree/2.12.2
+- matomo/device-detector 6.5.2 — LGPL-3.0-or-later
+  PeakURL uses Device Detector for user-agent classification. Its PHP source
+  and data are supplied separately and may be modified or replaced with a
+  compatible build at the same Composer path. See vendor/matomo/device-detector/LICENSE
+  and assets/LICENSE-GPL-3.0.txt for the accompanying GPLv3 text.
+  https://github.com/matomo-org/device-detector/tree/6.5.2
+- maxmind-db/reader 1.15.0 — Apache-2.0
+  vendor/maxmind-db/reader/LICENSE
+  https://github.com/maxmind/MaxMind-DB-Reader-php/tree/v1.15.0
+- mustangostang/spyc 0.6.3 — MIT
+  vendor/mustangostang/spyc/COPYING
+  https://github.com/mustangostang/spyc/tree/0.6.3
+- phpmailer/phpmailer 7.5.0 — LGPL-2.1-only
+  PeakURL uses PHPMailer for optional SMTP delivery. Its PHP source is
+  supplied separately and may be modified or replaced with a compatible build
+  at the same Composer path. See vendor/phpmailer/phpmailer/LICENSE.
+  https://github.com/PHPMailer/PHPMailer/tree/v7.5.0
+
+LGPL notice for PHPMailer and Matomo Device Detector
+Recipients may modify or replace the LGPL libraries, modify the combined
+work for their own use, and reverse engineer for debugging those
+modifications as provided by the applicable LGPL terms.
+
+Supplemental JavaScript, CSS and artwork notices
+- GSAP 3.15.1 and @gsap/react 2.1.2 — GreenSock standard “no charge” license
+  GSAP copyright 2008–2026, GreenSock. All rights reserved.
+  @gsap/react copyright 2008–2025, GreenSock. All rights reserved.
+  https://gsap.com/standard-license
+- Tannin, @tannin/compile, @tannin/evaluate, @tannin/plural-forms and
+  @tannin/postfix — MIT. Copyright 2019–2020 Andrew Duthie. See
+  assets/THIRD-PARTY-LICENSES.md.
+  https://github.com/aduth/tannin
+- @tannin/sprintf 1.3.4 — MIT. Copyright 2019–2025 Andrew Duthie.
+  See assets/LICENSE-Tannin-Sprintf.txt.
+  https://github.com/aduth/tannin/tree/master/packages/sprintf
+- Tailwind CSS 4.3.5 — MIT. See assets/LICENSE-Tailwind-CSS.txt.
+  https://github.com/tailwindlabs/tailwindcss/tree/v4.3.5
+- Vendored JavaScript MD5 adapted from Sebastian Tschan (MIT) and Paul
+  Johnston’s JavaScript MD5 2.2 (BSD). Derived from the RSA Data Security, Inc.
+  MD5 Message-Digest Algorithm (RSA-MD). See assets/LICENSE-JavaScript-MD5.txt
+  for the copyright notices, conditions and disclaimers.
+  https://github.com/blueimp/JavaScript-MD5/blob/v2.19.0/js/md5.js
+  https://www.pajhome.org.uk/site/legal.html
+  https://www.rfc-editor.org/rfc/rfc1321
+- Plus Jakarta Sans Bold 700, converted to outlines in the PeakURL wordmark
+  — The Plus Jakarta Sans Project Authors, SIL Open Font License 1.1.
+  See assets/LICENSE-PlusJakartaSans.txt.
+  https://github.com/tokotype/PlusJakartaSans
+- Lucide/Feather UI and installer icons — ISC/MIT. Standalone artwork notices
+  are in assets/LICENSE-Lucide.txt. lucide-react 1.89.0 is in the JS inventory.
+  https://lucide.dev
+- Model Context Protocol icon — Devicon, MIT. See assets/LICENSE-Devicons.txt.
+  https://devicon.dev
+- Browser and device icons — Font Awesome Free 7.3.1 Brands SVG artwork by
+  Fonticons, Inc., CC BY 4.0. Icons are sized and may be recolored by PeakURL.
+  See assets/LICENSE-Font-Awesome.txt and https://creativecommons.org/licenses/by/4.0/.
+  https://github.com/FortAwesome/Font-Awesome/tree/7.3.1/svgs/brands
+- Samsung Internet icon — Browser Logos by Cătălin Mariș, MIT. See
+  assets/LICENSE-Browser-Logos.txt. Brand marks belong to their respective owners.
+  https://github.com/alrra/browser-logos/tree/main/src/samsung-internet
+
+Remotely loaded data
+- World Atlas 2.0.2, countries at 1:50m — ISC. The dashboard loads the unmodified
+  file from jsDelivr. Natural Earth map data is public domain.
+  https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json
+  https://github.com/topojson/world-atlas/tree/v2.0.2
+  https://www.naturalearthdata.com/about/terms-of-use/
+- Optional geolocation uses GeoLite data created by MaxMind, available from
+  https://www.maxmind.com. The database is downloaded separately and is subject
+  to MaxMind’s data terms.
+  https://www.maxmind.com/en/geolite/eula
+
+Source inventories are in package-lock.json and server/composer.lock.
+
+MIT notice for surviving external social-preview image URL contributions
+- By Chung Tran (cktpw), submitted in PR #9 and incorporated in PR #11.
+  https://github.com/PeakURL/PeakURL/pull/9
+  https://github.com/PeakURL/PeakURL/pull/11
+
+The MIT license below applies only to the portions carried forward from
+this contribution.
+
+MIT License
+
+Copyright (c) 2026 PeakURL and Abd Ur Rehman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

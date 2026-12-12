@@ -1,0 +1,21 @@
+@layer components {
+	.import-layout-tabs {
+		@apply grid grid-cols-3 sm:inline-flex sm:w-auto w-full items-center gap-1 rounded-lg bg-surface p-1 border border-stroke;
+	}
+
+	.import-layout-tab {
+		@apply inline-flex h-8 items-center justify-center gap-1.5 sm:gap-2 rounded px-2 sm:px-3 text-xs font-medium transition-all focus:outline-none text-center;
+	}
+
+	.import-layout-tab-active {
+		@apply bg-action text-action-foreground shadow-sm;
+	}
+
+	.import-layout-tab-inactive {
+		@apply text-text-muted hover:bg-surface-alt hover:text-heading;
+	}
+
+	.import-layout-tab-icon {
+		@apply h-3.5 w-3.5 shrink-0;
+	}
+}

@@ -1,0 +1,24 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<FilesMatch "(^(config\.php|config-sample\.php|\.geoip_update\.lock|SOURCE\.json)$|\.(mmdb(\..*)?|lock|log|tar\.gz)$|\.part-[0-9a-f]+$)">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Deny from all
+</IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [L]
+</IfModule>

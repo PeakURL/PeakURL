@@ -1,0 +1,47 @@
+@layer components {
+	.modal-root {
+		@apply relative z-50;
+	}
+
+	.modal-position {
+		@apply fixed inset-0 z-50 flex items-center justify-center p-4;
+	}
+
+	.modal-panel {
+		@apply relative flex w-full flex-col overflow-hidden rounded-lg border border-stroke bg-surface shadow-2xl;
+		max-block-size: calc(100dvh - 2rem);
+		text-align: start;
+	}
+
+	.modal-panel-sm {
+		@apply max-w-md;
+	}
+
+	.modal-panel-md {
+		@apply max-w-2xl;
+	}
+
+	.modal-panel-lg {
+		@apply max-w-4xl;
+	}
+
+	.modal-panel-xl {
+		@apply max-w-6xl;
+	}
+
+	.modal-header {
+		@apply flex shrink-0 items-center justify-between gap-3 border-b border-stroke px-6 py-4;
+	}
+
+	.modal-title {
+		@apply text-xl font-bold text-heading;
+	}
+
+	.modal-close {
+		@apply shrink-0 rounded-lg p-2 text-text-muted transition-colors hover:bg-surface-alt hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+	}
+
+	.modal-content {
+		@apply min-h-0 overflow-y-auto overscroll-contain p-6;
+	}
+}

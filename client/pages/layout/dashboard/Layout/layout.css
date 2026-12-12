@@ -1,0 +1,65 @@
+@layer components {
+	:root:has(.dashboard-layout) {
+		--dashboard-header-height: 4rem;
+		scroll-padding-block-start: var(--dashboard-header-height);
+	}
+
+	.dashboard-skip-link {
+		@apply sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-60 focus:rounded-lg focus:bg-action focus:px-4 focus:py-2 focus:text-action-foreground;
+	}
+
+	.dashboard-layout {
+		@apply min-h-screen bg-dashboard-bg;
+	}
+
+	.dashboard-layout-wrapper {
+		@apply min-h-screen min-w-0;
+	}
+
+	@media (min-width: 1024px) {
+		.dashboard-layout {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+	}
+
+	.dashboard-page-content {
+		@apply flex min-w-0 flex-1 flex-col;
+	}
+
+	.dashboard-layout-content {
+		@apply flex flex-col;
+		min-block-size: calc(100dvh - var(--dashboard-header-height));
+	}
+
+	.dashboard-layout-main {
+		@apply flex min-w-0 flex-1 flex-col px-4 pt-5 pb-4 outline-none focus:outline-none focus-visible:outline-none sm:px-6 sm:pt-6 sm:pb-6 lg:pt-8;
+	}
+
+	.dashboard-layout-footer {
+		@apply px-4 py-4 text-xs text-text-muted/80 sm:px-6;
+	}
+
+	.dashboard-layout-footer-inner {
+		@apply flex items-center justify-between gap-3;
+	}
+
+	.dashboard-layout-footer-copy {
+		@apply min-w-0 italic text-text-muted/80;
+		text-align: start;
+	}
+
+	.dashboard-layout-footer-link {
+		@apply transition-colors hover:text-accent;
+	}
+
+	.dashboard-layout-footer-version {
+		@apply shrink-0 not-italic;
+		text-align: end;
+	}
+
+	.dashboard-layout-footer-version-value {
+		direction: ltr;
+		unicode-bidi: plaintext;
+	}
+}

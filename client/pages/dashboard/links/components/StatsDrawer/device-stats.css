@@ -1,0 +1,124 @@
+@layer components {
+	.links-device-stats {
+		@apply space-y-4;
+	}
+
+	.links-device-summary {
+		@apply rounded-lg border border-accent/20 bg-linear-to-br from-accent/5 to-info/5 p-4;
+	}
+
+	.links-device-section {
+		@apply rounded-lg border border-stroke bg-surface-alt p-4;
+	}
+
+	.links-device-empty {
+		@apply flex h-64 items-center justify-center rounded-lg border border-stroke bg-surface;
+	}
+
+	.links-device-empty-content {
+		@apply px-6 text-center;
+	}
+
+	.links-device-empty-title {
+		@apply mb-2 text-sm font-medium text-heading;
+	}
+
+	.links-device-empty-copy {
+		@apply text-sm text-muted;
+	}
+
+	.links-device-empty-copy-small {
+		@apply text-xs text-text-muted;
+	}
+
+	.links-device-list {
+		@apply space-y-3;
+	}
+
+	.links-device-list-row {
+		@apply space-y-1.5;
+	}
+
+	.links-device-list-row-header {
+		@apply flex min-w-0 items-center justify-between gap-3;
+	}
+
+	.links-device-list-main {
+		@apply flex min-w-0 items-center gap-2.5;
+	}
+
+	.links-device-list-main > span:last-child {
+		@apply truncate;
+	}
+
+	.links-device-list-meta {
+		@apply flex shrink-0 items-center gap-2;
+	}
+
+	.links-device-list-percentage {
+		@apply text-sm text-muted;
+	}
+
+	.links-device-list-count {
+		@apply min-w-8 text-sm font-semibold tabular-nums text-heading;
+		text-align: end;
+	}
+
+	.links-device-types {
+		@apply grid grid-cols-1 gap-3;
+	}
+
+	.links-device-type-card {
+		@apply flex items-center justify-between rounded-lg border border-stroke bg-surface px-4 py-3 transition-all hover:border-accent/50;
+	}
+
+	.links-device-type-main {
+		@apply flex items-center gap-3;
+	}
+
+	.links-device-type-icon {
+		@apply flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10;
+	}
+
+	.links-device-type-copy {
+		@apply text-xs text-text-muted;
+	}
+
+	.links-device-type-value {
+		@apply text-lg font-bold text-heading;
+		text-align: end;
+	}
+
+	.links-device-os-list {
+		@apply space-y-2;
+	}
+
+	.links-device-os-item {
+		@apply flex min-w-0 items-center justify-between gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-surface;
+	}
+
+	.links-device-os-main {
+		@apply flex min-w-0 items-center gap-2.5;
+	}
+
+	.links-device-os-main > div:last-child {
+		@apply min-w-0;
+	}
+
+	.links-device-os-main p {
+		@apply truncate;
+	}
+
+	.links-device-platform-icon {
+		@apply flex size-8 shrink-0 items-center justify-center rounded-lg bg-selected;
+	}
+
+	.links-device-os-stats {
+		@apply flex shrink-0 items-center gap-2;
+		text-align: end;
+	}
+
+	.links-device-os-count {
+		@apply min-w-8 text-sm font-semibold tabular-nums text-heading;
+	}
+}

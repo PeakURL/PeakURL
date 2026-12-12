@@ -1,0 +1,590 @@
+@layer components {
+	.integrations-tab-controls {
+		@apply flex min-w-0 max-w-full flex-wrap items-center gap-2.5 sm:gap-3;
+	}
+
+	.integrations-tab-toggle-group {
+		@apply inline-flex items-center gap-2 shrink-0;
+	}
+
+	.integrations-tab-badge {
+		@apply inline-flex items-center rounded-full border border-stroke bg-surface-alt px-2.5 py-0.5 text-xs font-medium text-text-muted;
+	}
+
+	.integrations-tab-docs-link {
+		@apply inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 underline-offset-4 transition-colors hover:text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-blue-400 dark:hover:text-blue-300;
+	}
+	.integrations-tab-docs-link > svg {
+		@apply text-accent shrink-0;
+	}
+
+	.integrations-tab-status-pill {
+		@apply inline-flex w-fit items-center gap-1 rounded-full border border-stroke bg-surface-alt px-2.5 py-0.5 text-xs font-medium text-text-muted;
+	}
+
+	/* Webhook List & Card */
+	.integrations-tab-list {
+		@apply space-y-3;
+	}
+
+	.integrations-tab-webhook-card {
+		@apply rounded-lg border border-stroke bg-surface p-4 sm:p-5 shadow-2xs hover:border-stroke-strong transition-colors;
+	}
+
+	.integrations-tab-webhook-header {
+		@apply flex flex-col gap-3.5 sm:gap-4 lg:flex-row lg:items-start lg:justify-between;
+	}
+
+	.integrations-tab-webhook-main {
+		@apply flex flex-col gap-2 min-w-0 flex-1;
+	}
+
+	.integrations-tab-webhook-title-row {
+		@apply flex items-center gap-2 min-w-0;
+	}
+
+	.integrations-tab-webhook-title {
+		@apply text-sm sm:text-base font-semibold text-heading truncate m-0;
+	}
+
+	.integrations-tab-webhook-url-row {
+		@apply flex items-center justify-between gap-2 min-w-0 max-w-full rounded-lg border border-stroke/60 bg-surface-alt/60 px-2.5 py-1.5;
+	}
+
+	.integrations-tab-webhook-dot {
+		@apply h-2.5 w-2.5 rounded-full shrink-0;
+	}
+
+	.integrations-tab-webhook-url {
+		@apply font-mono text-xs text-text-muted truncate select-all flex-1 min-w-0;
+		direction: ltr;
+		unicode-bidi: -moz-plaintext;
+		unicode-bidi: plaintext;
+	}
+
+	.integrations-tab-icon-button {
+		@apply rounded p-1 text-text-muted transition-colors hover:bg-surface hover:text-heading shrink-0;
+	}
+
+	.integrations-tab-webhook-badges {
+		@apply flex flex-wrap items-center gap-1.5 pt-0.5;
+	}
+
+	.integrations-tab-webhook-actions {
+		@apply flex flex-wrap items-center gap-1.5 shrink-0 self-start lg:self-start;
+	}
+
+	.integrations-tab-action-btn {
+		@apply h-8! text-xs! font-medium! px-2.5! py-0! gap-1.5! rounded-lg!;
+	}
+
+	.integrations-tab-delete-btn {
+		@apply h-8 w-8 inline-flex items-center justify-center rounded-lg border border-stroke text-text-muted hover:border-red-300 hover:bg-red-50 hover:text-red-600 dark:hover:border-red-900/40 dark:hover:bg-red-950/20 dark:hover:text-red-400 transition-colors shrink-0;
+	}
+
+	.integrations-tab-webhook-footer {
+		@apply mt-3.5 pt-3 border-t border-stroke/70 flex flex-col gap-2 md:flex-row md:items-center md:justify-between text-xs text-text-muted;
+	}
+
+	.integrations-tab-webhook-events {
+		@apply flex flex-wrap items-center gap-1.5 min-w-0;
+	}
+
+	.integrations-tab-webhook-meta {
+		@apply flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-text-muted min-w-0;
+	}
+
+	/* Empty State */
+	.integrations-tab-empty-card {
+		@apply flex flex-col items-center justify-center rounded-lg border border-dashed border-stroke bg-surface-alt/40 p-8 sm:p-12 text-center;
+	}
+
+	.integrations-tab-empty-icon {
+		@apply flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent mb-4;
+	}
+
+	.integrations-tab-empty-title {
+		@apply text-base font-semibold text-heading;
+	}
+
+	.integrations-tab-empty-description {
+		@apply text-xs sm:text-sm text-text-muted max-w-md mt-1.5 leading-relaxed;
+	}
+
+	/* Field layout and labels */
+	.integrations-tab-field-group {
+		@apply space-y-2;
+	}
+
+	.integrations-tab-field-label {
+		@apply block text-sm font-semibold text-heading;
+		text-align: start;
+	}
+
+	.integrations-tab-field-desc {
+		@apply text-xs text-text-muted leading-relaxed;
+		text-align: start;
+	}
+
+	/* Quick Action Buttons for Events */
+	.integrations-tab-quick-button {
+		@apply rounded-md border border-stroke bg-surface px-2.5 py-1 text-xs font-medium text-text-muted transition-colors hover:bg-surface-alt hover:text-heading;
+	}
+
+	.integrations-tab-quick-button-active {
+		@apply border-accent/40 bg-accent/10 text-accent font-semibold;
+	}
+
+	/* Webhook Event Groupings */
+	.webhook-events-groups-container {
+		@apply space-y-4;
+	}
+
+	.webhook-events-group {
+		@apply space-y-2;
+	}
+
+	.webhook-events-group + .webhook-events-group {
+		@apply pt-3 border-t border-stroke/50;
+	}
+
+	.webhook-events-group-header {
+		@apply flex items-center justify-between gap-2 py-0.5;
+	}
+
+	.webhook-events-group-title {
+		@apply text-xs font-semibold text-heading;
+	}
+
+	.webhook-events-group-action {
+		@apply text-xs font-medium text-accent hover:underline cursor-pointer bg-transparent border-0 p-0;
+	}
+
+	/* Compact 2-Column Grouped Event List */
+	.webhook-events-list {
+		@apply grid grid-cols-1 gap-px rounded-lg border border-stroke/70 bg-stroke/40 overflow-hidden sm:grid-cols-2;
+	}
+
+	.webhook-event-row {
+		@apply flex items-start gap-3 bg-surface px-3.5 py-2.5 cursor-pointer select-none transition-colors hover:bg-surface-alt/60;
+		text-align: start;
+	}
+
+	@media (min-width: 640px) {
+		.webhook-event-row:nth-child(odd):last-child {
+			grid-column: span 2 / span 2;
+		}
+	}
+
+	.webhook-event-name {
+		@apply block text-xs font-semibold text-heading leading-tight;
+	}
+
+	.webhook-event-desc {
+		@apply text-[11px] text-text-muted leading-normal mt-0.5;
+	}
+
+	.integrations-tab-event-checkbox {
+		@apply h-4 w-4 rounded border-stroke text-accent focus:ring-accent shrink-0 mt-0.5;
+	}
+
+	/* Option Card (SSL, Active) */
+	.integrations-tab-option-card {
+		@apply flex items-center justify-between rounded-lg border border-stroke bg-surface p-3.5 transition-colors hover:border-stroke-strong;
+		text-align: start;
+	}
+
+	.integrations-tab-option-icon {
+		@apply flex h-7 w-7 shrink-0 items-center justify-center rounded-md;
+	}
+
+	.integrations-tab-option-icon-active {
+		@apply bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400;
+	}
+
+	.integrations-tab-option-icon-warning {
+		@apply bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400;
+	}
+
+	/* Signing Secret Display Card in Settings */
+	.integrations-tab-secret-code {
+		@apply font-mono bg-surface-alt px-2 py-0.5 rounded border border-stroke/50 text-text-muted text-xs inline-block truncate;
+		direction: ltr;
+		unicode-bidi: -moz-plaintext;
+		unicode-bidi: plaintext;
+	}
+
+	/* Form Footer Actions */
+	/* Health Badges */
+	.integrations-tab-item-health-pill {
+		@apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium border border-transparent;
+	}
+
+	.integrations-tab-item-health-pill-success {
+		@apply bg-emerald-50 text-emerald-700 border-emerald-500/20 dark:bg-emerald-950/30 dark:text-emerald-300;
+	}
+
+	.integrations-tab-item-health-pill-warning {
+		@apply bg-amber-50 text-amber-700 border-amber-500/20 dark:bg-amber-950/30 dark:text-amber-300;
+	}
+
+	.integrations-tab-item-health-pill-danger {
+		@apply bg-red-50 text-red-700 border-red-500/20 dark:bg-red-950/30 dark:text-red-300;
+	}
+
+	.integrations-tab-item-health-pill-neutral {
+		@apply bg-surface-alt text-text-muted border-stroke;
+	}
+
+	.integrations-tab-item-health-pill-info {
+		@apply bg-blue-50 text-blue-700 border-blue-500/20 dark:bg-blue-950/30 dark:text-blue-300;
+	}
+
+	/* ─── Webhook Delivery Slide-Over Drawer (Matching Links Drawer & Scheduled Jobs) ─── */
+	.webhook-drawer-layout {
+		@apply pointer-events-none fixed inset-y-0 flex max-w-full;
+	}
+
+	.webhook-drawer-layout-ltr {
+		@apply right-0 pl-0 sm:pl-16;
+	}
+
+	.webhook-drawer-layout-rtl {
+		@apply left-0 pr-0 sm:pr-16;
+	}
+
+	.webhook-form-drawer-panel {
+		@apply max-w-2xl;
+	}
+
+	.webhook-drawer-panel {
+		@apply max-w-3xl lg:max-w-4xl;
+	}
+
+	.webhook-drawer-subtitle {
+		@apply text-xs text-text-muted font-mono mt-0.5 truncate;
+		direction: ltr;
+		unicode-bidi: -moz-plaintext;
+		unicode-bidi: plaintext;
+	}
+
+	.webhook-drawer-content {
+		@apply p-4 sm:p-6 space-y-6;
+	}
+
+	.webhook-drawer-meta-grid {
+		@apply grid grid-cols-2 gap-3.5 sm:grid-cols-4 rounded-lg border border-stroke bg-surface-alt/60 p-4;
+	}
+
+	.webhook-drawer-meta-card {
+		@apply flex flex-col text-start;
+	}
+
+	.webhook-drawer-meta-label {
+		@apply text-[11px] font-medium text-text-muted uppercase tracking-wider;
+	}
+
+	.webhook-drawer-meta-value {
+		@apply mt-0.5 text-xs font-semibold text-heading;
+	}
+
+	.webhook-drawer-loading {
+		@apply flex items-center justify-center gap-2.5 py-16 text-sm text-text-muted;
+	}
+
+	.webhook-drawer-empty {
+		@apply py-14 text-center rounded-lg border border-dashed border-stroke bg-surface-alt/40 px-4;
+	}
+
+	.webhook-drawer-empty-icon {
+		@apply mx-auto mb-3 h-9 w-9 text-text-muted;
+	}
+
+	.webhook-drawer-empty-title {
+		@apply text-sm font-semibold text-heading;
+	}
+
+	.webhook-drawer-empty-copy {
+		@apply text-xs text-text-muted max-w-sm mx-auto mt-1 leading-relaxed;
+	}
+
+	.webhook-drawer-table-wrap {
+		@apply overflow-x-auto rounded-lg border border-stroke;
+	}
+
+	.webhook-drawer-table {
+		@apply min-w-full text-start text-xs border-collapse;
+	}
+
+	.webhook-drawer-table th {
+		@apply bg-table-head px-3.5 py-2.5 text-xs font-semibold text-table-head-text uppercase tracking-wider border-b border-stroke/60 text-start;
+	}
+
+	.webhook-drawer-table td {
+		@apply border-b border-stroke/30 px-3.5 py-2.5 text-xs text-heading align-middle text-start;
+	}
+
+	.webhook-drawer-row-failed {
+		@apply bg-red-500/5;
+	}
+
+	.webhook-drawer-error-box {
+		@apply mt-1.5 max-w-md rounded bg-red-50 p-2.5 text-xs text-red-800 dark:bg-red-950/40 dark:text-red-300;
+	}
+
+	.webhook-drawer-pagination {
+		@apply flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pt-2;
+	}
+
+	.webhook-drawer-pagination-info {
+		@apply text-xs text-text-muted;
+	}
+
+	.integrations-delivery-badge {
+		@apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+		font-size: 11px;
+	}
+
+	.integrations-delivery-badge-success {
+		@apply bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400;
+	}
+
+	.integrations-delivery-badge-warning {
+		@apply bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400;
+	}
+
+	.integrations-delivery-badge-danger {
+		@apply bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400;
+	}
+
+	.integrations-delivery-badge-info {
+		@apply bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400;
+	}
+
+	.integrations-delivery-badge-neutral {
+		@apply bg-surface-alt text-text-muted;
+	}
+
+	/* Switch component (used by Captcha) */
+	.integrations-tab-switch {
+		@apply inline-flex items-center gap-3 text-sm font-medium text-heading;
+	}
+
+	.integrations-tab-switch-track {
+		@apply relative inline-flex h-6 w-11 shrink-0 rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+	}
+
+	.integrations-tab-switch-track-active {
+		@apply border-primary-600 bg-primary-600;
+	}
+
+	.integrations-tab-switch-track-inactive {
+		@apply border-stroke bg-surface-alt;
+	}
+
+	.integrations-tab-switch-thumb {
+		@apply absolute left-px rtl:left-auto rtl:right-px top-px h-5 w-5 rounded-full bg-white shadow transition-transform;
+	}
+
+	.integrations-tab-switch-thumb-active {
+		@apply translate-x-5 rtl:-translate-x-5;
+	}
+
+	.integrations-tab-switch-thumb-inactive {
+		@apply translate-x-0;
+	}
+
+	/* Captcha Settings Styles */
+	.integrations-tab-form {
+		@apply space-y-4;
+	}
+
+	.integrations-tab-captcha-form {
+		@apply mb-0;
+	}
+
+	.integrations-tab-form-title {
+		@apply text-sm font-semibold text-heading;
+	}
+
+	.integrations-tab-form-description {
+		@apply text-xs leading-relaxed text-text-muted;
+	}
+
+	.integrations-tab-form-grid {
+		@apply grid grid-cols-1 gap-4;
+	}
+
+	.integrations-tab-captcha-fields {
+		@apply gap-4;
+	}
+
+	.integrations-tab-captcha-provider {
+		@apply min-w-0;
+	}
+
+	/* Captcha Saved Credentials Card */
+	.integrations-tab-captcha-card {
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-2xs;
+	}
+
+	.integrations-tab-captcha-card-header {
+		@apply border-b border-stroke/70 bg-surface-alt/30 p-4 sm:p-5;
+	}
+
+	.integrations-tab-captcha-provider-info {
+		@apply flex items-start gap-3;
+	}
+
+	.integrations-tab-captcha-provider-icon {
+		@apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent;
+	}
+
+	.integrations-tab-captcha-provider-details {
+		@apply min-w-0 flex-1;
+	}
+
+	.integrations-tab-captcha-provider-title-row {
+		@apply flex flex-wrap items-center gap-2;
+	}
+
+	.integrations-tab-captcha-provider-name {
+		@apply text-sm font-semibold text-heading;
+	}
+
+	.integrations-tab-captcha-status-badge {
+		@apply inline-flex items-center gap-1 rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300;
+	}
+
+	.integrations-tab-captcha-provider-desc {
+		@apply mt-1 text-xs leading-relaxed text-text-muted;
+	}
+
+	.integrations-tab-captcha-card-body {
+		@apply bg-surface p-4 sm:p-5;
+	}
+
+	.integrations-tab-captcha-creds-grid {
+		@apply grid grid-cols-1 gap-3.5 sm:grid-cols-2;
+	}
+
+	.integrations-tab-captcha-cred-item {
+		@apply min-w-0 text-start;
+	}
+
+	.integrations-tab-captcha-cred-label {
+		@apply mb-1.5 block text-xs font-medium text-text-muted;
+	}
+
+	.integrations-tab-captcha-cred-box {
+		@apply flex min-h-10 items-center gap-2.5 rounded-lg border border-stroke bg-surface-alt/40 px-3 py-2 text-start transition-colors hover:border-stroke-strong;
+	}
+
+	.integrations-tab-captcha-cred-icon {
+		@apply shrink-0 text-text-muted;
+	}
+
+	.integrations-tab-captcha-cred-value {
+		@apply min-w-0 flex-1 truncate font-mono text-xs font-medium text-heading select-all;
+	}
+
+	.integrations-tab-captcha-card-footer {
+		@apply flex flex-col gap-3 border-t border-stroke/70 bg-surface-alt/20 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5;
+	}
+
+	.integrations-tab-captcha-footer {
+		@apply mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-4 border-t border-stroke;
+	}
+
+	.integrations-tab-captcha-footer-actions {
+		@apply flex flex-wrap gap-2;
+	}
+
+	.integrations-tab-captcha-remove-button {
+		@apply border-red-200 text-red-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-red-900/50 dark:text-red-400 dark:hover:border-red-800 dark:hover:bg-red-900/20 dark:hover:text-red-300;
+	}
+
+	/* Secret Modal Styles */
+	.integrations-tab-secret-modal {
+		@apply space-y-5;
+	}
+
+	.integrations-tab-secret-notice {
+		@apply rounded-lg border border-blue-500/20 bg-blue-500/10 px-4 py-3;
+	}
+
+	.integrations-tab-secret-notice-title {
+		@apply text-sm font-medium text-blue-700 dark:text-blue-300;
+	}
+
+	.integrations-tab-secret-notice-copy {
+		@apply mt-1 text-xs leading-5 text-blue-700 dark:text-blue-300;
+	}
+
+	.integrations-tab-secret-endpoint {
+		@apply rounded-lg border border-stroke bg-surface-alt p-4;
+	}
+
+	.integrations-tab-secret-endpoint-label {
+		@apply text-xs font-semibold uppercase text-text-muted;
+		letter-spacing: 0.14em;
+	}
+
+	.integrations-tab-secret-endpoint-value {
+		@apply mt-2 border-0 bg-transparent p-0 shadow-none;
+	}
+
+	.integrations-tab-secret-endpoint-text {
+		@apply text-sm font-medium;
+	}
+
+	.integrations-tab-secret-copy {
+		@apply text-sm text-text-muted;
+	}
+
+	.integrations-tab-secret-actions {
+		@apply flex justify-end gap-2;
+	}
+
+	.integrations-tab-secret-actions-rtl {
+		@apply justify-start;
+	}
+
+	/* Test Result Box */
+	.integrations-test-result-box {
+		@apply rounded-lg border p-4 space-y-3;
+	}
+
+	.integrations-test-result-success {
+		@apply border-green-200 bg-green-50/50 dark:border-green-800/40 dark:bg-green-950/20;
+	}
+
+	.integrations-test-result-failure {
+		@apply border-red-200 bg-red-50/50 dark:border-red-800/40 dark:bg-red-950/20;
+	}
+
+	.integrations-test-result-header {
+		@apply flex items-center justify-between;
+	}
+
+	.integrations-test-result-title {
+		@apply flex items-center gap-2 font-semibold text-sm;
+	}
+
+	.integrations-test-result-meta {
+		@apply grid grid-cols-2 gap-2 text-xs;
+	}
+
+	.integrations-test-result-label {
+		@apply text-text-muted block;
+	}
+
+	.integrations-test-result-value {
+		@apply font-mono font-medium text-heading block;
+	}
+	@container settings-content (min-width: 48rem) {
+		.integrations-tab-captcha-fields {
+			@apply grid-cols-3;
+		}
+	}
+}

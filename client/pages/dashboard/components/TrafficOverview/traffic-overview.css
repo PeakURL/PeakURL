@@ -1,0 +1,65 @@
+@layer components {
+	.dashboard-traffic {
+		@apply rounded-lg border border-stroke bg-surface p-5;
+	}
+
+	.dashboard-traffic-header {
+		@apply mb-5 flex flex-wrap items-center justify-between gap-3;
+	}
+
+	.dashboard-traffic-title {
+		@apply text-base font-semibold text-heading;
+	}
+
+	.dashboard-traffic-toolbar {
+		@apply flex flex-wrap items-center gap-3;
+	}
+
+	.dashboard-traffic-chart-toggle {
+		@apply flex rounded-lg bg-surface-alt p-1;
+	}
+
+	.dashboard-traffic-chart-button {
+		@apply rounded-md p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-accent;
+	}
+
+	.dashboard-traffic-chart-button-active {
+		@apply bg-surface text-primary-600 shadow-sm dark:text-primary-400;
+	}
+
+	.dashboard-traffic-chart-button-inactive {
+		@apply text-text-muted hover:text-heading;
+	}
+
+	.dashboard-traffic-legend {
+		@apply flex items-center gap-4;
+	}
+
+	.dashboard-traffic-legend-item {
+		@apply flex items-center gap-2 text-sm;
+	}
+
+	.dashboard-traffic-legend-dot {
+		@apply h-2.5 w-2.5 rounded-full;
+	}
+
+	.dashboard-traffic-legend-dot-clicks {
+		background: var(--chart-primary);
+	}
+
+	.dashboard-traffic-legend-dot-unique {
+		background: var(--chart-secondary);
+	}
+
+	.dashboard-traffic-legend-text {
+		@apply text-text-muted;
+	}
+
+	.dashboard-traffic-empty {
+		@apply py-8 text-center;
+	}
+
+	.dashboard-traffic-empty-text {
+		@apply text-sm text-text-muted;
+	}
+}

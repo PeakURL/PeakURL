@@ -1,0 +1,37 @@
+@layer components {
+	.settings-performance-purge-button {
+		@apply w-full sm:w-auto sm:min-w-36 whitespace-nowrap;
+	}
+
+	.settings-performance-policies {
+		@apply grid min-w-0 grid-cols-1 overflow-hidden rounded-lg border border-stroke bg-surface-alt/30;
+	}
+	.settings-performance-policy {
+		@apply min-w-0 space-y-4 p-4;
+	}
+	.settings-performance-policy + .settings-performance-policy {
+		@apply border-t border-stroke/70;
+	}
+	@container settings-content (min-width: 36rem) {
+		.settings-performance-policies {
+			@apply grid-cols-2;
+		}
+		.settings-performance-policy:first-child {
+			@apply col-span-2;
+		}
+		.settings-performance-policy:last-child {
+			@apply border-s;
+		}
+	}
+	@container settings-content (min-width: 48rem) {
+		.settings-performance-policies {
+			@apply grid-cols-3;
+		}
+		.settings-performance-policy:first-child {
+			@apply col-span-1;
+		}
+		.settings-performance-policy + .settings-performance-policy {
+			@apply border-t-0 border-s;
+		}
+	}
+}

@@ -1,0 +1,260 @@
+import { useState } from "react";
+import { Download, ExternalLink } from "lucide-react";
+
+import { API_ROUTES } from "@/api";
+import { Button, PageHeader, useNotification } from "@/components";
+import { API_SERVER_BASE_URL } from "@/constants";
+import { __, sprintf } from "@/i18n";
+import { useGetUrlsQuery, useLazyGetUrlsExportQuery } from "@/state/slices/api";
+import { formatCount } from "@/shared/formatting";
+import { getErrorMessage } from "@/shared/errors";
+import { downloadLinkExport } from "./lib";
+
+import type { ExportCardProps, ExportFormat, ExportOption } from "../types";
+
+function ExportCard({
+	title,
+	description,
+	formatLabel,
+	isLoading,
+	isDisabled,
+	onExport,
+}: ExportCardProps) {
+	return (
+		<div className="export-card">
+			<div className="export-card-copy">
+				<h3 className="export-card-title">{title}</h3>
+				<p className="export-card-summary">{description}</p>
+			</div>
+
+			<div className="export-card-footer">
+				<span className="export-card-format">{formatLabel}</span>
+				<Button
+					type="button"
+					size="sm"
+					onClick={onExport}
+					disabled={isDisabled || isLoading}
+					icon={Download}
+				>
+					{isLoading ? __("Preparing...") : __("Export")}
+				</Button>
+			</div>
+		</div>
+	);
+}
+
+function ExportPage() {
+	const notification = useNotification();
+	const [activeFormat, setActiveFormat] = useState<ExportFormat | "">("");
+	const { data: urlsResponse, isLoading: isCountLoading } = useGetUrlsQuery({
+		page: 1,
+		limit: 1,
+	});
+	const [triggerExport, { isFetching: isExporting }] =
+		useLazyGetUrlsExportQuery();
+	const totalLinks = urlsResponse?.data?.meta?.totalItems ?? null;
+
+	const exportOptions: ExportOption[] = [
+		{
+			id: "csv",
+			title: __("CSV Export"),
+			description: __(
+				"Download a spreadsheet-friendly file that can also be imported back into PeakURL later."
+			),
+			formatLabel: __("Comma-separated values (.csv)"),
+		},
+		{
+			id: "json",
+			title: __("JSON Export"),
+			description: __(
+				"Download a structured snapshot for scripts, integrations, or backups."
+			),
+			formatLabel: __("JavaScript Object Notation (.json)"),
+		},
+		{
+			id: "xml",
+			title: __("XML Export"),
+			description: __(
+				"Download a portable XML feed with the full link dataset and analytics totals."
+			),
+			formatLabel: __("Extensible Markup Language (.xml)"),
+		},
+	];
+
+	const handleExport = async (format: ExportFormat) => {
+		setActiveFormat(format);
+
+		try {
+			const response = await triggerExport(undefined).unwrap();
+			const links = response?.data?.items || [];
+
+			if (!links.length) {
+				notification?.info(
+					__("Nothing to export"),
+					__("No links are available for export yet.")
+				);
+				return;
+			}
+
+			downloadLinkExport(links, format);
+			notification?.success(
+				__("Export downloaded"),
+				sprintf(
+					__("Downloaded %1$s links as %2$s."),
+					formatCount(links.length),
+					format.toUpperCase()
+				)
+			);
+		} catch (error) {
+			notification?.error(
+				__("Export failed"),
+				getErrorMessage(
+					error,
+					__("PeakURL could not prepare the export right now.")
+				)
+			);
+		} finally {
+			setActiveFormat("");
+		}
+	};
+
+	return (
+		<div className="export-page">
+			<PageHeader
+				title={__("Export")}
+				description={__(
+					"Export your short links dataset in CSV, JSON, or XML formats for offline analysis, migration, or programmatic backups."
+				)}
+				docsLink={
+					<a
+						href="https://go.peakurl.org/979434"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="page-header-docs-link"
+					>
+						{__("Read documentation")}{" "}
+						<ExternalLink size={14} aria-hidden="true" />
+					</a>
+				}
+			/>
+
+			<div className="export-page-intro">
+				<div className="export-page-intro-layout">
+					<div className="export-page-intro-copy">
+						<h2 className="export-page-intro-title">
+							{__("Bulk Link Export")}
+						</h2>
+						<p className="export-page-intro-text">
+							{__(
+								"Each export includes destination URLs, custom aliases, titles, short URLs, total clicks, unique visitors, and creation dates."
+							)}
+						</p>
+						<p className="export-page-intro-text text-text-muted/80">
+							{__(
+								"Exports follow your current role permissions. Administrators can export all site links, while Editors export links created by their account."
+							)}
+						</p>
+					</div>
+
+					<div className="export-page-intro-count">
+						<div className="export-page-intro-count-label">
+							{__("Exportable Links")}
+						</div>
+						<div className="export-page-intro-count-value">
+							{isCountLoading || null === totalLinks
+								? "..."
+								: formatCount(totalLinks)}
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div className="export-page-grid">
+				{exportOptions.map((option) => (
+					<ExportCard
+						key={option.id}
+						title={option.title}
+						description={option.description}
+						formatLabel={option.formatLabel}
+						isLoading={isExporting && activeFormat === option.id}
+						isDisabled={0 === totalLinks}
+						onExport={() => handleExport(option.id)}
+					/>
+				))}
+			</div>
+
+			<div className="export-page-api">
+				<div className="export-page-api-header">
+					<div>
+						<h2 className="export-page-api-title">
+							{__("API Export")}
+						</h2>
+						<p className="export-page-api-copy">
+							{__(
+								"Use the API export endpoint to back up short links or integrate with automated workflows without opening the dashboard."
+							)}
+						</p>
+					</div>
+					<a
+						href="https://go.peakurl.org/979434"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="shrink-0"
+					>
+						<Button size="sm" icon={ExternalLink}>
+							{__("Read Export Guide")}
+						</Button>
+					</a>
+				</div>
+
+				<div className="export-page-api-grid">
+					<div className="export-page-api-column">
+						<h3 className="export-page-api-heading">
+							<span>{__("Example Request")}</span>
+							<span className="text-[11px] font-mono lowercase opacity-70">
+								cURL / HTTP
+							</span>
+						</h3>
+						<pre className="export-page-api-code-block">
+							<code>{`GET ${API_SERVER_BASE_URL}/${API_ROUTES.urls.export}?sortBy=createdAt&sortOrder=desc
+Authorization: Bearer YOUR_API_KEY
+Accept: application/json`}</code>
+						</pre>
+					</div>
+
+					<div className="export-page-api-column">
+						<h3 className="export-page-api-heading">
+							<span>{__("Response")}</span>
+							<span className="text-[11px] font-mono lowercase opacity-70">
+								application/json
+							</span>
+						</h3>
+						<pre className="export-page-api-code-block">
+							<code>{`{
+  "success": true,
+  "message": "URLs export loaded.",
+  "data": {
+    "items": [
+      {
+        "id": "URL_ID",
+        "shortUrl": "https://example.com/docs",
+        "destinationUrl": "https://docs.example.com",
+        "alias": "docs",
+        "clicks": 42,
+        "uniqueClicks": 31
+      }
+    ],
+    "meta": {
+      "totalItems": 1
+    }
+  }
+}`}</code>
+						</pre>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+export default ExportPage;

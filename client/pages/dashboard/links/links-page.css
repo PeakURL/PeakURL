@@ -1,0 +1,29 @@
+@layer components {
+	.links-page {
+		@apply min-w-0 space-y-4 pb-8 sm:space-y-5;
+		container: links-page / inline-size;
+	}
+
+	.links-page .links-page-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@container links-page (min-width: 50rem) {
+		.links-page .links-page-stats:has(> :nth-child(4)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* Trash Banner */
+	.links-trash-banner {
+		@apply flex items-center rounded-lg border border-amber-300 dark:border-amber-700/50 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 shadow-xs;
+	}
+
+	.links-trash-banner-content {
+		@apply flex items-center gap-2.5 font-medium text-amber-900 dark:text-amber-200;
+	}
+
+	.links-trash-banner-content svg {
+		@apply text-amber-700 dark:text-amber-400 shrink-0;
+	}
+}

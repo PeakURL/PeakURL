@@ -1,0 +1,29 @@
+@layer components {
+	.dashboard-skeleton-panel-title {
+		@apply mb-4 text-base font-semibold text-heading;
+	}
+
+	.dashboard-skeleton-rows {
+		@apply divide-y divide-stroke;
+	}
+
+	.dashboard-skeleton-row {
+		@apply flex items-center gap-3 py-3;
+	}
+
+	.dashboard-skeleton-row-mark {
+		@apply h-6 w-6 shrink-0 rounded-full;
+	}
+
+	.dashboard-skeleton-row-label {
+		@apply h-4 min-w-0 flex-1;
+	}
+
+	.dashboard-skeleton-row-value {
+		@apply h-3 w-10 shrink-0;
+	}
+
+	.dashboard-skeleton-donut {
+		@apply mx-auto aspect-square w-28 rounded-full;
+	}
+}

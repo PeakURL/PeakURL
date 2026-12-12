@@ -1,0 +1,163 @@
+@layer components {
+	.links-row {
+		@apply transition-colors hover:bg-surface-alt/50 motion-reduce:transition-none;
+	}
+
+	.links-row-selected {
+		@apply bg-selected hover:bg-selected;
+	}
+
+	.links-row-cell {
+		@apply px-3 py-2.5 align-middle;
+	}
+
+	.links-row-cell-select {
+		@apply w-12 ps-4 pe-2 align-middle;
+	}
+
+	.links-row-link {
+		@apply flex min-w-0 items-center gap-1.5;
+	}
+
+	.links-row-short-link {
+		@apply min-w-0 truncate font-mono text-sm font-medium;
+	}
+
+	.links-row-link-copy,
+	.links-row-action {
+		@apply grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-text-muted transition-colors hover:bg-selected hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent;
+	}
+
+	.links-row-title {
+		@apply truncate text-sm font-medium text-heading;
+	}
+
+	.links-row-destination-value {
+		@apply block truncate rounded-sm text-sm text-text-muted;
+	}
+
+	a.links-row-destination-value {
+		@apply hover:text-accent hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent;
+	}
+
+	.links-row-meta {
+		@apply flex flex-wrap items-center gap-1;
+	}
+
+	.links-row-meta:not(:empty) {
+		@apply mt-1;
+	}
+
+	.links-row-badge {
+		@apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium;
+	}
+
+	.links-row-badge-copy {
+		@apply inline;
+	}
+
+	.links-row-badge-time {
+		unicode-bidi: -moz-plaintext;
+		unicode-bidi: plaintext;
+	}
+
+	.links-row-badge-warning {
+		@apply bg-warning/10 text-warning;
+	}
+
+	.links-row-badge-info {
+		@apply bg-info/10 text-info;
+	}
+
+	.links-row-badge-error {
+		@apply bg-error/10 text-error;
+	}
+
+	.links-row-performance {
+		@apply flex items-center justify-center gap-3;
+	}
+
+	.links-row-performance-block {
+		@apply text-center;
+	}
+
+	.links-row-performance-value {
+		@apply text-base font-bold text-heading;
+	}
+
+	.links-row-performance-value-accent {
+		@apply text-base font-bold text-accent;
+	}
+
+	.links-row-performance-label {
+		@apply text-[10px] text-text-muted;
+	}
+
+	.links-row-performance-divider {
+		@apply h-8 w-px bg-stroke;
+	}
+
+	.links-row-cell-health {
+		@apply align-middle;
+	}
+
+	.links-row-health {
+		@apply inline-flex items-start gap-1.5;
+	}
+
+	.links-row-health-info {
+		@apply flex flex-col text-start cursor-pointer select-none rounded px-1.5 py-0.5 -mx-1.5 -my-0.5 transition-colors hover:bg-surface-alt/75 bg-transparent border-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-accent min-w-0;
+	}
+
+	.links-row-health-badge {
+		@apply inline-flex items-center gap-1.5 text-xs font-medium leading-none;
+	}
+
+	.links-row-health-dot {
+		@apply h-1.5 w-1.5 rounded-full shrink-0;
+	}
+
+	.links-row-health-subline {
+		@apply block text-[11px] leading-tight text-text-muted mt-0.5 text-start;
+	}
+
+	.links-row-health-check {
+		@apply flex h-5 w-5 shrink-0 items-center justify-center rounded text-text-muted transition-colors hover:bg-accent/10 hover:text-accent disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent -mt-0.5;
+	}
+
+	.links-row-cell-performance {
+		@apply text-center;
+	}
+
+	.links-row-cell-created {
+		@apply text-center;
+	}
+
+	.links-row-created {
+		@apply text-sm text-text-muted text-center;
+	}
+
+	.links-row-status {
+		@apply mx-auto mt-1 flex w-fit items-center justify-center gap-1 rounded-md bg-surface-alt px-1.5 py-0.5;
+	}
+
+	.links-row-status-dot {
+		@apply h-1.5 w-1.5 rounded-full;
+	}
+
+	.links-row-status-label {
+		@apply text-xs font-medium;
+	}
+
+	.links-row-cell-actions {
+		@apply text-start;
+	}
+
+	.links-row-actions {
+		@apply flex flex-wrap items-center gap-0.5;
+	}
+
+	.links-row-action-delete {
+		@apply hover:bg-error/10 hover:text-error;
+	}
+}

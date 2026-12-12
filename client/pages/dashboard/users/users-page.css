@@ -1,0 +1,399 @@
+@layer components {
+	.users-page {
+		@apply space-y-4 pb-8 sm:space-y-5;
+	}
+
+	.users-page-loading-state,
+	.users-page-access-state {
+		@apply rounded-lg border border-stroke bg-surface p-10 text-center shadow-xs;
+	}
+
+	.users-page-access-icon {
+		@apply mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 ring-1 ring-stroke;
+	}
+
+	.users-page-access-title {
+		@apply text-xl font-semibold text-heading;
+	}
+
+	.users-page-access-summary {
+		@apply mt-2 text-sm text-text-muted max-w-md mx-auto;
+	}
+
+	/* Hero Section */
+
+	.users-page-hero-actions {
+		@apply flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-2.5 shrink-0 w-full sm:w-auto;
+	}
+
+	.users-page-hero-action-button {
+		@apply relative whitespace-nowrap justify-center w-full sm:w-auto;
+	}
+
+	.users-page-roles-badge-new {
+		@apply absolute -top-2.5 end-3 z-10 pointer-events-none inline-flex items-center rounded border border-accent/25 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-accent shadow-xs;
+		background-color: color-mix(
+			in srgb,
+			var(--color-accent) 12%,
+			var(--color-surface, #ffffff)
+		);
+	}
+
+	/* Overview Metric Cards - Uniform 4-column grid */
+	.users-page-overview {
+		@apply w-full;
+	}
+
+	.users-page-overview-grid {
+		@apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4;
+	}
+
+	.users-page-overview-item {
+		@apply rounded-lg border border-stroke bg-surface p-4 transition-all duration-200 hover:border-stroke-strong hover:shadow-md;
+		text-align: start;
+	}
+
+	.users-page-overview-header {
+		@apply mb-3 flex items-start justify-between;
+	}
+
+	.users-page-overview-copy {
+		@apply flex-1 min-w-0;
+	}
+
+	.users-page-overview-title {
+		@apply mb-2 text-xs font-medium uppercase tracking-wide text-text-muted;
+	}
+
+	.users-page-overview-value {
+		@apply text-2xl font-bold text-heading;
+	}
+
+	.users-page-overview-value-text {
+		@apply text-base font-bold text-heading leading-tight truncate;
+	}
+
+	.users-page-overview-icon {
+		@apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg;
+	}
+
+	.users-page-overview-icon-all {
+		@apply bg-accent/10 text-accent;
+	}
+
+	.users-page-overview-icon-admins {
+		@apply bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400;
+	}
+
+	.users-page-overview-icon-editors {
+		@apply bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400;
+	}
+
+	.users-page-overview-icon-latest {
+		@apply bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400;
+	}
+
+	.users-page-overview-icon-glyph {
+		@apply h-4 w-4;
+	}
+
+	.users-page-overview-note {
+		@apply text-xs text-text-muted truncate;
+	}
+
+	/* Main Panel */
+	.users-page-panel {
+		@apply overflow-hidden rounded-lg border border-stroke bg-surface shadow-xs;
+	}
+
+	.users-page-panel-header {
+		@apply flex flex-col gap-3 border-b border-stroke bg-surface px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between;
+	}
+
+	.users-page-panel-header-main {
+		@apply flex items-center gap-2.5;
+	}
+
+	.users-page-panel-title {
+		@apply text-sm font-semibold text-heading;
+	}
+
+	.users-page-panel-count {
+		@apply inline-flex items-center rounded-full border border-accent/15 bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent;
+	}
+
+	.users-page-panel-state {
+		@apply p-12 text-center;
+	}
+
+	.users-page-panel-error {
+		@apply p-6 text-sm text-red-600 dark:text-red-300;
+	}
+
+	.users-page-empty-icon {
+		@apply mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-surface-alt text-text-muted ring-1 ring-stroke;
+	}
+
+	.users-page-empty-title {
+		@apply text-base font-semibold text-heading;
+	}
+
+	.users-page-empty-summary {
+		@apply mt-1 text-sm text-text-muted max-w-sm mx-auto;
+	}
+
+	.users-page-table-scroll {
+		@apply overflow-x-auto;
+	}
+
+	.users-page-table {
+		@apply min-w-full table-auto divide-y divide-stroke;
+	}
+
+	.users-page-table-head {
+		@apply bg-table-head border-b border-stroke;
+	}
+
+	.users-page-table-head-row {
+		@apply text-xs font-semibold uppercase tracking-wide text-table-head-text;
+		text-align: start;
+	}
+
+	.users-page-table-heading {
+		@apply px-5 py-2.5 align-middle;
+		text-align: start;
+	}
+
+	.users-page-table-heading-end {
+		@apply px-5 py-2.5 align-middle;
+		text-align: end;
+	}
+
+	.users-page-table-body {
+		@apply divide-y divide-stroke/60 bg-surface;
+	}
+
+	.users-page-table-row {
+		@apply transition-colors hover:bg-surface-alt/40;
+	}
+
+	.users-page-table-cell {
+		@apply px-5 py-3.5 align-middle;
+		text-align: start;
+	}
+
+	.users-page-table-cell-meta {
+		@apply px-5 py-3.5 align-middle text-xs text-text-muted;
+		text-align: start;
+	}
+
+	.users-page-table-cell-actions {
+		@apply px-5 py-3.5 align-middle;
+		text-align: end;
+	}
+
+	.users-page-col-user {
+		@apply w-auto min-w-50;
+	}
+
+	.users-page-col-role {
+		@apply w-36 min-w-30;
+	}
+
+	.users-page-col-created {
+		@apply w-48 min-w-40;
+	}
+
+	.users-page-col-actions {
+		@apply w-28 min-w-25;
+	}
+
+	.users-page-user {
+		@apply flex w-full items-center justify-start gap-3;
+	}
+
+	.users-page-avatar {
+		@apply shrink-0 rounded-full ring-1 ring-stroke/70;
+	}
+
+	.users-page-user-copy {
+		@apply min-w-0 flex-1;
+		text-align: start;
+	}
+
+	.users-page-user-name {
+		@apply flex items-center gap-2;
+	}
+
+	.users-page-self-badge {
+		@apply inline-flex items-center rounded-md border border-accent/20 bg-accent/10 px-1.5 py-px text-[10px] font-semibold text-accent;
+	}
+
+	.users-page-user-meta {
+		@apply mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-text-muted;
+	}
+
+	.users-page-user-username {
+		@apply text-xs font-medium text-heading/80;
+	}
+
+	.users-page-user-dot {
+		@apply text-text-muted/40 text-[10px];
+	}
+
+	.users-page-user-email {
+		@apply text-xs text-text-muted;
+	}
+
+	.users-page-role-badge {
+		@apply inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium;
+	}
+
+	.users-page-role-badge-admin {
+		@apply border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-400;
+	}
+
+	.users-page-role-badge-editor {
+		@apply border-blue-500/20 bg-blue-500/10 text-blue-700 dark:text-blue-400;
+	}
+
+	.users-page-role-badge-custom {
+		@apply border-purple-500/20 bg-purple-500/10 text-purple-700 dark:text-purple-400;
+	}
+
+	.users-page-date-primary {
+		@apply block text-xs font-semibold text-heading;
+		unicode-bidi: -moz-plaintext;
+		unicode-bidi: plaintext;
+	}
+
+	.users-page-date-exact {
+		@apply block text-[11px] text-text-muted/80 mt-0.5;
+		unicode-bidi: -moz-plaintext;
+		unicode-bidi: plaintext;
+	}
+
+	.users-page-actions {
+		@apply flex items-center justify-end gap-1.5;
+	}
+
+	.users-page-action-button {
+		@apply inline-flex h-7.5 w-7.5 items-center justify-center rounded-lg border border-transparent bg-transparent text-text-muted transition-colors hover:border-stroke hover:bg-surface-alt hover:text-heading focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-30;
+	}
+
+	.users-page-action-delete {
+		@apply text-text-muted hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 focus:ring-rose-500/20 dark:hover:border-rose-500/20 dark:hover:bg-rose-950/30 dark:hover:text-rose-400;
+	}
+
+	/* Dialog */
+	.users-page-dialog {
+		@apply relative z-50;
+	}
+
+	.users-page-dialog-wrapper {
+		@apply fixed inset-0 flex items-center justify-center p-4;
+	}
+
+	.users-page-dialog-panel {
+		@apply flex max-h-full w-full max-w-xl flex-col rounded-lg border border-stroke bg-surface shadow-2xl sm:max-h-[90vh];
+	}
+
+	.users-page-dialog-header {
+		@apply flex shrink-0 items-start justify-between gap-4 border-b border-stroke px-6 py-5;
+	}
+
+	.users-page-dialog-heading {
+		@apply flex min-w-0 items-start gap-3;
+	}
+	.users-page-dialog-icon {
+		@apply flex size-10 shrink-0 items-center justify-center rounded-xl border border-selected-border bg-selected text-accent;
+	}
+	.users-page-dialog-title {
+		@apply text-lg font-semibold leading-6 text-heading;
+	}
+
+	.users-page-dialog-summary {
+		@apply mt-1 text-[13px] leading-5 text-text-muted;
+	}
+
+	.users-page-dialog-close {
+		@apply inline-flex h-7.5 w-7.5 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-alt hover:text-heading;
+	}
+
+	.users-page-dialog-form {
+		@apply space-y-4 overflow-y-auto px-6 py-5;
+	}
+
+	.users-page-dialog-error {
+		@apply rounded-lg border border-red-500/20 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300;
+	}
+
+	.users-page-dialog-grid {
+		@apply grid gap-3.5 sm:grid-cols-2;
+	}
+
+	.users-page-dialog-row {
+		@apply min-w-0;
+	}
+
+	.users-page-dialog-actions {
+		@apply flex gap-2.5 border-t border-stroke pt-4;
+	}
+
+	.users-page-dialog-actions-start {
+		@apply justify-start;
+	}
+
+	.users-page-dialog-actions-end {
+		@apply justify-end;
+	}
+
+	/* ─── Manage Roles & Capabilities Slide-Over Drawer ─── */
+	.users-roles-drawer-layout {
+		@apply pointer-events-none fixed inset-y-0 flex max-w-full;
+	}
+
+	.users-roles-drawer-layout-ltr {
+		@apply right-0 pl-0 sm:pl-16;
+	}
+
+	.users-roles-drawer-layout-rtl {
+		@apply left-0 pr-0 sm:pr-16;
+	}
+
+	.users-roles-drawer-panel {
+		@apply max-w-2xl;
+	}
+
+	.users-roles-drawer-subtitle {
+		@apply mt-0.5 text-xs text-text-muted;
+	}
+
+	.users-roles-drawer-content {
+		@apply p-4 sm:p-6 space-y-6;
+	}
+
+	.users-roles-tab {
+		@apply inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold text-text-muted transition-all hover:bg-surface-alt hover:text-heading;
+	}
+
+	.users-roles-tab-active {
+		@apply bg-selected text-selected-ink ring-1 ring-selected-border hover:bg-selected hover:text-selected-ink;
+	}
+
+	.users-roles-tab-badge-customized {
+		@apply rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent;
+	}
+
+	.users-roles-tab-badge-default {
+		@apply rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-medium text-text-muted;
+	}
+
+	.users-roles-group-header {
+		@apply flex items-center justify-between border-b border-stroke bg-surface-alt/70 px-4 py-3;
+	}
+
+	.users-roles-capability-card {
+		@apply flex items-start justify-between gap-3 p-4 transition-colors hover:bg-surface-alt/30;
+	}
+}

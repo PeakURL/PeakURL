@@ -1,0 +1,31 @@
+@layer components {
+	.verification-code-input {
+		@apply flex w-full items-center justify-center gap-2 sm:gap-2.5;
+	}
+
+	.verification-code-input-field {
+		@apply h-12 w-0 min-w-0 flex-1 rounded-lg border text-center text-lg font-semibold tabular-nums text-heading outline-none transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 sm:h-14 sm:text-xl;
+	}
+
+	.verification-code-input-field:focus {
+		border-color: var(--color-field-focus);
+		background-color: var(--color-field-bg);
+		box-shadow: inset 0 0 0 1px var(--color-field-focus);
+	}
+
+	.verification-code-input-field-filled {
+		border-color: var(--color-field-border);
+		background-color: var(--color-selected);
+		box-shadow: none;
+	}
+
+	.verification-code-input-field-highlighted {
+		border-color: var(--color-field-border);
+		background-color: var(--color-field-bg);
+		box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+	}
+
+	.verification-code-input-field-idle {
+		@apply border-field-border bg-field-bg;
+	}
+}

@@ -1,0 +1,45 @@
+@layer components {
+	.form-field {
+		@apply space-y-2 w-full min-w-0 max-w-full box-border;
+	}
+
+	.form-field-label {
+		@apply block text-sm font-semibold text-heading;
+		text-align: start;
+	}
+
+	.field-required-indicator {
+		@apply text-red-500;
+	}
+
+	.form-field-control {
+		@apply relative w-full min-w-0 max-w-full box-border;
+	}
+
+	.form-field-icon {
+		@apply pointer-events-none absolute inset-y-0 flex items-center text-muted;
+	}
+
+	.form-field-password-toggle {
+		@apply pointer-events-auto cursor-pointer rounded-md p-2 text-text-muted transition-colors hover:text-heading focus-visible:outline-2 focus-visible:outline-accent;
+	}
+
+	.form-field-control-error,
+	.form-field-input-error {
+		@apply border-red-500;
+	}
+
+	.form-field-input-no-icon {
+		@apply px-4;
+	}
+
+	.form-field-error {
+		@apply flex items-center gap-1.5 text-sm font-medium text-red-600 dark:text-red-400;
+		text-align: start;
+	}
+
+	.form-field-helper {
+		@apply text-xs text-muted;
+		text-align: start;
+	}
+}

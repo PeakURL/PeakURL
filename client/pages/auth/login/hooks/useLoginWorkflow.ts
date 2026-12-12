@@ -1,0 +1,159 @@
+import { useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
+
+import type { CaptchaWidgetRef } from "@/components";
+import { useSessionCheck } from "@/hooks";
+import { __ } from "@/i18n";
+import {
+	useLoginMutation,
+	useVerifyTwoFactorLoginMutation,
+} from "@/state/slices/api";
+import { getErrorMessage } from "@/shared/errors";
+import { isRelativeUrl, sanitizeUrl } from "@/shared/links";
+
+import { useFormSubmission } from "../../useFormSubmission";
+
+export function useLoginWorkflow() {
+	const location = useLocation();
+	const navigate = useNavigate();
+
+	const [identifier, setIdentifier] = useState("");
+	const [password, setPassword] = useState("");
+	const [rememberMe, setRememberMe] = useState(false);
+	const [token, setToken] = useState("");
+	const [backupCode, setBackupCode] = useState("");
+	const [useBackupMode, setUseBackupMode] = useState(false);
+	const [twoFactorRequired, setTwoFactorRequired] = useState(false);
+	const [formError, setFormError] = useState("");
+	const captchaRef = useRef<CaptchaWidgetRef>(null);
+
+	const [login] = useLoginMutation();
+	const [verifyLogin] = useVerifyTwoFactorLoginMutation();
+	const {
+		user: currentUser,
+		error,
+		connectionError,
+		isRetrying,
+		installRecovery,
+		isPending,
+		refetch,
+	} = useSessionCheck();
+
+	const redirectTo = useMemo(() => {
+		const searchParams = new URLSearchParams(location.search || "");
+		const redirectParam = sanitizeUrl(searchParams.get("redirect") || "");
+
+		if (redirectParam && isRelativeUrl(redirectParam)) {
+			return redirectParam;
+		}
+
+		return "/dashboard";
+	}, [location.search]);
+
+	const { handleSubmit, isSubmitting: submitPending } = useFormSubmission(
+		async () => {
+			setFormError("");
+
+			if (twoFactorRequired) {
+				const submittedCode = (
+					useBackupMode ? backupCode : token
+				).trim();
+
+				if (!submittedCode) {
+					setFormError(
+						useBackupMode
+							? __("Enter a backup code.")
+							: __("Enter the verification code.")
+					);
+					return;
+				}
+
+				try {
+					await verifyLogin({
+						identifier: identifier.trim(),
+						password,
+						rememberMe,
+						token: submittedCode,
+					}).unwrap();
+
+					navigate(redirectTo, { replace: true });
+				} catch (err) {
+					setFormError(
+						getErrorMessage(err, __("Verification failed."))
+					);
+				}
+				return;
+			}
+
+			if (!identifier.trim() || !password) {
+				setFormError(__("Username/email and password are required."));
+				return;
+			}
+
+			try {
+				let captchaToken: string | undefined = undefined;
+				if (captchaRef.current) {
+					captchaToken = await captchaRef.current.getToken();
+				}
+
+				const result = await login({
+					identifier: identifier.trim(),
+					password,
+					rememberMe,
+					captchaToken,
+				}).unwrap();
+
+				if (result.data?.requiresTwoFactor) {
+					setTwoFactorRequired(true);
+					setToken("");
+					setBackupCode("");
+					setUseBackupMode(false);
+					setFormError("");
+					return;
+				}
+
+				navigate(redirectTo, { replace: true });
+			} catch (err) {
+				setFormError(getErrorMessage(err, __("Invalid credentials.")));
+			}
+		}
+	);
+
+	const handleBackToSignIn = () => {
+		setTwoFactorRequired(false);
+		setToken("");
+		setBackupCode("");
+		setUseBackupMode(false);
+		setFormError("");
+	};
+
+	return {
+		identifier,
+		setIdentifier,
+		password,
+		setPassword,
+		rememberMe,
+		setRememberMe,
+		token,
+		setToken,
+		backupCode,
+		setBackupCode,
+		useBackupMode,
+		setUseBackupMode,
+		twoFactorRequired,
+		formError,
+		setFormError,
+		captchaRef,
+		currentUser,
+		error,
+		isRetrying,
+		isPending,
+		connectionError,
+		installRecovery,
+		submitPending,
+		redirectTo,
+		handleSubmit,
+		handleBackToSignIn,
+		refetch,
+	};
+}

@@ -1,0 +1,43 @@
+@layer components {
+	.plugins-tabs {
+		@apply flex items-center gap-1 overflow-x-auto max-w-full min-w-0;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	.plugins-tabs::-webkit-scrollbar {
+		display: none;
+	}
+
+	.plugins-tabs-button {
+		@apply relative shrink-0 px-3.5 py-2 text-xs font-medium transition-colors;
+	}
+
+	.plugins-tabs-button-active {
+		@apply text-accent font-semibold;
+	}
+
+	.plugins-tabs-button-inactive {
+		@apply text-text-muted hover:text-heading;
+	}
+
+	.plugins-tabs-button-content {
+		@apply inline-flex items-center gap-2;
+	}
+
+	.plugins-tabs-count {
+		@apply inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-1.5 text-[10px] font-semibold;
+	}
+
+	.plugins-tabs-count-active {
+		@apply bg-accent/10 text-accent;
+	}
+
+	.plugins-tabs-count-inactive {
+		@apply bg-surface-alt text-text-muted;
+	}
+
+	.plugins-tabs-indicator {
+		@apply absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-action;
+	}
+}

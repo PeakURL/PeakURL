@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Documentation
+    url: https://go.peakurl.org/docs
+    about: Installation, configuration guides, and API specifications.
+  - name: Security Vulnerability Report
+    url: https://peakurl.org/contact?topic=security&subject=Security+vulnerability+report
+    about: Confidential vulnerability disclosures for maintainer review.
+  - name: Technical Support
+    url: https://peakurl.org/contact?topic=support&subject=Support+inquiry
+    about: Assistance with deployment, configuration, or environment setup.
+  - name: Support Guidelines
+    url: https://github.com/PeakURL/PeakURL/blob/main/SUPPORT.md
+    about: Review support policies and defect reporting requirements.

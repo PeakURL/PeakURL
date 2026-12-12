@@ -1,0 +1,235 @@
+@layer components {
+	/* Headless UI controls the lifecycle, including which overlay owns focus. */
+	.dialog-backdrop {
+		@apply fixed inset-0 bg-overlay transition-opacity duration-260 ease-out data-leave:duration-180 data-closed:opacity-0 motion-reduce:transition-none;
+	}
+
+	.dialog-transition {
+		@apply transition-[opacity,scale] duration-240 ease-out data-leave:duration-170 data-closed:scale-[0.985] data-closed:opacity-0 motion-reduce:transition-none;
+	}
+
+	/* The drawer owns its directional offset. These timings work for either edge. */
+	.drawer-transition {
+		@apply transition-transform duration-300 ease-[cubic-bezier(0.2,0.75,0.25,1)] data-leave:duration-220 data-leave:ease-in motion-reduce:transition-none;
+	}
+
+	.navigation-active-indicator {
+		position: relative;
+	}
+	.navigation-active-indicator::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		inset-block: 0.5rem;
+		width: 3px;
+		border-radius: 999px;
+		background-color: var(--color-navigation-indicator);
+		pointer-events: none;
+	}
+
+	.badge {
+		@apply inline-flex items-center gap-1 rounded-full border border-(--color-stroke) px-2 py-1 text-xs font-medium transition-colors select-none dark:border-(--color-stroke-strong);
+	}
+
+	.badge-success {
+		@apply bg-(--color-success-soft) text-(--color-success);
+	}
+
+	.badge-error {
+		@apply bg-(--color-error-soft) text-(--color-error);
+	}
+
+	.badge-warning {
+		@apply bg-(--color-warning-soft) text-(--color-warning);
+	}
+
+	.badge-info {
+		@apply bg-(--color-info-soft) text-(--color-info);
+	}
+
+	.icon-brand-slack {
+		color: var(--slack-color);
+	}
+
+	.icon-brand-discord {
+		color: var(--discord-color);
+	}
+
+	.icon-brand-zapier {
+		color: var(--zapier-color);
+	}
+
+	.icon-brand-google {
+		color: var(--google-color);
+	}
+
+	.glass {
+		@apply border border-(--color-stroke) bg-surface/80;
+	}
+
+	.header-modern {
+		@apply bg-surface shadow-sm ring-1 ring-(--color-stroke)/40;
+	}
+
+	.stats-card {
+		@apply relative overflow-hidden rounded-lg bg-surface p-6 shadow-sm ring-1 ring-(--color-stroke)/40 transition;
+	}
+
+	.form-control-base {
+		color-scheme: light;
+		@apply h-10 w-full min-w-0 rounded-lg border border-field-border bg-field-bg px-4 py-2 text-sm text-heading placeholder:text-field-placeholder outline-none transition-colors;
+	}
+
+	.form-control-base:is(
+		[type="date"],
+		[type="datetime-local"],
+		[type="month"],
+		[type="time"],
+		[type="week"]
+	) {
+		-moz-appearance: none;
+		appearance: none;
+		-webkit-appearance: none;
+		min-height: 2.5rem;
+		background-color: var(--color-field-bg);
+	}
+
+	.dark .form-control-base {
+		color-scheme: dark;
+	}
+
+	.dark
+		.form-control-base:is(
+			[type="date"],
+			[type="datetime-local"],
+			[type="month"],
+			[type="time"],
+			[type="week"]
+		)::-webkit-calendar-picker-indicator {
+		opacity: 0.8;
+	}
+
+	.form-control-compact {
+		@apply px-3 py-2;
+	}
+
+	.form-control-roomy {
+		@apply px-4 py-3;
+	}
+
+	.field-with-inline-start-icon {
+		@apply pl-8 pr-3;
+	}
+
+	html[dir="rtl"] .field-with-inline-start-icon {
+		@apply pl-3 pr-8;
+	}
+
+	.inline-start-icon-slot {
+		@apply left-0 pl-2.5 pr-0;
+		right: auto;
+	}
+
+	html[dir="rtl"] .inline-start-icon-slot {
+		@apply right-0 pl-0 pr-2.5;
+		left: auto;
+	}
+
+	.field-with-inline-end-icon {
+		@apply pr-10;
+	}
+
+	html[dir="rtl"] .field-with-inline-end-icon {
+		@apply pl-10 pr-3;
+	}
+
+	.inline-end-icon-slot {
+		@apply right-0 pr-1;
+		left: auto;
+	}
+
+	html[dir="rtl"] .inline-end-icon-slot {
+		@apply left-0 pl-1 pr-0;
+		right: auto;
+	}
+
+	.content-area {
+		@apply bg-bg dark:bg-gray-900;
+	}
+
+	.focus-ring {
+		@apply focus:ring-accent focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+	}
+
+	.text-gradient-primary {
+		@apply bg-linear-to-r from-primary-800 via-primary-600 to-primary-400 bg-clip-text text-transparent;
+	}
+
+	.text-gradient-success {
+		@apply bg-linear-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent;
+	}
+
+	.text-gradient-warning {
+		@apply bg-linear-to-r from-amber-600 via-orange-600 to-red-600 bg-clip-text text-transparent;
+	}
+
+	.text-gradient-pink {
+		@apply bg-linear-to-r from-pink-600 via-rose-600 to-red-600 bg-clip-text text-transparent;
+	}
+}
+
+/* Field states are shared by public forms, dashboard pages, and portals. */
+@layer utilities {
+	.form-control-base:where(
+			:not(
+				:disabled,
+				[readonly],
+				[aria-invalid="true"],
+				.form-field-control-error,
+				.form-field-input-error
+			)
+		):hover:not(:focus),
+	.page-size-control-editor:hover:not(:focus-within) {
+		border-color: var(--color-field-border-hover);
+	}
+
+	:is(.form-control-base, .page-size-control-input)::placeholder {
+		color: var(--color-field-placeholder);
+		opacity: 1;
+	}
+
+	.form-control-base:is(:disabled, [readonly]) {
+		background-color: var(--color-field-readonly-bg);
+	}
+
+	.form-control-base:disabled {
+		color: var(--color-field-disabled-text);
+		cursor: not-allowed;
+		opacity: 1;
+	}
+
+	:is(input, textarea):is(
+		.form-field-control-error,
+		.form-field-input-error,
+		[aria-invalid="true"]
+	) {
+		border-color: var(--color-error);
+	}
+
+	.form-control-base:focus:not(:disabled),
+	.select-trigger-open:not(:disabled),
+	.page-size-control-editor:focus-within {
+		outline: none;
+		border-color: var(--color-field-focus);
+		box-shadow: inset 0 0 0 1px var(--color-field-focus);
+	}
+
+	:is(input, textarea):is(
+			.form-field-control-error,
+			.form-field-input-error,
+			[aria-invalid="true"]
+		):focus:not(:disabled) {
+		border-color: var(--color-error);
+		box-shadow: inset 0 0 0 1px var(--color-error);
+	}
+}

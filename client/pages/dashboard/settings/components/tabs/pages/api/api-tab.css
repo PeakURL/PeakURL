@@ -1,0 +1,87 @@
+@layer components {
+	.settings-api-endpoint-copy-button {
+		@apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-stroke bg-surface text-accent transition-colors hover:bg-selected focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+	}
+
+	.settings-api-endpoint {
+		@apply flex min-w-0 items-center gap-2;
+	}
+	.settings-api-endpoint > .form-field {
+		@apply flex-1;
+	}
+	.settings-api-endpoint-value {
+		@apply border-stroke bg-surface-alt font-mono;
+	}
+
+	.settings-api .settings-api-endpoint-section {
+		@apply gap-0 overflow-hidden border border-stroke p-0;
+	}
+	.settings-api-endpoint-section > .settings-section-header {
+		@apply rounded-none border-b border-stroke/70 bg-surface p-4 sm:p-5;
+	}
+	.settings-api-endpoint-section > .settings-api-endpoint {
+		@apply bg-surface-alt/30 p-4 sm:p-5;
+	}
+	.settings-api-list-wrap {
+		@apply w-full overflow-hidden rounded-lg border border-stroke bg-surface shadow-2xs;
+	}
+	.settings-api-keys-list {
+		@apply m-0 w-full list-none divide-y divide-stroke/60 bg-surface p-0;
+	}
+	.settings-api-key-row {
+		@apply flex min-w-0 items-center justify-between gap-3 p-3.5 text-start transition-colors hover:bg-surface-alt/40 sm:gap-4 sm:p-4;
+	}
+	.settings-api-key-main {
+		@apply flex min-w-0 flex-1 items-center gap-3;
+	}
+	.settings-api-key-icon {
+		@apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent;
+	}
+	.settings-api-key-content {
+		@apply flex min-w-0 flex-1 flex-col gap-1;
+	}
+	.settings-api-key-heading {
+		@apply min-w-0;
+	}
+	.settings-api-key-title {
+		@apply block truncate text-sm font-semibold text-heading;
+	}
+	.settings-api-key-meta {
+		@apply flex min-w-0 flex-wrap items-center gap-2 text-xs text-text-muted;
+	}
+	.settings-api-key-value {
+		@apply inline-flex min-w-0 items-center rounded-md border border-stroke bg-surface-alt px-2 py-0.5 font-mono text-[11px] font-medium text-heading select-all;
+		overflow-wrap: anywhere;
+	}
+	.settings-api-key-meta-dot {
+		@apply text-text-muted/60;
+	}
+	.settings-api-key-date {
+		@apply shrink-0 text-xs text-text-muted;
+	}
+	.settings-api-key-actions {
+		@apply flex shrink-0 items-center;
+	}
+	.settings-api-key-delete-button {
+		@apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stroke/70 bg-surface text-text-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:gap-1.5 sm:px-2.5 dark:border-stroke/60 dark:bg-surface-alt/40 dark:hover:border-red-900/40 dark:hover:bg-red-500/15 dark:hover:text-red-400;
+	}
+	.settings-api-key-delete-text {
+		@apply hidden sm:inline text-xs font-medium;
+	}
+
+	.settings-api-empty {
+		@apply flex items-start gap-3 rounded-lg border border-dashed border-stroke bg-surface-alt/30 p-5 text-start;
+	}
+
+	.settings-api-empty-icon {
+		@apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-stroke bg-surface text-text-muted;
+	}
+
+	.settings-api-empty-title {
+		@apply mb-1 text-sm font-medium text-heading;
+	}
+
+	.settings-api-empty-text {
+		@apply text-sm leading-6 text-text-muted;
+	}
+}

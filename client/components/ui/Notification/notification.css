@@ -1,0 +1,98 @@
+@layer components {
+	.notification-container {
+		@apply pointer-events-none fixed z-100 flex flex-col gap-2 overflow-y-auto overscroll-contain px-1 pt-1 pb-3;
+		--notification-offset: 0.5rem;
+		--notification-top: max(
+			var(--notification-offset),
+			env(safe-area-inset-top)
+		);
+		--notification-start: max(
+			var(--notification-offset),
+			env(safe-area-inset-left)
+		);
+		--notification-end: max(
+			var(--notification-offset),
+			env(safe-area-inset-right)
+		);
+		inset-block-start: var(--notification-top);
+		inset-inline-end: var(--notification-end);
+		inline-size: min(
+			26rem,
+			calc(100% - var(--notification-start) - var(--notification-end))
+		);
+		max-block-size: calc(
+			100dvh - var(--notification-top) -
+				max(var(--notification-offset), env(safe-area-inset-bottom))
+		);
+	}
+
+	.notification-container:dir(rtl) {
+		--notification-start: max(
+			var(--notification-offset),
+			env(safe-area-inset-right)
+		);
+		--notification-end: max(
+			var(--notification-offset),
+			env(safe-area-inset-left)
+		);
+	}
+
+	@media (width >= 40rem) {
+		.notification-container {
+			--notification-offset: 0.75rem;
+		}
+	}
+
+	.notification-card {
+		--notification-ink: var(--color-accent);
+		--notification-tint: var(--color-selected);
+		@apply pointer-events-auto relative shrink-0 overflow-hidden rounded-lg border border-stroke text-start shadow-md;
+		background-color: var(--color-surface-raised, var(--color-surface));
+	}
+
+	.notification-card-error {
+		--notification-ink: var(--color-error);
+		--notification-tint: var(--color-error-soft);
+	}
+
+	.notification-card-warning {
+		--notification-ink: var(--color-warning);
+		--notification-tint: var(--color-warning-soft);
+	}
+
+	.notification-content {
+		@apply flex items-start gap-3 p-3;
+	}
+
+	.notification-icon {
+		@apply grid size-9 shrink-0 place-items-center rounded-lg;
+		background: var(--notification-tint);
+		color: var(--notification-ink);
+	}
+
+	.notification-body {
+		@apply min-w-0 flex-1 self-center space-y-1;
+		overflow-wrap: anywhere;
+	}
+
+	.notification-title {
+		@apply text-sm leading-5 font-semibold text-heading;
+	}
+
+	.notification-message {
+		@apply text-xs leading-5 text-text-muted;
+	}
+
+	.notification-close {
+		@apply grid size-10 shrink-0 cursor-pointer place-items-center self-start rounded-lg text-text-muted transition-colors hover:bg-surface-alt hover:text-heading focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:size-8 motion-reduce:transition-none;
+	}
+
+	.notification-progress {
+		@apply h-0.5 bg-surface-alt motion-reduce:hidden;
+	}
+
+	.notification-progress-bar {
+		@apply h-full origin-left rtl:origin-right;
+		background: var(--notification-ink);
+	}
+}

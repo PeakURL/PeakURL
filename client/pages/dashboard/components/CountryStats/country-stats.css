@@ -1,0 +1,72 @@
+@layer components {
+	.dashboard-countries {
+		@apply rounded-lg border border-stroke bg-surface p-5;
+	}
+
+	.dashboard-countries-title {
+		@apply mb-4 text-base font-semibold text-heading;
+	}
+
+	.dashboard-countries-empty {
+		@apply py-8 text-center;
+	}
+
+	.dashboard-countries-empty-text {
+		@apply text-sm text-text-muted;
+	}
+
+	.dashboard-countries-map {
+		@apply mb-4 overflow-hidden rounded-lg border border-stroke bg-bg/60;
+		height: clamp(11rem, 27vw, 21rem);
+	}
+
+	.dashboard-countries-map .world-map {
+		@apply rounded-none bg-transparent;
+	}
+
+	.dashboard-countries-map .world-map-legend {
+		@apply hidden;
+	}
+
+	.dashboard-countries-map .world-map-controls {
+		@apply top-3 gap-1.5;
+		inset-inline-end: 0.75rem;
+	}
+
+	.dashboard-countries-map .world-map-control {
+		@apply h-8 w-8 rounded-md shadow-sm;
+	}
+
+	.dashboard-countries-map .world-map-control-icon {
+		@apply h-4 w-4;
+	}
+
+	.dashboard-countries-list {
+		@apply max-h-80 divide-y divide-stroke overflow-y-auto rounded-lg border border-stroke bg-bg/60;
+	}
+
+	.dashboard-countries-row {
+		@apply grid grid-cols-[1rem_auto_minmax(0,1fr)_auto_auto] items-center gap-2 px-2.5 py-2.5 text-sm sm:grid-cols-[2rem_auto_minmax(0,1fr)_auto_auto] sm:gap-3 sm:px-3;
+	}
+
+	.dashboard-countries-row-rank {
+		@apply text-xs font-semibold tabular-nums text-text-muted;
+	}
+
+	.dashboard-countries-row-flag {
+		@apply text-lg leading-none;
+	}
+
+	.dashboard-countries-row-name {
+		@apply min-w-0 text-sm font-medium text-heading;
+		overflow-wrap: anywhere;
+	}
+
+	.dashboard-countries-row-percentage {
+		@apply text-sm tabular-nums text-text-muted;
+	}
+
+	.dashboard-countries-row-count {
+		@apply text-end sm:min-w-12 font-semibold tabular-nums text-heading;
+	}
+}

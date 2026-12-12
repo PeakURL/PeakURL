@@ -1,0 +1,25 @@
+/* Dashboard portals inherit these rules through the body class. */
+@layer utilities {
+	.page-dashboard {
+		color-scheme: light;
+	}
+
+	.dark .page-dashboard {
+		color-scheme: dark;
+	}
+
+	.page-dashboard input:is([type="checkbox"], [type="radio"]) {
+		accent-color: var(--color-field-focus);
+	}
+
+	.page-dashboard input:is([type="checkbox"], [type="radio"]):focus-visible {
+		outline: 2px solid var(--color-field-focus);
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+
+	.page-dashboard .peer:focus-visible + .capability-switch-track {
+		outline: 2px solid var(--color-field-focus);
+		outline-offset: 2px;
+	}
+}

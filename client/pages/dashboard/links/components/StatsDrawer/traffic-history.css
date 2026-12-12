@@ -1,0 +1,147 @@
+@layer components {
+	.links-traffic-history {
+		@apply rounded-lg border border-stroke bg-surface-alt p-4;
+	}
+
+	.links-traffic-history-header {
+		@apply mb-4 flex flex-col gap-3 sm:gap-4;
+	}
+
+	.links-traffic-history-heading {
+		@apply min-w-0 space-y-1.5 sm:space-y-2;
+	}
+
+	.links-traffic-history-title {
+		@apply text-sm font-semibold text-heading;
+	}
+
+	.links-traffic-history-legend {
+		@apply flex flex-wrap gap-2;
+	}
+
+	.links-traffic-history-legend-item {
+		@apply inline-flex items-center gap-1.5 rounded-md border border-stroke bg-surface px-2.5 py-1 text-xs text-text-muted;
+	}
+
+	.links-traffic-history-legend-item strong {
+		@apply font-semibold text-heading;
+	}
+
+	.links-traffic-history-legend-dot {
+		@apply h-2 w-2 rounded-full;
+	}
+
+	.links-traffic-history-legend-dot-clicks {
+		@apply bg-chart-1;
+	}
+
+	.links-traffic-history-legend-dot-unique {
+		@apply bg-chart-2;
+	}
+
+	.links-traffic-history-toolbar {
+		@apply flex flex-wrap items-center gap-2;
+	}
+
+	.links-traffic-history-tools,
+	.links-traffic-history-series {
+		@apply flex min-w-0 grow flex-wrap gap-1 rounded-lg bg-surface p-1;
+	}
+
+	.links-traffic-history-tool-button {
+		@apply inline-flex flex-1 h-8 items-center justify-center gap-1.5 rounded px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:flex-initial;
+	}
+
+	.links-traffic-history-tool-button-current {
+		@apply bg-action text-action-foreground shadow-sm;
+	}
+
+	.links-traffic-history-tool-button-idle {
+		@apply text-text-muted hover:bg-surface-alt hover:text-heading;
+	}
+
+	.links-traffic-history-tool-icon {
+		@apply h-3.5 w-3.5 shrink-0;
+	}
+
+	.links-traffic-history-ranges {
+		@apply flex min-w-0 grow flex-wrap gap-1 rounded-lg bg-surface p-1;
+	}
+
+	.links-traffic-history-range {
+		@apply inline-flex flex-1 items-center justify-center gap-1.5 rounded px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:flex-initial;
+	}
+
+	.links-traffic-history-range-current {
+		@apply bg-action text-action-foreground;
+	}
+
+	.links-traffic-history-range-idle {
+		@apply text-text-muted hover:text-heading;
+	}
+
+	.links-traffic-history-range-icon {
+		@apply h-3.5 w-3.5 shrink-0;
+	}
+
+	.links-traffic-history-custom {
+		@apply relative;
+	}
+
+	.links-traffic-history-custom-panel {
+		@apply z-50 rounded-lg border border-stroke bg-surface p-4 shadow-lg;
+		width: min(18rem, calc(100vw - 2rem));
+	}
+
+	.links-traffic-history-custom-header {
+		@apply mb-3;
+	}
+
+	.links-traffic-history-custom-title {
+		@apply text-sm font-semibold text-heading;
+	}
+
+	.links-traffic-history-date-grid {
+		@apply grid gap-3;
+	}
+
+	.links-traffic-history-date-field {
+		@apply grid gap-1.5 text-xs font-medium text-text-muted;
+	}
+
+	.links-traffic-history-date-field input {
+		@apply min-w-0 w-full px-3;
+	}
+
+	.links-traffic-history-custom-summary {
+		@apply mt-3 rounded-md bg-surface-alt px-2.5 py-2 text-xs text-text-muted;
+	}
+
+	.links-traffic-history-custom-actions {
+		@apply mt-3 flex justify-end;
+	}
+
+	.links-traffic-history-custom-apply {
+		@apply inline-flex h-8 items-center justify-center rounded bg-action px-3 text-xs font-medium text-action-foreground transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent hover:bg-action-hover;
+	}
+
+	.links-traffic-history-canvas-wrap {
+		@apply relative h-72;
+	}
+
+	.links-traffic-history-canvas-wrap .traffic-chart {
+		@apply h-full;
+	}
+
+	.links-traffic-history-loading {
+		@apply absolute inset-0 z-10 flex items-center justify-center bg-surface-alt/50;
+	}
+
+	.links-traffic-history-spinner {
+		@apply h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent;
+	}
+
+	.links-traffic-history-empty {
+		@apply flex h-full items-center justify-center rounded-lg border border-dashed border-stroke bg-surface text-sm text-text-muted;
+	}
+}

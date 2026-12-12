@@ -1,0 +1,41 @@
+@layer components {
+	.users-skeleton-stat-label {
+		@apply mb-2 h-4 w-20;
+	}
+
+	.users-skeleton-stat-value {
+		@apply h-8 w-14;
+	}
+
+	.users-skeleton-stat-note {
+		@apply h-4 w-28;
+	}
+
+	.users-skeleton-count {
+		@apply h-5 w-8;
+	}
+
+	.users-skeleton-user-name {
+		@apply h-5 w-32 max-w-full;
+	}
+
+	.users-skeleton-user-email {
+		@apply mt-0.5 h-4 w-40 max-w-full;
+	}
+
+	.users-skeleton-badge {
+		@apply h-5.5 w-16 rounded-full;
+	}
+
+	.users-skeleton-date {
+		@apply h-4 w-20;
+	}
+
+	.users-skeleton-date-sub {
+		@apply mt-1 h-4 w-24;
+	}
+
+	.users-page-action-button.users-skeleton-action {
+		@apply bg-stroke/80 dark:bg-stroke/40;
+	}
+}

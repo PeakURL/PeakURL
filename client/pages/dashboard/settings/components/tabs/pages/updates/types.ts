@@ -1,0 +1,208 @@
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+
+import type { DatabaseStatus, UpdateIssue, UpdateStatusPayload } from "@/api";
+import type { TextDirection } from "@/i18n/types";
+
+export type { DatabaseStatus, UpdateIssue, UpdateStatusPayload } from "@/api";
+
+/**
+ * Text direction passed from the updates mount into all child components.
+ */
+export type UpdatesDirection = TextDirection;
+
+/**
+ * Tone tokens shared by the updates tab status UI.
+ */
+export type StatusTone = "info" | "success" | "error";
+
+/**
+ * Direction hint for values that mix localized labels with technical data.
+ */
+export type ValueDirection = "auto" | "ltr" | "rtl";
+
+/**
+ * Icon contract used by update status helper components.
+ */
+export type IconComponent = LucideIcon;
+
+/**
+ * Human-friendly release-install progress stages shown in the dashboard.
+ */
+export type ReleaseInstallStage =
+	| "preparing" //
+	| "downloading"
+	| "installing"
+	| "finishing";
+
+/**
+ * Single progress step shown while applying or reinstalling a release.
+ */
+export interface ReleaseInstallProgressStep {
+	id: ReleaseInstallStage;
+	label: string;
+	state: "complete" | "current" | "upcoming";
+}
+
+/**
+ * Render-ready progress state for a release install action.
+ */
+export interface ReleaseInstallProgressState {
+	title: string;
+	description: string;
+	steps: ReleaseInstallProgressStep[];
+}
+
+/**
+ * Render-ready state for an update or database badge.
+ */
+export interface BadgeState {
+	tone: StatusTone;
+	label: string;
+	title: string;
+	description: string;
+}
+
+/**
+ * Props for the updates tab container component.
+ */
+export interface UpdatesTabProps {
+	status?: UpdateStatusPayload | null;
+	errorMessage?: string | null;
+	isLoading: boolean;
+	isChecking: boolean;
+	isApplying: boolean;
+	isReinstalling: boolean;
+	isRepairing: boolean;
+	onCheck: () => void;
+	onApply: () => void;
+	onReinstall: () => void;
+	onRepair: () => void;
+}
+
+/**
+ * Props for the compact status badge component.
+ */
+export interface StatusBadgeProps {
+	tone?: StatusTone;
+	label: string;
+}
+
+/**
+ * Props for the section container used by update management.
+ */
+export interface UpdateSectionProps {
+	children: ReactNode;
+}
+
+/**
+ * Props for section headers in the updates tab.
+ */
+export interface SectionHeaderProps {
+	direction: UpdatesDirection;
+	title: string;
+	description?: string;
+	badge?: BadgeState | null;
+}
+
+/**
+ * Single key-value metric rendered in a metric grid.
+ */
+export interface MetricItem {
+	label: string;
+	value: string;
+	valueDirection?: ValueDirection;
+	action?: ReactNode;
+}
+
+/**
+ * Props for the updates-tab metric grid.
+ */
+export interface MetricGridProps {
+	direction: UpdatesDirection;
+	items: MetricItem[];
+}
+
+/**
+ * Props for the directional value renderer shared by metric and detail rows.
+ */
+export interface DirectionalValueProps {
+	children: ReactNode;
+	direction?: ValueDirection;
+}
+
+/**
+ * Props for the release or database status summary.
+ */
+export interface UpdateStatusProps {
+	direction: UpdatesDirection;
+	icon: IconComponent;
+	title: string;
+	description: string;
+	tone?: StatusTone;
+	details?: ReactNode;
+}
+
+/**
+ * Props for the update action button cluster.
+ */
+export interface UpdateActionsProps {
+	direction: UpdatesDirection;
+	updateAvailable: boolean;
+	reinstallAvailable: boolean;
+	canApply: boolean;
+	isLoading: boolean;
+	isChecking: boolean;
+	isApplying: boolean;
+	isReinstalling: boolean;
+	isRepairing: boolean;
+	disabledReason: string;
+	onCheck: () => void;
+	onApply: () => void;
+	onReinstall: () => void;
+}
+
+/**
+ * Props for a list of updater or schema issues.
+ */
+export interface IssueListProps {
+	direction: UpdatesDirection;
+	title: string;
+	issues: UpdateIssue[];
+}
+
+/**
+ * Props for the application-release management section.
+ */
+export interface ApplicationUpdatesProps {
+	direction: UpdatesDirection;
+	status?: UpdateStatusPayload | null;
+	appState: BadgeState;
+	updateAvailable: boolean;
+	reinstallAvailable: boolean;
+	canApply: boolean;
+	showReleaseMeta: boolean;
+	isLoading: boolean;
+	isChecking: boolean;
+	isApplying: boolean;
+	isReinstalling: boolean;
+	isRepairing: boolean;
+	onCheck: () => void;
+	onApply: () => void;
+	onReinstall: () => void;
+}
+
+/**
+ * Props for the database-schema management section.
+ */
+export interface DatabaseSchemaProps {
+	direction: UpdatesDirection;
+	databaseStatus?: DatabaseStatus | null;
+	databaseState: BadgeState;
+	visibleDatabaseIssues: UpdateIssue[];
+	isLoading: boolean;
+	isChecking: boolean;
+	isApplying: boolean;
+	isRepairing: boolean;
+	onRepair: () => void;
+}

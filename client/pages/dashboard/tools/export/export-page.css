@@ -1,0 +1,110 @@
+@layer components {
+	.export-page {
+		@apply space-y-4 pb-8 sm:space-y-5;
+	}
+
+	/* Hero Section */
+
+	/* Intro / Banner Card */
+	.export-page-intro {
+		@apply rounded-lg border border-stroke bg-surface p-4 shadow-sm transition-all duration-200 hover:border-stroke-strong;
+	}
+
+	.export-page-intro-layout {
+		@apply flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between;
+	}
+
+	.export-page-intro-copy {
+		@apply flex-1 min-w-0 space-y-1.5;
+		text-align: start;
+	}
+
+	.export-page-intro-title {
+		@apply text-base font-semibold text-heading;
+	}
+
+	.export-page-intro-text {
+		@apply text-sm leading-relaxed text-text-muted;
+	}
+
+	.export-page-intro-count {
+		@apply flex flex-col justify-center rounded-lg border border-stroke bg-surface-alt px-5 py-3 shrink-0 min-w-35;
+		text-align: start;
+	}
+
+	.export-page-intro-count-label {
+		@apply text-xs font-medium uppercase tracking-wide text-text-muted;
+	}
+
+	.export-page-intro-count-value {
+		@apply mt-1 text-2xl text-center font-bold text-heading;
+	}
+
+	/* Grid of Export Format Cards */
+	.export-page-grid {
+		@apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+	}
+
+	.export-card {
+		@apply flex h-full flex-col justify-between rounded-lg border border-stroke bg-surface p-4 transition-all duration-200 hover:border-stroke-strong hover:shadow-md;
+		text-align: start;
+	}
+
+	.export-card-copy {
+		@apply mb-3 space-y-1;
+	}
+
+	.export-card-title {
+		@apply text-base font-semibold text-heading;
+	}
+
+	.export-card-summary {
+		@apply text-sm leading-relaxed text-text-muted;
+	}
+
+	.export-card-footer {
+		@apply mt-auto flex items-center justify-between gap-3 border-t border-stroke/60 pt-3;
+	}
+
+	.export-card-format {
+		@apply text-xs font-medium text-text-muted truncate;
+	}
+
+	/* API Export Section */
+	.export-page-api {
+		@apply rounded-lg border border-stroke bg-surface p-5 shadow-sm transition-all duration-200 hover:border-stroke-strong;
+		text-align: start;
+	}
+
+	.export-page-api-header {
+		@apply flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between;
+	}
+
+	.export-page-api-title {
+		@apply text-base font-semibold text-heading;
+	}
+
+	.export-page-api-copy {
+		@apply mt-1 text-sm text-text-muted leading-relaxed;
+	}
+
+	.export-page-api-grid {
+		@apply mt-4 grid gap-3.5 lg:grid-cols-2;
+	}
+
+	.export-page-api-column {
+		@apply min-w-0 space-y-1.5;
+	}
+
+	.export-page-api-heading {
+		@apply flex items-center justify-between text-xs font-medium uppercase tracking-wide text-text-muted px-1;
+	}
+
+	.export-page-api-code-block {
+		@apply overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-3.5 text-xs font-mono text-gray-200 shadow-inner;
+		direction: ltr;
+		text-align: start;
+		unicode-bidi: -moz-plaintext;
+		unicode-bidi: plaintext;
+	}
+}

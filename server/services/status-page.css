@@ -1,0 +1,364 @@
+/* Shared by the dashboard and PHP public pages; dashboard theme tokens take precedence. */
+.status-page {
+	--status-bg: var(--color-bg, var(--background, #f3f8f7));
+	--status-surface: var(--color-surface, var(--surface, #ffffff));
+	--status-ink: var(--color-heading, var(--text-heading, #17373b));
+	--status-muted: var(--color-text-muted, var(--text-muted, #536c6a));
+	--status-line: var(--color-stroke, var(--border, #d5e4e0));
+	--status-accent: var(--color-accent, var(--primary, #126e68));
+	--status-soft: var(--color-selected, var(--selected-surface, #e1f3ee));
+	--status-action: var(--color-action, var(--primary, #126e68));
+	--status-action-ink: var(
+		--color-action-foreground,
+		var(--primary-foreground, #ffffff)
+	);
+	--status-action-hover: var(
+		--color-action-hover,
+		var(--primary-hover, #0e5c57)
+	);
+	background: var(--status-bg);
+	color: var(--status-ink);
+	font-family:
+		system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		Roboto,
+		sans-serif;
+	line-height: 1.6;
+	min-height: 100dvh;
+	-webkit-font-smoothing: antialiased;
+}
+html[data-status-theme="auto"] {
+	color-scheme: light dark;
+}
+html[data-status-theme="light"] {
+	color-scheme: light;
+}
+html[data-status-theme="dark"] {
+	color-scheme: dark;
+}
+.status-page *,
+.status-page *::before,
+.status-page *::after {
+	box-sizing: border-box;
+}
+.status-page {
+	margin: 0;
+}
+.status-container {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	width: min(100% - 64px, 1200px);
+	margin-inline: auto;
+}
+.status-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	min-height: 96px;
+	padding-block: 20px;
+	border-bottom: 1px solid var(--status-line);
+}
+.status-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 11px;
+	color: var(--status-ink);
+	text-decoration: none;
+}
+.status-brand img,
+.status-brand .status-brand-mark {
+	display: block;
+	flex: none;
+	width: 34px;
+	height: 34px;
+}
+.status-brand .status-brand-wordmark {
+	display: block;
+	flex: none;
+	width: auto;
+	height: 19px;
+}
+.status-brand-group {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	min-width: 0;
+}
+.status-tagline {
+	color: var(--status-muted);
+	font-size: 13px;
+	text-decoration: none;
+}
+.status-theme-toggle {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid var(--status-line);
+	border-radius: 12px;
+	background: var(--status-surface);
+	color: var(--status-ink);
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease,
+		transform 0.15s ease;
+}
+.status-theme-toggle:hover {
+	border-color: var(--border-strong, var(--status-muted));
+	background: var(--surface-muted, var(--status-soft));
+}
+.status-theme-toggle:active {
+	transform: scale(0.95);
+}
+.status-theme-toggle:focus-visible {
+	outline: 2px solid var(--status-accent);
+	outline-offset: 2px;
+}
+.status-theme-icon-moon,
+html[data-status-theme="dark"] .status-theme-icon-sun {
+	display: none;
+}
+html[data-status-theme="dark"] .status-theme-icon-moon {
+	display: block;
+}
+@media (prefers-color-scheme: dark) {
+	html[data-status-theme="auto"] .status-theme-icon-sun {
+		display: none;
+	}
+	html[data-status-theme="auto"] .status-theme-icon-moon {
+		display: block;
+	}
+}
+
+.status-main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	padding-block: clamp(40px, 7vh, 80px) 48px;
+}
+.status-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(32px, 6vw, 88px);
+	text-align: start;
+}
+.status-copy {
+	min-width: 0;
+}
+.status-eyebrow {
+	margin: 0 0 12px;
+	color: var(--status-accent);
+	font-size: 12px;
+	font-weight: 650;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.status-title {
+	margin: 0;
+	color: var(--status-ink);
+	font-size: clamp(32px, 3.5vw, 48px);
+	font-weight: 650;
+	letter-spacing: -0.035em;
+	line-height: 1.18;
+	text-wrap: balance;
+}
+.status-description {
+	max-width: 520px;
+	margin: 20px 0 0;
+	color: var(--status-muted);
+	font-size: 17px;
+	line-height: 1.8;
+	text-wrap: pretty;
+}
+.status-note {
+	max-width: 480px;
+	margin: 24px 0 0;
+	padding-block-start: 20px;
+	border-top: 1px solid var(--status-line);
+	color: var(--status-muted);
+	font-size: 13px;
+}
+.status-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 24px;
+}
+.status-artwork {
+	display: block;
+	width: 100%;
+	max-width: 500px;
+	height: auto;
+	margin-inline: auto;
+}
+.status-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 10px 20px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: var(--status-action);
+	color: var(--status-action-ink);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+.status-button:hover {
+	background: var(--status-action-hover);
+}
+.status-button:focus-visible,
+.status-page a:focus-visible {
+	outline: 2px solid var(--status-accent);
+	outline-offset: 4px;
+}
+.status-support {
+	margin-top: 56px;
+	padding-top: 28px;
+	border-top: 1px solid var(--status-line);
+}
+.status-support-title {
+	margin: 0 0 12px;
+	color: var(--status-ink);
+	font-size: 16px;
+	font-weight: 600;
+}
+.status-support p {
+	margin: 0;
+	color: var(--status-muted);
+	font-size: 14px;
+}
+.status-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 16px;
+	padding-block: 24px 32px;
+	border-top: 1px solid var(--status-line);
+	color: var(--status-muted);
+	font-size: 12px;
+}
+@media (max-width: 700px) {
+	.status-container {
+		width: calc(100% - 40px);
+	}
+	.status-header {
+		min-height: 88px;
+		padding-block: 16px;
+		flex-wrap: wrap;
+		gap: 8px 20px;
+	}
+	.status-main {
+		padding-block: 20px 28px;
+	}
+	.status-hero {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		text-align: center;
+	}
+	.status-artwork {
+		grid-row: 1;
+		width: min(100%, 280px);
+	}
+	.status-description {
+		font-size: 15px;
+		margin-inline: auto;
+	}
+	.status-title {
+		font-size: 30px;
+	}
+	.status-note {
+		margin-inline: auto;
+	}
+	.status-actions {
+		justify-content: center;
+	}
+	.status-support {
+		margin-top: 32px;
+	}
+	.status-footer {
+		justify-content: center;
+		padding-block: 20px;
+	}
+	.status-tagline {
+		font-size: 12px;
+	}
+}
+
+.status-support p {
+	overflow-wrap: anywhere;
+}
+
+.status-header .logo-name {
+	font-size: 20px;
+	font-weight: 700;
+}
+
+/* Password and security checks share a centered column with a small illustration. */
+.status-page-compact .status-main {
+	justify-content: center;
+	padding-block: 32px;
+}
+.status-page-compact .status-hero {
+	grid-template-columns: minmax(0, 1fr);
+	width: 100%;
+	max-width: 440px;
+	margin-inline: auto;
+	gap: 0;
+	text-align: start;
+}
+.status-page-compact .status-title {
+	font-size: clamp(28px, 3vw, 34px);
+}
+.status-page-compact .status-title,
+.status-page-compact .status-description {
+	text-align: center;
+	margin-inline: auto;
+}
+.status-page-compact .status-description {
+	margin-block-start: 12px;
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.status-access-artwork {
+	display: block;
+	width: 144px;
+	height: auto;
+	margin-inline: auto;
+	margin-block-end: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.status-access-artwork {
+		animation: status-artwork-float 3.2s ease-in-out infinite;
+	}
+	@keyframes status-artwork-float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-6px);
+		}
+	}
+}
+@media (max-width: 700px) {
+	.status-access-artwork {
+		width: 112px;
+		margin-block-end: 16px;
+	}
+}

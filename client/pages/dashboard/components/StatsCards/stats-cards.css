@@ -1,0 +1,50 @@
+@layer components {
+	.dashboard-stats-grid {
+		@apply grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-stroke bg-stroke md:grid-cols-4;
+	}
+
+	.dashboard-stats-card {
+		@apply min-w-0 bg-surface px-4 py-4 sm:px-5;
+	}
+
+	.dashboard-stats-card-title {
+		@apply text-sm font-medium text-text-muted;
+		overflow-wrap: anywhere;
+	}
+
+	.dashboard-stats-card-value {
+		@apply mt-2 text-3xl leading-9 font-semibold tabular-nums text-heading;
+	}
+
+	.dashboard-stats-card-change {
+		@apply mt-2 flex min-h-6 flex-wrap items-center gap-x-2 gap-y-1;
+	}
+
+	.dashboard-stats-change {
+		@apply rounded px-1.5 py-0.5 text-xs font-semibold tabular-nums;
+	}
+
+	.dashboard-stats-change-positive {
+		@apply bg-success/10 text-success;
+	}
+
+	.dashboard-stats-change-negative {
+		@apply bg-error/10 text-error;
+	}
+
+	.dashboard-stats-change-neutral {
+		@apply bg-surface-alt text-text-muted;
+	}
+
+	.dashboard-stats-change-note {
+		@apply text-xs text-text-muted;
+	}
+
+	.dashboard-stats-value-placeholder {
+		@apply h-9 w-20;
+	}
+
+	.dashboard-stats-change-placeholder {
+		@apply h-4 w-24;
+	}
+}

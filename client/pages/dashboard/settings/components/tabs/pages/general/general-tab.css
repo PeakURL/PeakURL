@@ -1,0 +1,169 @@
+@layer components {
+	.settings-general-form {
+		@apply grid items-start gap-5;
+		max-inline-size: 70rem;
+	}
+
+	.settings-general-with-site {
+		max-inline-size: 70rem;
+	}
+
+	.settings-general-row,
+	.settings-general-primary,
+	.settings-general-column {
+		@apply grid min-w-0 items-start gap-5;
+	}
+
+	.settings-general-row .settings-section {
+		container: settings-content / inline-size;
+	}
+
+	@container settings-content (min-width: 56rem) {
+		.settings-general-with-site .settings-general-row {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		}
+
+		.settings-general-profile > .settings-grid {
+			@apply grid-cols-2;
+		}
+	}
+
+	.settings-general-field-full {
+		@apply space-y-2 col-span-full;
+	}
+
+	.settings-general-help-text {
+		@apply mt-2;
+	}
+
+	.settings-general-field-full .form-field-helper {
+		overflow-wrap: anywhere;
+	}
+
+	.settings-general-bio-field {
+		@apply space-y-2 col-span-full;
+	}
+
+	.settings-general-bio-input {
+		@apply min-h-24;
+	}
+
+	.settings-general-readonly-label {
+		@apply flex items-center gap-2;
+	}
+
+	.settings-general-readonly-note {
+		@apply rounded-full bg-surface-alt px-2 py-0.5 text-[11px] font-medium text-text-muted;
+	}
+
+	.settings-general-readonly-input {
+		@apply cursor-not-allowed border-stroke bg-surface-alt text-text-muted opacity-100;
+	}
+
+	.settings-general-readonly-input:focus {
+		border-color: var(--color-stroke);
+		box-shadow: none;
+	}
+
+	.settings-general-timezone-options {
+		@apply max-h-72;
+	}
+
+	.settings-branding-fields {
+		@apply grid min-w-0 grid-cols-1 gap-5;
+	}
+	.settings-image-upload {
+		@apply grid min-w-0 grid-cols-1 items-start gap-3;
+	}
+	.settings-image-upload + .settings-image-upload {
+		@apply border-t border-stroke/70 pt-5;
+	}
+	.settings-image-preview {
+		@apply relative flex min-w-0 items-center gap-2 rounded-lg border border-stroke bg-surface-alt p-2 text-text-muted;
+	}
+	.settings-image-upload-landscape .settings-image-preview {
+		@apply w-full max-w-64 justify-center overflow-hidden p-0;
+		aspect-ratio: 1200 / 630;
+	}
+	.settings-image-remove {
+		@apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-stroke bg-surface text-heading transition-colors hover:text-error focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50;
+	}
+	.settings-image-upload-landscape .settings-image-remove {
+		@apply absolute bottom-2 end-2;
+	}
+	.settings-favicon-asset {
+		@apply h-8 w-8 shrink-0;
+	}
+	.settings-browser-preview {
+		@apply flex min-w-0 flex-1 items-center gap-2 rounded-md border border-stroke bg-surface px-2 py-1.5;
+	}
+	.settings-browser-favicon {
+		@apply block h-4 w-4 shrink-0 bg-contain bg-center bg-no-repeat;
+		background-image: var(--preview-image-url);
+	}
+	.settings-browser-title {
+		@apply min-w-0 flex-1 truncate text-xs font-medium text-heading;
+	}
+	.settings-browser-close {
+		@apply shrink-0 text-text-muted;
+	}
+
+	.settings-image-thumbnail {
+		@apply block h-full w-full bg-contain bg-center bg-no-repeat;
+		background-image: var(--preview-image-url);
+	}
+	.settings-image-content {
+		@apply min-w-0 space-y-1.5;
+	}
+	.settings-image-title {
+		@apply text-sm font-semibold text-heading;
+	}
+	.settings-image-actions {
+		@apply flex flex-wrap items-center gap-2;
+	}
+	.settings-image-filename {
+		@apply max-w-full break-all text-xs text-text-muted;
+	}
+	.settings-image-input {
+		@apply sr-only;
+	}
+}
+
+@layer utilities {
+	.settings-general-form
+		[aria-busy="true"]
+		:is(.form-field-input, .form-field-textarea, .select-trigger) {
+		@apply border-stroke bg-surface-muted opacity-100;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.settings-general-form
+		[aria-busy="true"]
+		:is(.form-field-control, .select-trigger) {
+		position: relative;
+	}
+
+	.settings-general-form
+		[aria-busy="true"]
+		:is(.form-field-control, .select-trigger)::after {
+		@apply pointer-events-none motion-safe:animate-pulse absolute start-4 top-3.5 h-3 w-2/5 max-w-28 rounded-sm bg-stroke-strong/55;
+		content: "";
+	}
+
+	.settings-general-form
+		[aria-busy="true"]
+		.settings-general-bio-field
+		.form-field-control::after {
+		@apply w-3/5 max-w-60;
+	}
+
+	.settings-general-form [aria-busy="true"] .settings-general-bio-input {
+		resize: none;
+	}
+
+	.settings-general-form [aria-busy="true"] :is(input, textarea)::placeholder,
+	.settings-general-form [aria-busy="true"] .select-chevron {
+		visibility: hidden;
+	}
+}

@@ -1,0 +1,515 @@
+import { useMemo, useState, type SubmitEvent } from "react";
+import { AlertCircle, CheckCircle2, Trash2, Zap } from "lucide-react";
+
+import {
+	Button,
+	ConfirmDialog,
+	Input,
+	SelectField,
+	type SelectOption,
+} from "@/components";
+import { SectionTitle } from "@/pages/dashboard/settings/components/SectionTitle";
+import { __, sprintf } from "@/i18n";
+import { isDocumentRtl } from "@/i18n/direction";
+import {
+	cn,
+	formatByteSize,
+	formatCount,
+	formatTtlDuration,
+} from "@/shared/formatting";
+
+import type { CacheConfigurationPayload, CacheStatusPayload } from "@/api";
+import type { StateCardProps, StateCardVariant, StatCardProps } from "../types";
+
+export interface PerformanceTabProps {
+	status?: CacheStatusPayload | null;
+	errorMessage?: string | null;
+	isLoading: boolean;
+	isSaving: boolean;
+	isPurging: boolean;
+	onSave: (
+		payload: CacheConfigurationPayload
+	) => Promise<CacheStatusPayload | undefined>;
+	onPurge: () => Promise<void>;
+}
+
+function StateCard({
+	icon: Icon,
+	title,
+	description,
+	variant = "info",
+}: StateCardProps) {
+	const isRtl = isDocumentRtl();
+	const direction = isRtl ? "rtl" : "ltr";
+	const styles: Record<StateCardVariant, string> = {
+		info: "settings-notice-info",
+		success: "settings-notice-success",
+		error: "settings-notice-error",
+		warning: "settings-notice-warning",
+	};
+
+	return (
+		<div className={cn("settings-notice", styles[variant])}>
+			<div dir={direction} className="settings-notice-layout">
+				<Icon size={18} className="settings-notice-icon" />
+				<div className="settings-notice-content">
+					<h3 className="settings-notice-title">{title}</h3>
+					<p className="settings-notice-text">{description}</p>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function StatCard({
+	label,
+	value,
+	helperText,
+	valueDirection = "auto",
+}: StatCardProps) {
+	const direction = isDocumentRtl() ? "rtl" : "ltr";
+
+	return (
+		<div dir={direction} className="settings-statistic">
+			<p className="settings-stat-label">{label}</p>
+			<p className="settings-stat-value">
+				{"ltr" === valueDirection ? (
+					<span className="preserve-ltr-value inline-block">
+						{value}
+					</span>
+				) : "rtl" === valueDirection ? (
+					<span dir="rtl" className="inline-block">
+						{value}
+					</span>
+				) : (
+					<bdi dir="auto">{value}</bdi>
+				)}
+			</p>
+			{helperText ? (
+				<p className="text-xs text-text-muted mt-1" dir="auto">
+					{helperText}
+				</p>
+			) : null}
+		</div>
+	);
+}
+
+const REDIRECT_TTL_PRESETS: SelectOption[] = [
+	{ value: "3600", label: __("1 Hour (3,600s) — Default") },
+	{ value: "21600", label: __("6 Hours (21,600s)") },
+	{ value: "86400", label: __("24 Hours (86,400s)") },
+	{ value: "604800", label: __("7 Days (604,800s)") },
+	{ value: "custom", label: __("Custom Duration...") },
+];
+
+const NEGATIVE_TTL_PRESETS: SelectOption[] = [
+	{ value: "60", label: __("1 Minute (60s) — Default") },
+	{ value: "180", label: __("3 Minutes (180s)") },
+	{ value: "300", label: __("5 Minutes (300s)") },
+	{ value: "900", label: __("15 Minutes (900s)") },
+	{ value: "custom", label: __("Custom Duration...") },
+];
+
+export function PerformanceTab({
+	status,
+	errorMessage,
+	isLoading,
+	isSaving,
+	isPurging,
+	onSave,
+	onPurge,
+}: PerformanceTabProps) {
+	const isRtl = isDocumentRtl();
+	const direction = isRtl ? "rtl" : "ltr";
+
+	const configuredDriver =
+		status?.enabled === false ? "none" : status?.configuredDriver || "auto";
+	const defaultTtl = status?.defaultTtl ?? 3600;
+	const negativeTtl = status?.negativeTtl ?? 60;
+
+	const [driver, setDriver] = useState<string>(configuredDriver);
+	const [selectedTtlPreset, setSelectedTtlPreset] = useState<string>(() => {
+		const str = String(defaultTtl);
+		return ["3600", "21600", "86400", "604800"].includes(str)
+			? str
+			: "custom";
+	});
+	const [customTtl, setCustomTtl] = useState<string>(String(defaultTtl));
+
+	const [selectedNegativePreset, setSelectedNegativePreset] =
+		useState<string>(() => {
+			const str = String(negativeTtl);
+			return ["60", "180", "300", "900"].includes(str) ? str : "custom";
+		});
+	const [customNegativeTtl, setCustomNegativeTtl] = useState<string>(
+		String(negativeTtl)
+	);
+
+	const isRedisAvailable = Boolean(status?.redis?.available);
+	const isApcuAvailable = Boolean(status?.apcu?.available);
+	const isFileAvailable = status?.file
+		? Boolean(status.file.available ?? status.file.writable)
+		: true;
+
+	const driverOptions: SelectOption[] = useMemo(
+		() => [
+			{
+				value: "auto",
+				label: __("Automatic (Recommended)"),
+			},
+			{
+				value: "redis",
+				label: isRedisAvailable
+					? __("Redis (In-Memory Cache)")
+					: __("Redis (Unavailable — Server Unreachable)"),
+				disabled: !isRedisAvailable,
+			},
+			{
+				value: "apcu",
+				label: isApcuAvailable
+					? __("APCu (PHP Shared Memory)")
+					: __("APCu (Unavailable — Extension Not Loaded)"),
+				disabled: !isApcuAvailable,
+			},
+			{
+				value: "file",
+				label: isFileAvailable
+					? __("Filesystem (content/cache)")
+					: __("Filesystem (Unavailable — Directory Not Writable)"),
+				disabled: !isFileAvailable,
+			},
+			{
+				value: "none",
+				label: __("Disabled (Direct Database Queries)"),
+			},
+		],
+		[isRedisAvailable, isApcuAvailable, isFileAvailable]
+	);
+
+	const activeDriverLabel = (() => {
+		switch (status?.activeDriver) {
+			case "redis":
+				return __("Redis");
+			case "apcu":
+				return __("APCu");
+			case "file":
+				return __("Filesystem");
+			default:
+				return __("Direct Database");
+		}
+	})();
+
+	const isOperational =
+		Boolean(status?.enabled) &&
+		Boolean(status?.activeDriver) &&
+		status?.activeDriver !== "none" &&
+		status?.activeDriver !== "null";
+	const isFallback = status?.status === "fallback";
+
+	const effectiveDefaultTtl =
+		"custom" === selectedTtlPreset
+			? Math.max(0, Number(customTtl || 3600))
+			: parseInt(selectedTtlPreset, 10) || 3600;
+
+	const effectiveNegativeTtl =
+		"custom" === selectedNegativePreset
+			? Math.max(0, Number(customNegativeTtl || 60))
+			: parseInt(selectedNegativePreset, 10) || 60;
+
+	const hasUnsavedChanges =
+		driver !== configuredDriver ||
+		effectiveDefaultTtl !== defaultTtl ||
+		effectiveNegativeTtl !== negativeTtl;
+
+	const [isPurgeModalOpen, setIsPurgeModalOpen] = useState(false);
+
+	const handleConfirmPurge = async () => {
+		await onPurge();
+		setIsPurgeModalOpen(false);
+	};
+
+	const handleReset = () => {
+		setDriver(configuredDriver);
+		const strDefault = String(defaultTtl);
+		setSelectedTtlPreset(
+			["3600", "21600", "86400", "604800"].includes(strDefault)
+				? strDefault
+				: "custom"
+		);
+		setCustomTtl(strDefault);
+
+		const strNegative = String(negativeTtl);
+		setSelectedNegativePreset(
+			["60", "180", "300", "900"].includes(strNegative)
+				? strNegative
+				: "custom"
+		);
+		setCustomNegativeTtl(strNegative);
+	};
+
+	const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const enabled = "none" !== driver;
+		await onSave({
+			enabled,
+			driver,
+			defaultTtl: effectiveDefaultTtl,
+			negativeTtl: effectiveNegativeTtl,
+		});
+	};
+
+	return (
+		<div className="settings-performance">
+			{/* Health & Metrics Stats Grid */}
+			<section className="settings-section">
+				<div className="settings-section-header">
+					<SectionTitle>{__("Cache Status")}</SectionTitle>
+					<Button
+						size="sm"
+						variant="danger"
+						className="settings-performance-purge-button"
+						onClick={() => setIsPurgeModalOpen(true)}
+						loading={isPurging}
+						icon={Trash2}
+						disabled={isLoading || isSaving}
+					>
+						{__("Purge Cache")}
+					</Button>
+				</div>
+				<div className="settings-stat-grid">
+					<StatCard
+						label={__("Active Engine")}
+						value={activeDriverLabel}
+					/>
+					<StatCard
+						label={__("Cache Footprint")}
+						value={
+							status?.fileCount !== undefined &&
+							status?.fileCount !== null
+								? sprintf(
+										status?.activeDriver === "redis" ||
+											status?.activeDriver === "apcu"
+											? __("%s cached items")
+											: __("%s cached files"),
+										formatCount(status.fileCount)
+									)
+								: formatByteSize(
+										status?.sizeBytes,
+										__("Unavailable")
+									)
+						}
+						helperText={
+							status?.fileCount !== undefined &&
+							status?.fileCount !== null &&
+							status?.sizeBytes
+								? formatByteSize(
+										status?.sizeBytes,
+										__("Unavailable")
+									)
+								: undefined
+						}
+						valueDirection="ltr"
+					/>
+					<StatCard
+						label={__("Default TTL")}
+						value={formatTtlDuration(defaultTtl)}
+						helperText={`${formatCount(defaultTtl)}s`}
+						valueDirection="ltr"
+					/>
+				</div>
+			</section>
+
+			{errorMessage && (
+				<StateCard
+					icon={AlertCircle}
+					title={__("Cache status unavailable")}
+					description={errorMessage}
+					variant="error"
+				/>
+			)}
+
+			{status && !errorMessage && (
+				<StateCard
+					icon={
+						isOperational && !isFallback
+							? CheckCircle2
+							: isFallback
+								? AlertCircle
+								: Zap
+					}
+					title={
+						isOperational && !isFallback
+							? __("Object cache is operational")
+							: isFallback
+								? __("Fallback cache driver active")
+								: __("Object cache is disabled")
+					}
+					description={
+						isOperational && !isFallback
+							? sprintf(
+									__(
+										"Object caching is active and serving link redirects via the %s backend."
+									),
+									activeDriverLabel
+								)
+							: isFallback
+								? sprintf(
+										__(
+											"The preferred cache driver is currently unavailable. PeakURL has automatically fallen back to %s."
+										),
+										activeDriverLabel
+									)
+								: __(
+										"Object caching is disabled. Link lookups and redirects are served directly from the database."
+									)
+					}
+					variant={isOperational && !isFallback ? "success" : "info"}
+				/>
+			)}
+
+			{/* Configuration Form */}
+			<form onSubmit={handleSubmit} className="settings-form">
+				<section className="settings-section">
+					<div className="settings-section-copy settings-section-heading">
+						<SectionTitle>
+							{__("Cache Engine Settings")}
+						</SectionTitle>
+
+						<p className="settings-group-description">
+							{__(
+								"Select your preferred caching backend. PeakURL automatically selects the highest performance operational backend if the preferred driver is unavailable."
+							)}
+						</p>
+					</div>
+
+					<div className="settings-performance-policies">
+						<div className="settings-performance-policy">
+							<SelectField
+								label={__("Preferred Cache Driver")}
+								value={driver}
+								onChange={(val) => setDriver(String(val))}
+								options={driverOptions}
+								ariaLabel={__("Preferred Cache Driver")}
+								disabled={isSaving}
+								helperText={__(
+									"PeakURL prioritizes Redis if configured, APCu if loaded, and Filesystem storage as the universal fallback."
+								)}
+							/>
+						</div>
+						<div className="settings-performance-policy">
+							<SelectField
+								label={__("Redirect Cache TTL")}
+								value={selectedTtlPreset}
+								onChange={(val) =>
+									setSelectedTtlPreset(String(val))
+								}
+								options={REDIRECT_TTL_PRESETS}
+								ariaLabel={__("Redirect Cache TTL")}
+								disabled={isSaving}
+								helperText={__(
+									"Time-to-Live duration for caching active short URL redirect destinations."
+								)}
+							/>
+							{"custom" === selectedTtlPreset ? (
+								<div>
+									<Input
+										type="number"
+										min={0}
+										max={31536000}
+										label={__(
+											"Custom Redirect TTL (seconds)"
+										)}
+										value={customTtl}
+										onChange={(e) =>
+											setCustomTtl(e.target.value)
+										}
+										helperText={__(
+											"Enter the lifetime in seconds. Use 0 to disable redirect caching."
+										)}
+										disabled={isSaving}
+									/>
+								</div>
+							) : null}
+						</div>
+						<div className="settings-performance-policy">
+							<SelectField
+								label={__("Negative Lookup (404) TTL")}
+								value={selectedNegativePreset}
+								onChange={(val) =>
+									setSelectedNegativePreset(String(val))
+								}
+								options={NEGATIVE_TTL_PRESETS}
+								ariaLabel={__("Negative Lookup (404) TTL")}
+								disabled={isSaving}
+								helperText={__(
+									"Time-to-Live duration for caching non-existent link lookups to mitigate database load from automated scans."
+								)}
+							/>
+							{"custom" === selectedNegativePreset ? (
+								<div>
+									<Input
+										type="number"
+										min={0}
+										max={86400}
+										label={__(
+											"Custom Negative TTL (seconds)"
+										)}
+										value={customNegativeTtl}
+										onChange={(e) =>
+											setCustomNegativeTtl(e.target.value)
+										}
+										helperText={__(
+											"Enter the lifetime in seconds. Use 0 to disable caching of missing links."
+										)}
+										disabled={isSaving}
+									/>
+								</div>
+							) : null}
+						</div>
+					</div>
+
+					<div
+						dir={direction}
+						className="settings-general-actions settings-general-actions-end"
+					>
+						{hasUnsavedChanges ? (
+							<Button
+								type="button"
+								variant="secondary"
+								onClick={handleReset}
+								disabled={isSaving}
+							>
+								{__("Reset")}
+							</Button>
+						) : null}
+
+						<Button
+							type="submit"
+							variant="primary"
+							loading={isSaving}
+							disabled={!hasUnsavedChanges || isSaving}
+						>
+							{__("Save Performance Settings")}
+						</Button>
+					</div>
+				</section>
+			</form>
+
+			<ConfirmDialog
+				open={isPurgeModalOpen}
+				onClose={() => setIsPurgeModalOpen(false)}
+				title={__("Purge Object Cache")}
+				description={__(
+					"Are you sure you want to purge the object cache? All cached redirect records, in-memory objects, and temporary cache files will be immediately invalidated. Subsequent requests will query the database to rebuild the cache."
+				)}
+				confirmText={__("Purge Cache")}
+				cancelText={__("Cancel")}
+				confirmVariant="danger"
+				loading={isPurging}
+				onConfirm={handleConfirmPurge}
+			/>
+		</div>
+	);
+}
+
+export default PerformanceTab;

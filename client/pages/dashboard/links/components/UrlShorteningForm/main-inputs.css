@@ -1,0 +1,32 @@
+@layer components {
+	.links-form-main-grid {
+		@apply grid min-w-0 grid-cols-1 items-end gap-3;
+	}
+
+	.links-form-field-label {
+		@apply mb-1.5 block text-sm font-medium text-heading;
+	}
+
+	.links-form-main-input,
+	.links-form-main-button {
+		@apply min-h-10 w-full;
+	}
+
+	@container links-form (min-width: 29rem) {
+		.links-form-main-grid {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+		.links-form-main-destination {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@container links-form (min-width: 43rem) {
+		.links-form-main-grid {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+		}
+		.links-form-main-destination {
+			grid-column: auto;
+		}
+	}
+}

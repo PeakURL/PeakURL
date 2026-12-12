@@ -1,0 +1,29 @@
+{
+	"name": "PeakURL",
+	"short_name": "PeakURL",
+	"start_url": "./dashboard",
+	"scope": "./",
+	"display": "standalone",
+	"background_color": "#0E1312",
+	"theme_color": "#17373B",
+	"icons": [
+		{
+			"src": "./favicon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any"
+		},
+		{
+			"src": "./favicon.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "./apple-touch-icon.png",
+			"sizes": "1024x1024",
+			"type": "image/png",
+			"purpose": "any"
+		}
+	]
+}

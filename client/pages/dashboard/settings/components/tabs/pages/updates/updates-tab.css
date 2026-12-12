@@ -1,0 +1,127 @@
+@layer components {
+	.settings-updates .settings-updates-section {
+		@apply gap-0 overflow-hidden border border-stroke bg-surface p-0;
+	}
+	.settings-updates-section-header {
+		@apply grid min-w-0 gap-1.5 border-b border-stroke/70 p-4 sm:p-5;
+	}
+	.settings-updates-release,
+	.settings-updates-maintenance {
+		@apply grid min-w-0 grid-cols-1 items-center gap-4 p-4 sm:p-5;
+	}
+	.settings-updates-loading {
+		@apply p-4 sm:p-5;
+	}
+	.settings-update-status {
+		@apply flex min-w-0 items-start gap-3;
+	}
+	.settings-update-status-icon {
+		@apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border;
+	}
+	.settings-update-status-success .settings-update-status-icon {
+		@apply border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300;
+	}
+	.settings-update-status-info .settings-update-status-icon {
+		@apply border-selected-border bg-selected text-accent;
+	}
+	.settings-update-status-error .settings-update-status-icon {
+		@apply border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-300;
+	}
+	.settings-update-status-copy {
+		@apply min-w-0 flex-1 space-y-1;
+	}
+	.settings-update-status-title {
+		@apply text-sm font-semibold leading-6 text-heading;
+	}
+	.settings-update-status-description {
+		@apply max-w-2xl text-xs leading-5 text-text-muted;
+	}
+	.settings-update-status-details {
+		@apply pt-2;
+	}
+	.settings-updates-status-badge {
+		@apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold;
+	}
+	.settings-updates-status-badge-info {
+		@apply border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-200;
+	}
+	.settings-updates-status-badge-success {
+		@apply border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200;
+	}
+	.settings-updates-status-badge-error {
+		@apply border-red-200 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200;
+	}
+	.settings-updates-metric-grid {
+		@apply grid grid-cols-2 gap-4 border-t border-stroke/70 bg-surface-alt/40 p-4 sm:px-5;
+	}
+	.settings-updates-metric-item {
+		@apply min-w-0 text-start;
+	}
+	.settings-updates-metric-label {
+		@apply text-xs font-medium text-text-muted;
+	}
+	.settings-updates-metric-content {
+		@apply flex items-center justify-between gap-3;
+	}
+	.settings-updates-metric-value {
+		@apply mt-1 text-base font-semibold text-heading;
+	}
+	.settings-updates-actions {
+		@apply flex w-full min-w-0 flex-col gap-2;
+	}
+	.settings-updates-actions-row {
+		@apply flex flex-col gap-2;
+	}
+	.settings-updates-check-button,
+	.settings-updates-install-button,
+	.settings-updates-reinstall-button {
+		@apply w-full justify-center whitespace-nowrap;
+	}
+	.settings-updates-repair-button {
+		@apply w-full shrink-0 whitespace-nowrap sm:w-auto;
+	}
+	.settings-updates-disabled-reason {
+		@apply text-start text-xs leading-5 text-text-muted;
+	}
+	.settings-updates-detail-link {
+		@apply inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-stroke bg-surface px-3 text-xs font-medium text-accent transition-colors hover:bg-selected focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+	}
+	.settings-updates-issues {
+		@apply border-s-2 border-stroke ps-4 text-start;
+	}
+	.settings-updates-issues-title {
+		@apply text-sm font-semibold text-heading;
+	}
+	.settings-updates-issues-list {
+		@apply mt-3 list-disc space-y-2 ps-5 text-sm leading-6 text-text-muted;
+	}
+	.settings-updates-error-card {
+		@apply rounded-lg border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-900 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200;
+	}
+	.settings-updates-error-title {
+		@apply font-semibold;
+	}
+	.settings-updates-error-text {
+		@apply mt-1 opacity-80;
+	}
+	.settings-updates-section .settings-updates-divider {
+		@apply m-0 border-t border-stroke/70 p-4 sm:p-5;
+	}
+	@container settings-content (min-width: 42rem) {
+		.settings-updates-release {
+			grid-template-columns: minmax(0, 1fr) 15rem;
+		}
+		.settings-updates-maintenance {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+		.settings-updates-metric-grid {
+			@apply grid-cols-4;
+		}
+		.settings-updates-metric-grid:not(:has(> :nth-child(4))) {
+			@apply grid-cols-3;
+		}
+		.settings-updates-metric-item + .settings-updates-metric-item {
+			@apply border-s border-stroke/80 ps-4;
+		}
+	}
+}

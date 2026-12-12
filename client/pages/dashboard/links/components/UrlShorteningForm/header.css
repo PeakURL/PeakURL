@@ -1,0 +1,11 @@
+@layer components {
+	.links-form-header {
+		@apply mb-4 space-y-1;
+	}
+	.links-form-header-title {
+		@apply text-base font-semibold text-heading;
+	}
+	.links-form-header-description {
+		@apply text-sm leading-6 text-text-muted;
+	}
+}

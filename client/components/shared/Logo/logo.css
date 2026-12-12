@@ -1,0 +1,108 @@
+@layer components {
+	.logo {
+		@apply inline-flex items-center gap-2.5;
+	}
+	.logo-mark {
+		@apply block shrink-0;
+	}
+	.logo-name {
+		@apply inline-flex items-center overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200;
+		max-width: 200px;
+	}
+	.logo-wordmark-svg {
+		@apply block shrink-0 w-auto;
+	}
+	.logo-light {
+		@apply text-heading;
+	}
+	.logo-dark {
+		--logo-foreground: #83dccc;
+		--logo-dot: #ffffff;
+		@apply text-white;
+	}
+	.logo-sm .logo-mark {
+		@apply h-6 w-6;
+	}
+	.logo-sm .logo-wordmark-svg {
+		@apply h-3.5;
+	}
+	.logo-md .logo-mark {
+		@apply h-7 w-7;
+	}
+	.logo-md .logo-wordmark-svg {
+		@apply h-4;
+	}
+	.logo-lg .logo-mark {
+		@apply h-8 w-8;
+	}
+	.logo-lg .logo-wordmark-svg {
+		height: 17px;
+	}
+	.logo-xl .logo-mark {
+		@apply h-18 w-18 sm:h-22 sm:w-22;
+	}
+	.logo-xl .logo-wordmark-svg {
+		@apply h-7;
+	}
+}
+
+/* Compression motion follows the canonical brand animated SVG. */
+@media (prefers-reduced-motion: no-preference) {
+	[data-logo-icon][data-motion="loop"] .logo-icon-middle {
+		animation: logo-icon-middle var(--logo-animation-duration, 4s)
+			cubic-bezier(0.4, 0, 0.2, 1) var(--logo-animation-delay, 0s)
+			infinite;
+	}
+
+	[data-logo-icon][data-motion="loop"] .logo-icon-bottom {
+		animation: logo-icon-bottom var(--logo-animation-duration, 4s)
+			cubic-bezier(0.4, 0, 0.2, 1) var(--logo-animation-delay, 0s)
+			infinite;
+	}
+
+	[data-logo-icon][data-motion="loop"] .logo-icon-dot {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: logo-icon-dot var(--logo-animation-duration, 4s) ease
+			var(--logo-animation-delay, 0s) infinite;
+	}
+}
+
+@keyframes logo-icon-middle {
+	0%,
+	12%,
+	100% {
+		width: 59px;
+	}
+	35%,
+	85% {
+		width: 44px;
+	}
+}
+
+@keyframes logo-icon-bottom {
+	0%,
+	12%,
+	100% {
+		width: 59px;
+	}
+	40%,
+	85% {
+		width: 29px;
+	}
+}
+
+@keyframes logo-icon-dot {
+	0%,
+	40%,
+	85%,
+	100% {
+		opacity: 0;
+		transform: scale(0);
+	}
+	52%,
+	78% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}

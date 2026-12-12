@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-US" dir="ltr" data-status-theme="auto">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PeakURL - Self-Hosted URL Shortener</title>
+	<meta name="description" content="PeakURL is a self-hosted URL shortener built for speed, privacy, and control.">
+	<style>
+		{{peakurl_brand_styles}}
+		*, *::before, *::after { box-sizing: border-box; }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			background: var(--background);
+			color: var(--text);
+			font: 1rem/1.6 system-ui, sans-serif;
+		}
+		.page-width { width: min(72rem, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
+		.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+		.header-content, .header-actions, .site-links, .brand-logo, .actions, .integration-links {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		.header-content { justify-content: space-between; gap: 0.5rem 1.75rem; padding-block: 1rem; }
+		.header-actions { gap: 0.75rem 1.25rem; margin-inline-start: auto; }
+		.status-theme-toggle {
+			display: grid;
+			place-items: center;
+			flex: none;
+			width: 40px;
+			height: 40px;
+			padding: 0;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			background: var(--surface);
+			color: var(--text-heading);
+			cursor: pointer;
+			transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+		}
+		.status-theme-toggle:hover { border-color: var(--border-strong); background: var(--surface-muted); }
+		.status-theme-toggle:active { transform: scale(0.95); }
+		.status-theme-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+		.status-theme-icon-moon, html[data-status-theme="dark"] .status-theme-icon-sun { display: none; }
+		html[data-status-theme="dark"] .status-theme-icon-moon { display: block; }
+		@media (prefers-color-scheme: dark) {
+			html[data-status-theme="auto"] .status-theme-icon-sun { display: none; }
+			html[data-status-theme="auto"] .status-theme-icon-moon { display: block; }
+		}
+		.brand-logo { gap: 0.6rem; color: var(--text-heading); text-decoration: none; }
+		.brand-logo svg { display: block; }
+		.brand-logo .brand-wordmark { width: auto; height: 1.4rem; }
+		.site-links, .integration-links { gap: 0.4rem 1.25rem; }
+		a { color: var(--primary); text-underline-offset: 0.2em; }
+		a:hover { color: var(--primary-hover); }
+		a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 4px; }
+		.site-links a, .integration-links a { font-size: 0.9rem; font-weight: 600; }
+		.site-links a { color: var(--text-muted); text-decoration: none; }
+		.site-links a:hover { text-decoration: underline; color: var(--text-heading); }
+		main { flex: 1; }
+		.hero { border-bottom: 1px solid var(--border); }
+		.hero-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+			align-items: center;
+			gap: clamp(1.5rem, 5vw, 4rem);
+			padding-block: clamp(3rem, 8vw, 7rem);
+		}
+		.eyebrow { margin: 0 0 0.75rem; color: var(--primary); font-size: 0.875rem; font-weight: 700; }
+		h1, h2 { margin: 0; color: var(--text-heading); line-height: 1.15; }
+		h1 { font-size: clamp(2.25rem, 5.5vw, 4.25rem); letter-spacing: -0.05em; text-wrap: balance; }
+		h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
+		.lead, .customize p { color: var(--text-muted); max-width: 58ch; }
+		.lead { margin-block: 1.2rem 1.65rem; overflow-wrap: anywhere; }
+		.actions { gap: 0.75rem; }
+		.action {
+			display: inline-flex;
+			justify-content: center;
+			padding: 0.65rem 1rem;
+			min-height: 44px;
+			border: 1px solid var(--border);
+			border-radius: 0.55rem;
+			background: var(--surface);
+			color: var(--text-heading);
+			font-size: 0.925rem;
+			font-weight: 650;
+			text-decoration: none;
+			text-align: center;
+		}
+		.action:hover { background: var(--surface-muted); color: var(--text-heading); }
+		.action-primary { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
+		.action-primary:hover { background: var(--primary-hover); color: var(--primary-foreground); }
+		.hero-artwork { display: block; width: min(100%, 24rem); height: auto; margin-inline: auto; }
+		.details {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+			gap: clamp(1.5rem, 5vw, 4rem);
+			padding-block: clamp(2rem, 5vw, 3.5rem);
+		}
+		.integration-links { margin-block-start: 0.9rem; }
+		.customize p { font-size: 0.925rem; margin-block: 0.6rem 0.8rem; }
+		.customize code {
+			display: inline-block;
+			padding: 0.35rem 0.6rem;
+			border-radius: 0.35rem;
+			background: var(--surface-raised);
+			border: 1px solid var(--border);
+			font-size: 0.85rem;
+			overflow-wrap: anywhere;
+		}
+		.footer { border-top: 1px solid var(--border); text-align: center; padding-block: 1.25rem; }
+		@media (max-width: 48rem) {
+			.hero-layout, .details { grid-template-columns: minmax(0, 1fr); }
+			.hero-artwork { width: min(68%, 15rem); margin-inline: 0 auto; }
+		}
+	</style>
+	<script>{{peakurl_artwork_theme_script}}</script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="page-width header-content">
+			<a class="brand-logo" href="https://peakurl.org?utm_source=peakurl_app&amp;utm_medium=landing_page" aria-label="PeakURL">
+				{{peakurl_brand_logo}}
+			</a>
+			<div class="header-actions">
+				<nav class="site-links" aria-label="{{peakurl_resources}}">
+					<a href="https://peakurl.org?utm_source=peakurl_app&amp;utm_medium=landing_page">Website</a>
+					<a href="https://go.peakurl.org/repo">GitHub</a>
+				</nav>
+				{{peakurl_theme_toggle}}
+			</div>
+		</div>
+	</header>
+	<main>
+		<section class="hero" aria-labelledby="page-heading">
+			<div class="page-width hero-layout">
+				<div>
+					<p class="eyebrow">{{peakurl_self_hosted}}</p>
+					<h1 id="page-heading">{{peakurl_tagline}}</h1>
+					<p class="lead">{{peakurl_welcome}}</p>
+					<div class="actions">
+						<a class="action action-primary" href="{{peakurl_login_url}}">Dashboard Login</a>
+						<a class="action" href="https://peakurl.org/docs?utm_source=peakurl_app&amp;utm_medium=landing_page">Read the docs</a>
+					</div>
+				</div>
+				<img class="hero-artwork" data-status-illustration="installation" src="{{peakurl_installation_artwork}}" width="360" height="280" alt="">
+			</div>
+		</section>
+		<div class="page-width details">
+			<section aria-labelledby="integrations-heading">
+				<h2 id="integrations-heading">{{peakurl_integrations}}</h2>
+				<div class="integration-links">
+					<a href="https://go.peakurl.org/get-wordpress-plugin">WordPress</a>
+					<a href="https://go.peakurl.org/get-chrome-extension">Chrome</a>
+					<a href="https://go.peakurl.org/get-firefox-addon">Firefox</a>
+					<a href="https://go.peakurl.org/docker">Docker</a>
+					<a href="https://go.peakurl.org/cli">CLI</a>
+				</div>
+			</section>
+			<section class="customize" aria-labelledby="customize-heading">
+				<h2 id="customize-heading">Customize This Page</h2>
+				<p>{{peakurl_customize_description}}</p>
+				<code>content/landing-page.html</code>
+				<p>{{peakurl_customize_note}}</p>
+			</section>
+		</div>
+	</main>
+	<footer class="footer">{{peakurl_powered_by}}</footer>
+</body>
+</html>

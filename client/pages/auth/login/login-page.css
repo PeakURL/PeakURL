@@ -1,0 +1,88 @@
+@layer components {
+	.login-page-heading-accent {
+		@apply text-accent;
+	}
+
+	.login-page-highlight-list {
+		@apply grid grid-cols-3 gap-4;
+	}
+
+	.login-page-highlight {
+		@apply flex min-w-0 flex-col items-start gap-2;
+	}
+
+	.login-page-highlight-icon {
+		@apply shrink-0 text-accent;
+	}
+
+	.login-page-highlight-title {
+		@apply text-[13px] font-medium text-heading;
+	}
+
+	.login-page-highlight-copy {
+		@apply mt-1 text-xs leading-5 text-text-muted;
+	}
+
+	.login-page-credentials {
+		@apply grid gap-4;
+	}
+
+	.login-page-credentials-actions {
+		@apply flex flex-wrap items-center justify-between gap-x-3 gap-y-2;
+	}
+
+	.login-page-link {
+		@apply rounded-sm text-sm font-medium text-accent underline-offset-4 transition-colors hover:text-heading hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:opacity-60;
+	}
+
+	.login-page-code-link {
+		@apply text-start;
+	}
+
+	.login-page-two-factor-panel {
+		@apply grid min-w-0 justify-items-start gap-3;
+	}
+
+	.login-page-code-panel {
+		@apply w-full rounded-lg border border-stroke bg-surface-muted p-3 sm:p-4;
+	}
+
+	.login-page-actions {
+		@apply text-center;
+	}
+
+	.login-page-back-action {
+		@apply inline-flex items-center gap-1.5;
+	}
+
+	.login-page-remember-me-label {
+		@apply flex cursor-pointer items-center gap-2;
+	}
+
+	.login-page-remember-me-checkbox {
+		@apply h-4 w-4 shrink-0 cursor-pointer rounded border border-stroke-strong bg-surface transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface-alt disabled:opacity-50;
+		-moz-appearance: none;
+		appearance: none;
+		-webkit-appearance: none;
+	}
+
+	.login-page-remember-me-checkbox:hover:not(:disabled) {
+		@apply border-accent;
+	}
+
+	.login-page-remember-me-checkbox:checked {
+		@apply border-accent bg-action;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+		background-size: 80% 80%;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	.dark .login-page-remember-me-checkbox:checked {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102321' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+	}
+
+	.login-page-remember-me-text {
+		@apply select-none text-sm font-medium text-text-muted;
+	}
+}

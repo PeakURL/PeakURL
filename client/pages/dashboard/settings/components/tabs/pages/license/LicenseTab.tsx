@@ -6,6 +6,7 @@ import { Button, ConfirmDialog, Input, useNotification } from "@/components";
 import { licenseRegistrationUrl } from "@/components/license";
 import { __ } from "@/i18n";
 import { getErrorMessage } from "@/shared/errors";
+import { formatRelativeTime } from "@/shared/dates";
 import { formatDateTimeValue } from "@/shared/formatting";
 import {
 	systemApi,
@@ -116,17 +117,24 @@ export default function LicenseTab() {
 							[__("Expiration"), __("No expiration")],
 							[__("Hostname"), license.hostname || __("Unknown")],
 							[
-								__("Last verified"),
-								formatDateTimeValue(
-									license.validatedAt,
-									__("Unknown")
-								),
+								__("Activated"),
+								formatRelativeTime(license.activatedAt) ||
+									__("Unknown"),
+								formatDateTimeValue(license.activatedAt),
 							],
-						].map(([label, value]) => (
+							[
+								__("Last verified"),
+								formatRelativeTime(license.validatedAt) ||
+									__("Unknown"),
+								formatDateTimeValue(license.validatedAt),
+							],
+						].map(([label, value, title]) => (
 							<div key={label} className="settings-statistic">
 								<dt className="settings-stat-label">{label}</dt>
 								<dd>
-									<bdi>{value}</bdi>
+									<bdi title={title || undefined}>
+										{value}
+									</bdi>
 								</dd>
 							</div>
 						))}

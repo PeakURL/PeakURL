@@ -1,6 +1,6 @@
 @layer components {
 	.update-details-modal {
-		@apply flex flex-col gap-6 pb-2 text-left;
+		@apply flex flex-col gap-5 pb-2 text-start;
 	}
 
 	.update-details-modal-loading {
@@ -11,8 +11,29 @@
 		@apply h-8 w-8 animate-spin rounded-full border-b-2 border-accent;
 	}
 
+	.update-details-modal-state {
+		@apply flex flex-col items-center justify-center gap-3 py-8 text-center text-sm text-text-muted;
+	}
+
+	.update-details-modal-retry {
+		@apply inline-flex items-center gap-1.5 rounded-lg border border-stroke bg-surface px-3.5 py-2 text-xs font-medium text-heading transition-colors hover:bg-surface-alt;
+	}
+
+	.update-details-modal-list {
+		@apply flex flex-col divide-y divide-stroke overflow-y-auto overscroll-contain pe-3;
+		max-height: min(30rem, 55dvh);
+	}
+
+	.update-details-modal-release {
+		@apply flex flex-col gap-4 py-5 first:pt-0 last:pb-0;
+	}
+
 	.update-details-modal-meta {
-		@apply mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent;
+		@apply mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent;
+	}
+
+	.update-details-modal-badge {
+		@apply inline-flex items-center rounded-full border border-selected-border bg-selected px-2 py-0.5 text-xs font-medium normal-case tracking-normal text-selected-ink;
 	}
 
 	.update-details-modal-meta-icon {
@@ -36,7 +57,7 @@
 	}
 
 	.update-details-modal-highlights {
-		@apply max-h-75 overflow-y-auto space-y-3 rounded-lg border border-stroke/50 bg-bg p-5;
+		@apply space-y-2.5 rounded-lg border border-stroke/50 bg-bg p-4;
 	}
 
 	.update-details-modal-highlight-item {

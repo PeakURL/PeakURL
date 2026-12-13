@@ -60,7 +60,7 @@ export function Overview() {
 				<h3>{__("Sustainable Use License v1.0")}</h3>
 				<p>
 					{__(
-						"PeakURL is free to self-host for personal and internal business use."
+						"PeakURL Community Edition is free to self-host for personal and internal business use."
 					)}
 				</p>
 				<a

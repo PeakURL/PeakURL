@@ -8,10 +8,10 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-11 12:42+0000\n"
-"POT-Creation-Date: 2026-12-11 12:42+0000\n"
+"PO-Revision-Date: 2026-12-12 23:06+0000\n"
+"POT-Creation-Date: 2026-12-12 23:06+0000\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"Project-Id-Version: PeakURL 1.9.4\n"
+"Project-Id-Version: PeakURL 1.9.5\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
 "X-Domain: peakurl\n"
 "X-Generator: PeakURL i18n Tools\n"
@@ -101,20 +101,20 @@ msgstr "Καταργήθηκαν οι ορφανές παραδόσεις webhoo
 msgid "Removed orphaned link health records."
 msgstr "Καταργήθηκαν οι ορφανές εγγραφές κατάστασης συνδέσμων."
 
-#: server/core/application.php:427
+#: server/core/application.php:430
 msgid "An internal server error occurred. Please try again or contact support if the issue persists."
 msgstr "Παρουσιάστηκε εσωτερικό σφάλμα διακομιστή. Παρακαλούμε δοκιμάστε ξανά ή επικοινωνήστε με την υποστήριξη εάν το πρόβλημα παραμένει."
 
-#: server/core/application.php:603
+#: server/core/application.php:617
 #: server/services/install/screen.php:191
 msgid "Request origin is not allowed."
 msgstr "Η προέλευση του αιτήματος δεν επιτρέπεται."
 
-#: server/core/config/configuration.php:696
+#: server/core/config/configuration.php:698
 msgid "DB_PREFIX must start with a letter or underscore and use only letters, numbers, and underscores."
 msgstr "Το DB_PREFIX πρέπει να ξεκινά με γράμμα ή κάτω παύλα και να περιέχει μόνο γράμματα, αριθμούς και κάτω παύλες."
 
-#: server/core/config/configuration.php:717
+#: server/core/config/configuration.php:719
 msgid "Database name may contain only letters, numbers, and underscores."
 msgstr "Το όνομα της βάσης δεδομένων μπορεί να περιέχει μόνο γράμματα, αριθμούς και κάτω παύλες."
 
@@ -421,9 +421,13 @@ msgstr "Η ετικέτα επέκτασης διεπαφής χρήστη εί�
 msgid "UI extension action_id is required."
 msgstr "Το action_id της επέκτασης διεπαφής χρήστη είναι υποχρεωτικό."
 
-#: server/core/scheduler/scheduler-factory.php:189
+#: server/core/scheduler/scheduler-factory.php:198
 msgid "License validation"
 msgstr "Επαλήθευση άδειας"
+
+#: server/core/scheduler/scheduler.php:799
+msgid "This background job is managed by PeakURL."
+msgstr "Το PeakURL διαχειρίζεται αυτή την εργασία παρασκηνίου."
 
 #: server/features/settings/validator.php:44
 msgid "Invalid cache enabled setting."
@@ -1370,83 +1374,83 @@ msgstr "Μη υποστηριζόμενος τύπος MIME πόρου."
 msgid "Failed to read asset file."
 msgstr "Αποτυχία ανάγνωσης αρχείου πόρου."
 
-#: server/features/system/service.php:2411
+#: server/features/system/service.php:2412
 msgid "PeakURL is already up to date."
 msgstr "Το PeakURL είναι ήδη ενημερωμένο."
 
-#: server/features/system/service.php:2433
+#: server/features/system/service.php:2434
 msgid "A newer PeakURL release is available. Install the update instead."
 msgstr "Μια νεότερη έκδοση του PeakURL είναι διαθέσιμη. Εγκαταστήστε την ενημέρωση αντ' αυτού."
 
-#: server/features/system/service.php:2440
+#: server/features/system/service.php:2441
 msgid "PeakURL cannot reinstall the latest release right now."
 msgstr "Το PeakURL δεν μπορεί να επανεγκαταστήσει την πιο πρόσφατη έκδοση αυτή τη στιγμή."
 
-#: server/features/system/service.php:2486
+#: server/features/system/service.php:2487
 msgid "PeakURL could not complete the database schema upgrade. Verify that the database user has permission to create and alter tables, check the server logs, and retry."
 msgstr "Το PeakURL δεν μπόρεσε να ολοκληρώσει την αναβάθμιση του σχήματος της βάσης δεδομένων. Βεβαιωθείτε ότι ο χρήστης της βάσης δεδομένων έχει δικαιώματα δημιουργίας και τροποποίησης πινάκων, ελέγξτε τα αρχεία καταγραφής του διακομιστή και προσπαθήστε ξανά."
 
-#: server/features/system/service.php:2572
+#: server/features/system/service.php:2573
 msgid "PeakURL could not inspect the database schema."
 msgstr "Το PeakURL δεν μπόρεσε να εξετάσει το σχήμα της βάσης δεδομένων."
 
-#: server/features/system/service.php:2600
+#: server/features/system/service.php:2601
 msgid "PeakURL cannot apply this release."
 msgstr "Το PeakURL δεν μπορεί να εφαρμόσει αυτήν την έκδοση."
 
-#: server/features/system/service.php:2611
+#: server/features/system/service.php:2612
 msgid "PeakURL could not load the update manifest."
 msgstr "Το PeakURL δεν μπόρεσε να φορτώσει το αρχείο δήλωσης (manifest) ενημέρωσης."
 
-#: server/features/system/service.php:2629
+#: server/services/update/manager.php:228
 msgid "PeakURL could not complete the database schema upgrade."
 msgstr "Το PeakURL δεν μπόρεσε να ολοκληρώσει την αναβάθμιση του σχήματος της βάσης δεδομένων."
 
-#: server/features/system/service.php:2671
+#: server/features/system/service.php:2633
 msgid "PeakURL could not complete the release update. Check the server logs and retry."
 msgstr "Το PeakURL δεν μπόρεσε να ολοκληρώσει την ενημέρωση της έκδοσης. Ελέγξτε τα αρχεία καταγραφής του διακομιστή και προσπαθήστε ξανά."
 
-#: server/features/system/service.php:2743
-#: server/features/system/service.php:2766
-#: server/features/system/service.php:2841
-#: server/features/system/service.php:2885
-#: server/features/system/service.php:2929
-#: server/features/system/service.php:3045
+#: server/features/system/service.php:2998
+#: server/features/system/service.php:2882
+#: server/features/system/service.php:2838
+#: server/features/system/service.php:2794
+#: server/features/system/service.php:2717
+#: server/features/system/service.php:2694
 msgid "Scheduler service is not configured."
 msgstr "Η υπηρεσία χρονοπρογραμματιστή δεν έχει ρυθμιστεί."
 
-#: server/features/system/service.php:2805
-#: server/features/system/service.php:2952
-#: server/features/system/service.php:3068
+#: server/features/system/service.php:3021
+#: server/features/system/service.php:2905
+#: server/features/system/service.php:2756
 msgid "Unknown background job identifier: %s"
 msgstr "Άγνωστο αναγνωριστικό εργασίας παρασκηνίου: %s"
 
-#: server/features/system/service.php:2849
+#: server/features/system/service.php:2802
 msgid "Missing required field: retention_days."
 msgstr "Λείπει το απαιτούμενο πεδίο: retention_days."
 
-#: server/features/system/service.php:2857
+#: server/features/system/service.php:2810
 msgid "Retention days must be a non-negative integer."
 msgstr "Οι ημέρες διατήρησης πρέπει να είναι μη αρνητικός ακέραιος αριθμός."
 
-#: server/features/system/service.php:2943
-#: server/features/system/service.php:3059
+#: server/features/system/service.php:3012
+#: server/features/system/service.php:2896
 msgid "Missing background job identifier."
 msgstr "Λείπει το αναγνωριστικό εργασίας παρασκηνίου."
 
-#: server/features/system/service.php:2962
+#: server/features/system/service.php:2915
 msgid "Invalid request payload."
 msgstr "Μη έγκυρο ωφέλιμο φορτίο αιτήματος."
 
-#: server/features/system/service.php:2974
+#: server/features/system/service.php:2927
 msgid "Recurrence interval must be an integer of at least 300 seconds (5 minutes)."
 msgstr "Το διάστημα επανάληψης πρέπει να είναι ακέραιος αριθμός τουλάχιστον 300 δευτερολέπτων (5 λεπτά)."
 
-#: server/features/system/service.php:2987
+#: server/features/system/service.php:2940
 msgid "Preferred time must be in 24-hour format (HH:MM)."
 msgstr "Η προτιμώμενη ώρα πρέπει να είναι σε 24ωρη μορφή (ΩΩ:ΛΛ)."
 
-#: server/features/system/service.php:3006
+#: server/features/system/service.php:2959
 msgid "Retention days must be null or a non-negative integer."
 msgstr "Οι ημέρες διατήρησης πρέπει να είναι null ή μη αρνητικός ακέραιος αριθμός."
 
@@ -1909,7 +1913,7 @@ msgid "Link health monitoring requires registration."
 msgstr "Η παρακολούθηση της υγείας απαιτεί εγγραφή."
 
 #: server/features/links/jobs/link-health-check.php:354
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:337
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:321
 msgid "No active links available for health check."
 msgstr "Δεν υπάρχουν ενεργοί σύνδεσμοι διαθέσιμοι για έλεγχο κατάστασης."
 
@@ -3056,7 +3060,7 @@ msgid "The update manifest did not include a package URL."
 msgstr "Η δήλωση ενημέρωσης δεν περιλάμβανε URL πακέτου."
 
 #: server/services/update/manifest.php:222
-#: server/services/update/installer.php:291
+#: server/services/update/installer.php:304
 msgid "The update manifest did not include a SHA-256 checksum."
 msgstr "Η δήλωση ενημέρωσης δεν περιλάμβανε άθροισμα ελέγχου SHA-256."
 
@@ -3065,7 +3069,7 @@ msgid "The update manifest included an invalid SHA-256 checksum."
 msgstr "Η δήλωση ενημέρωσης περιλάμβανε μη έγκυρο άθροισμα ελέγχου SHA-256."
 
 #: server/services/update/manifest.php:234
-#: server/services/update/installer.php:145
+#: server/services/update/installer.php:148
 msgid "release package URL"
 msgstr "URL πακέτου έκδοσης"
 
@@ -3089,7 +3093,7 @@ msgstr "Ο ριζικός κατάλογος της έκδοσης δεν είν
 msgid "The application runtime directory is not writable."
 msgstr "Ο κατάλογος χρόνου εκτέλεσης της εφαρμογής δεν είναι εγγράψιμος."
 
-#: server/services/update/status.php:96
+#: server/services/update/status.php:97
 msgid "This update requires PHP %1$s or higher. Your server is running PHP %2$s."
 msgstr "Αυτή η ενημέρωση απαιτεί PHP %1$s ή νεότερη. Ο διακομιστής σας εκτελεί PHP %2$s."
 
@@ -3101,59 +3105,59 @@ msgstr "Το PeakURL δεν μπόρεσε να δημιουργήσει το κ
 msgid "Another PeakURL update is already running."
 msgstr "Μια άλλη ενημέρωση του PeakURL εκτελείται ήδη."
 
-#: server/services/update/installer.php:120
+#: server/services/update/installer.php:123
 msgid "The update manifest is missing a package URL or version."
 msgstr "Από τη δήλωση ενημέρωσης λείπει το URL πακέτου ή η έκδοση."
 
-#: server/services/update/installer.php:126
+#: server/services/update/installer.php:129
 msgid "PeakURL requires PHP 8.3.0 or higher. Please upgrade your PHP runtime before applying updates."
 msgstr "Το PeakURL απαιτεί PHP 8.3.0 ή νεότερη. Αναβαθμίστε το περιβάλλον εκτέλεσης PHP πριν από την εφαρμογή ενημερώσεων."
 
-#: server/services/update/installer.php:135
+#: server/services/update/installer.php:138
 msgid "PeakURL %1$s requires PHP %2$s or higher. Your server is currently running PHP %3$s."
 msgstr "Το PeakURL %1$s απαιτεί PHP %2$s ή νεότερη. Ο διακομιστής σας εκτελεί αυτήν τη στιγμή PHP %3$s."
 
-#: server/services/update/installer.php:232
+#: server/services/update/installer.php:245
 msgid "PeakURL could not apply the update and the rollback failed. "
 msgstr "Το PeakURL δεν μπόρεσε να εφαρμόσει την ενημέρωση και η επαναφορά απέτυχε. "
 
-#: server/services/update/installer.php:241
+#: server/services/update/installer.php:254
 msgid "PeakURL could not apply the update. "
 msgstr "Το PeakURL δεν μπόρεσε να εφαρμόσει την ενημέρωση. "
 
-#: server/services/update/installer.php:268
+#: server/services/update/installer.php:281
 msgid "PeakURL could not store the downloaded release package."
 msgstr "Το PeakURL δεν μπόρεσε να αποθηκεύσει το ληφθέν πακέτο έκδοσης."
 
-#: server/services/update/installer.php:299
+#: server/services/update/installer.php:312
 msgid "PeakURL could not verify the downloaded release checksum."
 msgstr "Το PeakURL δεν μπόρεσε να επαληθεύσει το άθροισμα ελέγχου της ληφθείσας έκδοσης."
 
-#: server/services/update/installer.php:305
+#: server/services/update/installer.php:318
 msgid "The downloaded release checksum did not match the manifest."
 msgstr "Το άθροισμα ελέγχου της ληφθείσας έκδοσης δεν ταίριαζε με τη δήλωση."
 
-#: server/services/update/installer.php:325
+#: server/services/update/installer.php:338
 msgid "PeakURL could not open the downloaded release archive."
 msgstr "Το PeakURL δεν μπόρεσε να ανοίξει το ληφθέν αρχείο έκδοσης."
 
-#: server/services/update/installer.php:334
+#: server/services/update/installer.php:347
 msgid "PeakURL could not extract the downloaded release archive."
 msgstr "Το PeakURL δεν μπόρεσε να εξαγάγει το ληφθέν αρχείο έκδοσης."
 
-#: server/services/update/installer.php:357
+#: server/services/update/installer.php:370
 msgid "The downloaded release archive contains an unsafe file path."
 msgstr "Το ληφθέν αρχείο έκδοσης περιέχει μη ασφαλή διαδρομή αρχείου."
 
-#: server/services/update/installer.php:372
+#: server/services/update/installer.php:385
 msgid "The downloaded release archive contains an unsupported symbolic link."
 msgstr "Το ληφθέν αρχείο έκδοσης περιέχει μη υποστηριζόμενο συμβολικό σύνδεσμο."
 
-#: server/services/update/installer.php:409
+#: server/services/update/installer.php:422
 msgid "PeakURL could not determine the extracted package root."
 msgstr "Το PeakURL δεν μπόρεσε να προσδιορίσει τη ρίζα του εξαχθέντος πακέτου."
 
-#: server/services/update/installer.php:420
+#: server/services/update/installer.php:433
 msgid "PeakURL could not validate the extracted package structure."
 msgstr "Το PeakURL δεν μπόρεσε να επικυρώσει τη δομή του εξαχθέντος πακέτου."
 
@@ -3206,33 +3210,42 @@ msgstr "Πάρτε το δωρεάν κλειδί άδειας και απολα
 
 #: server/services/admin-notices/service.php:80
 #: client/components/license/Registration.tsx:68
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:104
 msgid "Unlock more features for free"
 msgstr "Ενεργοποιήστε περισσότερες λειτουργίες δωρεάν"
 
 #: server/services/admin-notices/service.php:83
 #: client/components/license/Registration.tsx:24
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:178
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:186
 msgid "Get a free license key"
 msgstr "Αποκτήστε δωρεάν κλειδί άδειας"
 
-#: server/services/admin-notices/service.php:119
+#: server/services/admin-notices/service.php:129
+msgid "PeakURL updated automatically to version %s."
+msgstr "Το PeakURL ενημερώθηκε αυτόματα στην έκδοση %s."
+
+#: server/services/admin-notices/service.php:132
+msgid "Automatic update failed. Review the update and try again manually."
+msgstr "Η αυτόματη ενημέρωση απέτυχε. Ελέγξτε την ενημέρωση και δοκιμάστε ξανά χειροκίνητα."
+
+#: server/services/admin-notices/service.php:149
 msgid "PeakURL %s is available."
 msgstr "Το PeakURL %s είναι διαθέσιμο."
 
-#: server/services/admin-notices/service.php:122
+#: server/services/admin-notices/service.php:152
 msgid "A new PeakURL update is available."
 msgstr "Μια νέα ενημέρωση PeakURL είναι διαθέσιμη."
 
-#: server/services/admin-notices/service.php:126
+#: server/services/admin-notices/service.php:156
 msgid "You are running PeakURL %1$s. View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install %2$s from the Updates page."
 msgstr "Εκτελείτε το PeakURL %1$s. Δείτε τις <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">σημειώσεις έκδοσης</button> και εγκαταστήστε την έκδοση %2$s από τη σελίδα Ενημερώσεις."
 
-#: server/services/admin-notices/service.php:130
+#: server/services/admin-notices/service.php:160
 msgid "View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install the latest release from the Updates page."
 msgstr "Δείτε τις <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">σημειώσεις έκδοσης</button> και εγκαταστήστε την πιο πρόσφατη έκδοση από τη σελίδα Ενημερώσεις."
 
-#: server/services/admin-notices/service.php:139
+#: server/services/admin-notices/service.php:169
+#: server/services/admin-notices/service.php:135
 msgid "Open Updates"
 msgstr "Άνοιγμα ενημερώσεων"
 
@@ -3548,7 +3561,7 @@ msgid "Unexpected endpoint path: %s."
 msgstr "Μη αναμενόμενη διαδρομή τελικού σημείου: %s."
 
 #: server/services/geoip/r2-source.php:504
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:385
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:369
 msgid "GeoIP update failed: %s"
 msgstr "Η ενημέρωση του GeoIP απέτυχε: %s"
 
@@ -4775,7 +4788,7 @@ msgstr "Για όλες τις σημειώσεις έκδοσης δείτε τ
 msgid "Plain text format"
 msgstr "Μορφή απλού κειμένου"
 
-#: client/pages/layout/dashboard/AdminNotices/AdminNotices.tsx:287
+#: client/pages/layout/dashboard/AdminNotices/AdminNotices.tsx:292
 msgid "Dismiss notice"
 msgstr "Ανακοινώσεις διαρροής"
 
@@ -5591,69 +5604,70 @@ msgstr "Επανεγκατάσταση πιο πρόσφατης έκδοσης"
 msgid "Install update"
 msgstr "Εγκατάσταση ενημέρωσης"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:31
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:32
 msgid "Loading..."
 msgstr "Φόρτωση…"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:34
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:35
 msgid "Could not load license details."
 msgstr "Δεν ήταν δυνατή η φόρτωση των στοιχείων της άδειας."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:65
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:75
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:66
 msgid "Activation failed."
 msgstr "Η ενεργοποίηση απέτυχε."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:67
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:73
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:75
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:85
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:88
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:102
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:89
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:86
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:74
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:68
 #: client/router/tabs.ts:37
 msgid "License"
 msgstr "Άδεια"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:73
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:107
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:74
 msgid "Registered"
 msgstr "Εγγεγραμμένη"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:85
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:86
 msgid "License deactivated."
 msgstr "Η άδεια απενεργοποιήθηκε."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:89
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:90
 msgid "Deactivation failed."
 msgstr "Η απενεργοποίηση απέτυχε."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:97
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:98
 #: client/pages/dashboard/about/AboutHeader.tsx:19
 msgid "Community Edition"
 msgstr "Κοινοτική έκδοση"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:109
 msgid "Not registered"
 msgstr "Χωρίς εγγραφή"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:115
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:183
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:191
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
 msgid "License key"
 msgstr "Κλειδί άδειας"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
 msgid "Expiration"
 msgstr "Λήξη"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
 msgid "No expiration"
 msgstr "Χωρίς λήξη"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:118
 msgid "Hostname"
 msgstr "Όνομα κεντρικού υπολογιστή"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:128
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:118
 #: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:122
 #: client/pages/dashboard/settings/components/tabs/pages/security/components/TwoFactorStatus.tsx:59
 #: client/pages/dashboard/settings/components/tabs/pages/security/components/SessionItem.tsx:68
@@ -5662,9 +5676,9 @@ msgstr "Όνομα κεντρικού υπολογιστή"
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:154
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:171
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:82
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:151
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:90
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:119
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:124
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:29
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:594
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:721
@@ -5694,26 +5708,30 @@ msgstr "Όνομα κεντρικού υπολογιστή"
 msgid "Unknown"
 msgstr "Άγνωστο"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:119
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:120
+msgid "Activated"
+msgstr "Ενεργοποίηση"
+
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:126
 msgid "Last verified"
 msgstr "Τελευταία επαλήθευση"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:141
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:208
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:217
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:149
 msgid "Manage licenses"
 msgstr "Διαχείριση αδειών"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:147
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:159
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:167
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:155
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:246
 msgid "Deactivate"
 msgstr "Απενεργοποίηση"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:155
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:163
 msgid "Deactivate license?"
 msgstr "Απενεργοποίηση της άδειας;"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:198
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:207
 msgid "Activate license"
 msgstr "Ενεργοποιήστε την άδεια"
 
@@ -6408,7 +6426,7 @@ msgstr "Η βάση δεδομένων ενημερώθηκε"
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:237
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpConnectedClients.tsx:162
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:100
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:142
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:174
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:92
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:98
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:108
@@ -7017,6 +7035,7 @@ msgstr "Ανάκληση όλων"
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1002
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:72
 msgid "Unavailable"
 msgstr "Μη διαθέσιμο"
 
@@ -7208,29 +7227,49 @@ msgstr "Επανεγκατάσταση πιο πρόσφατης έκδοσης"
 msgid "Check for Updates"
 msgstr "Έλεγχος για ενημερώσεις"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:59
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:60
+msgid "Automatic updates enabled"
+msgstr "Ενεργές αυτόματες ενημερώσεις"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:61
+msgid "PeakURL automatically installs eligible updates to keep your installation up to date."
+msgstr "Το PeakURL εγκαθιστά αυτόματα τις κατάλληλες ενημερώσεις για να διατηρεί την εγκατάστασή σας ενημερωμένη."
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:66
+msgid "Disabled by configuration"
+msgstr "Απενεργοποίηση από τις ρυθμίσεις"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:67
+msgid "Automatic updates are disabled in your configuration file. You can still install updates manually."
+msgstr "Οι αυτόματες ενημερώσεις έχουν απενεργοποιηθεί στο αρχείο ρυθμίσεων. Μπορείτε να εγκαθιστάτε ενημερώσεις χειροκίνητα."
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:73
+msgid "Automatic updates are unavailable in this environment."
+msgstr "Οι αυτόματες ενημερώσεις δεν είναι διαθέσιμες σε αυτό το περιβάλλον."
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:83
 msgid "Application Updates"
 msgstr "Ενημερώσεις εφαρμογής"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:82
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:93
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:125
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:114
 #: client/pages/dashboard/about/AboutTabs.tsx:15
 msgid "Release notes"
 msgstr "Σημειώσεις έκδοσης"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:118
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:150
 msgid "Installed Version"
 msgstr "Εγκατεστημένη έκδοση"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:123
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:155
 msgid "Latest Published Version"
 msgstr "Τελευταία δημοσιευμένη έκδοση"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:130
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:162
 msgid "Released"
 msgstr "Κυκλοφόρησε"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:139
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:171
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:622
 msgid "Last Checked"
 msgstr "Τελευταίος έλεγχος"
@@ -9030,57 +9069,49 @@ msgstr "Εκκαθάριση μνήμης cache"
 msgid "Analytics & Trash Retention"
 msgstr "Διατήρηση αναλυτικών στοιχείων & κάδου"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:121
+#: server/core/scheduler/scheduler-factory.php:148
 msgid "PeakURL Version Check"
 msgstr "Έλεγχος έκδοσης PeakURL"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:122
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:121
 msgid "Webhook Delivery & Health"
 msgstr "Παράδοση και κατάσταση webhook"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:123
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:122
 msgid "Import & Export Scratch Cleanup"
 msgstr "Εκκαθάριση προσωρινών αρχείων εισαγωγής/εξαγωγής"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:124
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:123
 msgid "Link Destination Health Check"
 msgstr "Έλεγχος κατάστασης προορισμού συνδέσμων"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:169
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:167
 msgid "Location data is not configured"
 msgstr "Τα δεδομένα τοποθεσίας δεν έχουν ρυθμιστεί"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:172
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:170
 msgid "GeoIP database is already up to date"
 msgstr "Η βάση δεδομένων GeoIP είναι ήδη ενημερωμένη"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:180
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:178
 msgid "GeoLite2 City database refreshed at %s"
 msgstr "Η βάση δεδομένων GeoLite2 City ανανεώθηκε στο %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:189
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:187
 msgid "No expired links due for processing."
 msgstr "Δεν υπάρχουν ληγμένοι σύνδεσμοι προς επεξεργασία."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:216
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:214
 msgid "Cache driver \"%s\" manages expiration automatically; no filesystem sweep required."
 msgstr "Το πρόγραμμα οδήγησης cache \"%s\" διαχειρίζεται τη λήξη αυτόματα. Δεν απαιτείται εκκαθάριση του συστήματος αρχείων."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:262
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:260
 msgid "Retention enforced: %1$s, %2$s."
 msgstr "Επιβολή διατήρησης: %1$s, %2$s."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:277
-msgid "Version check complete: remote release %s found."
-msgstr "Ο έλεγχος έκδοσης ολοκληρώθηκε: βρέθηκε η απομακρυσμένη έκδοση %s."
-
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:286
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:270
 msgid "No pending webhook deliveries."
 msgstr "Δεν υπάρχουν εκκρεμείς παραδόσεις webhook."
-
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:394
-msgid "Version check failed: %s"
-msgstr "Ο έλεγχος έκδοσης απέτυχε: %s"
 
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:16
 msgid "Every %d minute"
@@ -9100,49 +9131,49 @@ msgid_plural "Every %d days"
 msgstr[0] "Κάθε %d ημέρα"
 msgstr[1] "Κάθε %d ημέρες"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:156
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:154
 msgid "Pruned %d expired or revoked session."
 msgid_plural "Pruned %d expired or revoked sessions."
 msgstr[0] "Εκκαθαρίστηκε %d ληγμένη ή ανακληθείσα συνεδρία."
 msgstr[1] "Εκκαθαρίστηκαν %d ληγμένες ή ανακληθείσες συνεδρίες."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:198
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:196
 msgid "Processed %d expired link."
 msgid_plural "Processed %d expired links."
 msgstr[0] "Επεξεργάστηκε %d ληγμένος σύνδεσμος."
 msgstr[1] "Επεξεργάστηκαν %d ληγμένοι σύνδεσμοι."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:229
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:227
 msgid "Purged %d expired file cache item."
 msgid_plural "Purged %d expired file cache items."
 msgstr[0] "Εκκαθαρίστηκε %d ληγμένο στοιχείο cache αρχείων."
 msgstr[1] "Εκκαθαρίστηκαν %d ληγμένα στοιχεία cache αρχείων."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:252
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:250
 msgid "%d trashed link purged"
 msgid_plural "%d trashed links purged"
 msgstr[0] "Εκκαθαρίστηκε %d διαγραμμένος σύνδεσμος από τον κάδο"
 msgstr[1] "Εκκαθαρίστηκαν %d διαγραμμένοι σύνδεσμοι από τον κάδο"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:256
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:254
 msgid "%d old click purged"
 msgid_plural "%d old clicks purged"
 msgstr[0] "Εκκαθαρίστηκε %d παλιό κλικ"
 msgstr[1] "Εκκαθαρίστηκαν %d παλιά κλικ"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:298
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:282
 msgid "Processed %1$d pending webhook delivery (%2$d delivered, %3$d queued for retry, %4$d failed)."
 msgid_plural "Processed %1$d pending webhook deliveries (%2$d delivered, %3$d queued for retry, %4$d failed)."
 msgstr[0] "Επεξεργάστηκε %1$d εκκρεμής παράδοση webhook (%2$d παραδόθηκαν, %3$d σε ουρά επανάληψης, %4$d απέτυχαν)."
 msgstr[1] "Επεξεργάστηκαν %1$d εκκρεμείς παραδόσεις webhook (%2$d παραδόθηκαν, %3$d σε ουρά επανάληψης, %4$d απέτυχαν)."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:320
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:304
 msgid "Cleaned %d stale import/export temporary file."
 msgid_plural "Cleaned %d stale import/export temporary files."
 msgstr[0] "Εκκαθαρίστηκε %d παλιό προσωρινό αρχείο εισαγωγής/εξαγωγής."
 msgstr[1] "Εκκαθαρίστηκαν %d παλιά προσωρινά αρχεία εισαγωγής/εξαγωγής."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:349
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:333
 msgid "Health check completed for %1$d link: %2$d healthy, %3$d unreachable, %4$d blocked by SSRF filter."
 msgid_plural "Health check completed for %1$d links: %2$d healthy, %3$d unreachable, %4$d blocked by SSRF filter."
 msgstr[0] "Ο έλεγχος κατάστασης ολοκληρώθηκε για %1$d σύνδεσμο: %2$d υγιείς, %3$d μη προσβάσιμοι, %4$d αποκλείστηκαν από το φίλτρο SSRF."
@@ -13268,7 +13299,7 @@ msgstr ""
 "Εγγραφείτε στην εγκατάσταση Community Edition για προηγμένη διαχείριση "
 "συνδέσμων, διαχείριση χρηστών, αυτοματοποίηση και ενσωμάτωση."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:164
 msgid ""
 "Deactivation pauses registered features and integrations. Your links, "
 "updates, and installed plugins remain available."
@@ -13277,7 +13308,7 @@ msgstr ""
 " οι συνδέσεις, οι ενημερώσεις και τα εγκατεστημένα plugins παραμένουν "
 "διαθέσιμα."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:166
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:174
 msgid ""
 "Register for free to use advanced link management, user management, "
 "automation, and integrations. Your license never expires."

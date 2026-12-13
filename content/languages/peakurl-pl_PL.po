@@ -8,10 +8,10 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-11 12:42+0000\n"
-"POT-Creation-Date: 2026-12-11 12:42+0000\n"
+"PO-Revision-Date: 2026-12-12 23:06+0000\n"
+"POT-Creation-Date: 2026-12-12 23:06+0000\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
-"Project-Id-Version: PeakURL 1.9.4\n"
+"Project-Id-Version: PeakURL 1.9.5\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
 "X-Domain: peakurl\n"
 "X-Generator: PeakURL i18n Tools\n"
@@ -101,20 +101,20 @@ msgstr "Usunięto osierocone doręczenia webhooków."
 msgid "Removed orphaned link health records."
 msgstr "Usunięto osierocone rekordy sprawdzania stanu linków."
 
-#: server/core/application.php:427
+#: server/core/application.php:430
 msgid "An internal server error occurred. Please try again or contact support if the issue persists."
 msgstr "Wystąpił wewnętrzny błąd serwera. Spróbuj ponownie lub skontaktuj się z pomocą techniczną, jeśli problem będzie się powtarzał."
 
-#: server/core/application.php:603
+#: server/core/application.php:617
 #: server/services/install/screen.php:191
 msgid "Request origin is not allowed."
 msgstr "Źródło żądania jest niedozwolone."
 
-#: server/core/config/configuration.php:696
+#: server/core/config/configuration.php:698
 msgid "DB_PREFIX must start with a letter or underscore and use only letters, numbers, and underscores."
 msgstr "DB_PREFIX musi zaczynać się od litery lub podkreślenia i może zawierać tylko litery, cyfry i podkreślenia."
 
-#: server/core/config/configuration.php:717
+#: server/core/config/configuration.php:719
 msgid "Database name may contain only letters, numbers, and underscores."
 msgstr "Nazwa bazy danych może zawierać tylko litery, cyfry i podkreślenia."
 
@@ -421,9 +421,13 @@ msgstr "Etykieta rozszerzenia interfejsu użytkownika jest wymagana."
 msgid "UI extension action_id is required."
 msgstr "Wartość action_id dla rozszerzenia interfejsu użytkownika jest wymagana."
 
-#: server/core/scheduler/scheduler-factory.php:189
+#: server/core/scheduler/scheduler-factory.php:198
 msgid "License validation"
 msgstr "Weryfikacja licencji"
+
+#: server/core/scheduler/scheduler.php:799
+msgid "This background job is managed by PeakURL."
+msgstr "PeakURL zarządza tym zadaniem w tle."
 
 #: server/features/settings/validator.php:44
 msgid "Invalid cache enabled setting."
@@ -1370,83 +1374,83 @@ msgstr "Nieobsługiwany typ MIME zasobu."
 msgid "Failed to read asset file."
 msgstr "Odczytanie pliku zasobu nie powiodło się."
 
-#: server/features/system/service.php:2411
+#: server/features/system/service.php:2412
 msgid "PeakURL is already up to date."
 msgstr "PeakURL jest już aktualny."
 
-#: server/features/system/service.php:2433
+#: server/features/system/service.php:2434
 msgid "A newer PeakURL release is available. Install the update instead."
 msgstr "Dostępna jest nowsza wersja PeakURL. Zainstaluj aktualizację."
 
-#: server/features/system/service.php:2440
+#: server/features/system/service.php:2441
 msgid "PeakURL cannot reinstall the latest release right now."
 msgstr "PeakURL nie może teraz ponownie zainstalować najnowszego wydania."
 
-#: server/features/system/service.php:2486
+#: server/features/system/service.php:2487
 msgid "PeakURL could not complete the database schema upgrade. Verify that the database user has permission to create and alter tables, check the server logs, and retry."
 msgstr "PeakURL nie mógł dokończyć aktualizacji schematu bazy danych. Upewnij się, że użytkownik bazy danych ma uprawnienia do tworzenia i modyfikacji tabel, sprawdź dzienniki serwera i spróbuj ponownie."
 
-#: server/features/system/service.php:2572
+#: server/features/system/service.php:2573
 msgid "PeakURL could not inspect the database schema."
 msgstr "PeakURL nie mógł sprawdzić schematu bazy danych."
 
-#: server/features/system/service.php:2600
+#: server/features/system/service.php:2601
 msgid "PeakURL cannot apply this release."
 msgstr "PeakURL nie może zastosować tego wydania."
 
-#: server/features/system/service.php:2611
+#: server/features/system/service.php:2612
 msgid "PeakURL could not load the update manifest."
 msgstr "PeakURL nie mógł załadować manifestu aktualizacji."
 
-#: server/features/system/service.php:2629
+#: server/services/update/manager.php:228
 msgid "PeakURL could not complete the database schema upgrade."
 msgstr "PeakURL nie mógł dokończyć aktualizacji schematu bazy danych."
 
-#: server/features/system/service.php:2671
+#: server/features/system/service.php:2633
 msgid "PeakURL could not complete the release update. Check the server logs and retry."
 msgstr "PeakURL nie mógł dokończyć aktualizacji wydania. Sprawdź dzienniki serwera i spróbuj ponownie."
 
-#: server/features/system/service.php:2743
-#: server/features/system/service.php:2766
-#: server/features/system/service.php:2841
-#: server/features/system/service.php:2885
-#: server/features/system/service.php:2929
-#: server/features/system/service.php:3045
+#: server/features/system/service.php:2998
+#: server/features/system/service.php:2882
+#: server/features/system/service.php:2838
+#: server/features/system/service.php:2794
+#: server/features/system/service.php:2717
+#: server/features/system/service.php:2694
 msgid "Scheduler service is not configured."
 msgstr "Usługa harmonogramu nie jest skonfigurowana."
 
-#: server/features/system/service.php:2805
-#: server/features/system/service.php:2952
-#: server/features/system/service.php:3068
+#: server/features/system/service.php:3021
+#: server/features/system/service.php:2905
+#: server/features/system/service.php:2756
 msgid "Unknown background job identifier: %s"
 msgstr "Nieznany identyfikator zadania w tle: %s"
 
-#: server/features/system/service.php:2849
+#: server/features/system/service.php:2802
 msgid "Missing required field: retention_days."
 msgstr "Brak wymaganego pola: retention_days."
 
-#: server/features/system/service.php:2857
+#: server/features/system/service.php:2810
 msgid "Retention days must be a non-negative integer."
 msgstr "Liczba dni przechowywania musi być nieujemną liczbą całkowitą."
 
-#: server/features/system/service.php:2943
-#: server/features/system/service.php:3059
+#: server/features/system/service.php:3012
+#: server/features/system/service.php:2896
 msgid "Missing background job identifier."
 msgstr "Brak identyfikatora zadania w tle."
 
-#: server/features/system/service.php:2962
+#: server/features/system/service.php:2915
 msgid "Invalid request payload."
 msgstr "Nieprawidłowe dane żądania."
 
-#: server/features/system/service.php:2974
+#: server/features/system/service.php:2927
 msgid "Recurrence interval must be an integer of at least 300 seconds (5 minutes)."
 msgstr "Interwał powtarzania musi być liczbą całkowitą wynoszącą co najmniej 300 sekund (5 minut)."
 
-#: server/features/system/service.php:2987
+#: server/features/system/service.php:2940
 msgid "Preferred time must be in 24-hour format (HH:MM)."
 msgstr "Preferowana godzina musi być w formacie 24-godzinnym (GG:MM)."
 
-#: server/features/system/service.php:3006
+#: server/features/system/service.php:2959
 msgid "Retention days must be null or a non-negative integer."
 msgstr "Liczba dni przechowywania musi być wartością null lub nieujemną liczbą całkowitą."
 
@@ -1909,7 +1913,7 @@ msgid "Link health monitoring requires registration."
 msgstr "Monitorowanie zdrowia wymaga rejestracji."
 
 #: server/features/links/jobs/link-health-check.php:354
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:337
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:321
 msgid "No active links available for health check."
 msgstr "Brak aktywnych linków do sprawdzenia stanu."
 
@@ -3063,7 +3067,7 @@ msgid "The update manifest did not include a package URL."
 msgstr "Manifest aktualizacji nie zawiera adresu URL pakietu."
 
 #: server/services/update/manifest.php:222
-#: server/services/update/installer.php:291
+#: server/services/update/installer.php:304
 msgid "The update manifest did not include a SHA-256 checksum."
 msgstr "Manifest aktualizacji nie zawiera sumy kontrolnej SHA-256."
 
@@ -3072,7 +3076,7 @@ msgid "The update manifest included an invalid SHA-256 checksum."
 msgstr "Manifest aktualizacji zawiera nieprawidłową sumę kontrolną SHA-256."
 
 #: server/services/update/manifest.php:234
-#: server/services/update/installer.php:145
+#: server/services/update/installer.php:148
 msgid "release package URL"
 msgstr "URL pakietu wydania"
 
@@ -3096,7 +3100,7 @@ msgstr "Katalog główny wydania nie jest zapisywalny."
 msgid "The application runtime directory is not writable."
 msgstr "Katalog środowiska uruchomieniowego aplikacji nie jest zapisywalny."
 
-#: server/services/update/status.php:96
+#: server/services/update/status.php:97
 msgid "This update requires PHP %1$s or higher. Your server is running PHP %2$s."
 msgstr "Ta aktualizacja wymaga wersji PHP %1$s lub wyższej. Na serwerze działa PHP %2$s."
 
@@ -3108,59 +3112,59 @@ msgstr "PeakURL nie mógł utworzyć blokady aktualizacji."
 msgid "Another PeakURL update is already running."
 msgstr "Inna aktualizacja PeakURL jest już w toku."
 
-#: server/services/update/installer.php:120
+#: server/services/update/installer.php:123
 msgid "The update manifest is missing a package URL or version."
 msgstr "W manifeście aktualizacji brakuje adresu URL pakietu lub wersji."
 
-#: server/services/update/installer.php:126
+#: server/services/update/installer.php:129
 msgid "PeakURL requires PHP 8.3.0 or higher. Please upgrade your PHP runtime before applying updates."
 msgstr "PeakURL wymaga wersji PHP 8.3.0 lub wyższej. Zaktualizuj środowisko wykonawcze PHP przed instalacją aktualizacji."
 
-#: server/services/update/installer.php:135
+#: server/services/update/installer.php:138
 msgid "PeakURL %1$s requires PHP %2$s or higher. Your server is currently running PHP %3$s."
 msgstr "PeakURL %1$s wymaga wersji PHP %2$s lub wyższej. Na Twoim serwerze działa obecnie PHP %3$s."
 
-#: server/services/update/installer.php:232
+#: server/services/update/installer.php:245
 msgid "PeakURL could not apply the update and the rollback failed. "
 msgstr "PeakURL nie mógł zastosować aktualizacji, a wycofanie zmian nie powiodło się. "
 
-#: server/services/update/installer.php:241
+#: server/services/update/installer.php:254
 msgid "PeakURL could not apply the update. "
 msgstr "PeakURL nie mógł zastosować aktualizacji. "
 
-#: server/services/update/installer.php:268
+#: server/services/update/installer.php:281
 msgid "PeakURL could not store the downloaded release package."
 msgstr "PeakURL nie mógł zapisać pobranego pakietu wydania."
 
-#: server/services/update/installer.php:299
+#: server/services/update/installer.php:312
 msgid "PeakURL could not verify the downloaded release checksum."
 msgstr "PeakURL nie mógł zweryfikować sumy kontrolnej pobranego wydania."
 
-#: server/services/update/installer.php:305
+#: server/services/update/installer.php:318
 msgid "The downloaded release checksum did not match the manifest."
 msgstr "Suma kontrolna pobranego wydania jest niezgodna z manifestem."
 
-#: server/services/update/installer.php:325
+#: server/services/update/installer.php:338
 msgid "PeakURL could not open the downloaded release archive."
 msgstr "PeakURL nie mógł otworzyć pobranego archiwum wydania."
 
-#: server/services/update/installer.php:334
+#: server/services/update/installer.php:347
 msgid "PeakURL could not extract the downloaded release archive."
 msgstr "PeakURL nie mógł rozpakować pobranego archiwum wydania."
 
-#: server/services/update/installer.php:357
+#: server/services/update/installer.php:370
 msgid "The downloaded release archive contains an unsafe file path."
 msgstr "Pobrane archiwum wydania zawiera niebezpieczną ścieżkę do pliku."
 
-#: server/services/update/installer.php:372
+#: server/services/update/installer.php:385
 msgid "The downloaded release archive contains an unsupported symbolic link."
 msgstr "Pobrane archiwum wydania zawiera nieobsługiwane dowiązanie symboliczne."
 
-#: server/services/update/installer.php:409
+#: server/services/update/installer.php:422
 msgid "PeakURL could not determine the extracted package root."
 msgstr "PeakURL nie mógł ustalić katalogu głównego rozpakowanego pakietu."
 
-#: server/services/update/installer.php:420
+#: server/services/update/installer.php:433
 msgid "PeakURL could not validate the extracted package structure."
 msgstr "PeakURL nie mógł zweryfikować struktury rozpakowanego pakietu."
 
@@ -3213,33 +3217,42 @@ msgstr "Uzyskaj swój darmowy klucz licencji i cieszyć się więcej z tego, co 
 
 #: server/services/admin-notices/service.php:80
 #: client/components/license/Registration.tsx:68
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:104
 msgid "Unlock more features for free"
 msgstr "Włącz więcej funkcji bezpłatnie"
 
 #: server/services/admin-notices/service.php:83
 #: client/components/license/Registration.tsx:24
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:178
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:186
 msgid "Get a free license key"
 msgstr "Uzyskaj bezpłatny klucz licencyjny"
 
-#: server/services/admin-notices/service.php:119
+#: server/services/admin-notices/service.php:129
+msgid "PeakURL updated automatically to version %s."
+msgstr "PeakURL zaktualizowano automatycznie do wersji %s."
+
+#: server/services/admin-notices/service.php:132
+msgid "Automatic update failed. Review the update and try again manually."
+msgstr "Automatyczna aktualizacja nie powiodła się. Sprawdź aktualizację i spróbuj ponownie ręcznie."
+
+#: server/services/admin-notices/service.php:149
 msgid "PeakURL %s is available."
 msgstr "Dostępny jest PeakURL %s."
 
-#: server/services/admin-notices/service.php:122
+#: server/services/admin-notices/service.php:152
 msgid "A new PeakURL update is available."
 msgstr "Dostępna jest nowa aktualizacja PeakURL."
 
-#: server/services/admin-notices/service.php:126
+#: server/services/admin-notices/service.php:156
 msgid "You are running PeakURL %1$s. View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install %2$s from the Updates page."
 msgstr "Używasz PeakURL %1$s. Zobacz <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">informacje o wydaniu</button> i zainstaluj %2$s ze strony aktualizacji."
 
-#: server/services/admin-notices/service.php:130
+#: server/services/admin-notices/service.php:160
 msgid "View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install the latest release from the Updates page."
 msgstr "Zobacz <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">informacje o wydaniu</button> i zainstaluj najnowsze wydanie ze strony aktualizacji."
 
-#: server/services/admin-notices/service.php:139
+#: server/services/admin-notices/service.php:169
+#: server/services/admin-notices/service.php:135
 msgid "Open Updates"
 msgstr "Otwórz aktualizacje"
 
@@ -3555,7 +3568,7 @@ msgid "Unexpected endpoint path: %s."
 msgstr "Nieoczekiwana ścieżka punktu końcowego: %s."
 
 #: server/services/geoip/r2-source.php:504
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:385
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:369
 msgid "GeoIP update failed: %s"
 msgstr "Aktualizacja bazy GeoIP nie powiodła się: %s"
 
@@ -4786,7 +4799,7 @@ msgstr "Wszystkie informacje o wydaniu znajdziesz na stronie głównej"
 msgid "Plain text format"
 msgstr "Format zwykłego tekstu"
 
-#: client/pages/layout/dashboard/AdminNotices/AdminNotices.tsx:287
+#: client/pages/layout/dashboard/AdminNotices/AdminNotices.tsx:292
 msgid "Dismiss notice"
 msgstr "Dismiss zawiadomienie"
 
@@ -5602,69 +5615,70 @@ msgstr "Zainstaluj ponownie najnowszą wersję"
 msgid "Install update"
 msgstr "Zainstaluj aktualizację"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:31
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:32
 msgid "Loading..."
 msgstr "Wczytywanie…"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:34
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:35
 msgid "Could not load license details."
 msgstr "Nie udało się wczytać danych licencji."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:65
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:75
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:66
 msgid "Activation failed."
 msgstr "Aktywacja nie powiodła się."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:67
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:73
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:75
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:85
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:88
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:102
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:89
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:86
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:74
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:68
 #: client/router/tabs.ts:37
 msgid "License"
 msgstr "Licencja"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:73
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:107
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:74
 msgid "Registered"
 msgstr "Zarejestrowana"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:85
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:86
 msgid "License deactivated."
 msgstr "Licencja została dezaktywowana."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:89
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:90
 msgid "Deactivation failed."
 msgstr "Dezaktywacja nie powiodła się."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:97
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:98
 #: client/pages/dashboard/about/AboutHeader.tsx:19
 msgid "Community Edition"
 msgstr "Wydanie społecznościowe"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:109
 msgid "Not registered"
 msgstr "Niezarejestrowana"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:115
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:183
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:191
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
 msgid "License key"
 msgstr "Klucz licencyjny"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
 msgid "Expiration"
 msgstr "Termin ważności"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
 msgid "No expiration"
 msgstr "Bezterminowo"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:118
 msgid "Hostname"
 msgstr "Nazwa hosta"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:128
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:118
 #: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:122
 #: client/pages/dashboard/settings/components/tabs/pages/security/components/TwoFactorStatus.tsx:59
 #: client/pages/dashboard/settings/components/tabs/pages/security/components/SessionItem.tsx:68
@@ -5673,9 +5687,9 @@ msgstr "Nazwa hosta"
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:154
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:171
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:82
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:151
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:90
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:119
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:124
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:29
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:594
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:721
@@ -5705,26 +5719,30 @@ msgstr "Nazwa hosta"
 msgid "Unknown"
 msgstr "Nieznany"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:119
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:120
+msgid "Activated"
+msgstr "Aktywacja"
+
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:126
 msgid "Last verified"
 msgstr "Ostatnia weryfikacja"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:141
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:208
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:217
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:149
 msgid "Manage licenses"
 msgstr "Zarządzaj licencjami"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:147
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:159
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:167
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:155
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:246
 msgid "Deactivate"
 msgstr "Dezaktywuj"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:155
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:163
 msgid "Deactivate license?"
 msgstr "Dezaktywować licencję?"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:198
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:207
 msgid "Activate license"
 msgstr "Aktywuj licencję"
 
@@ -6419,7 +6437,7 @@ msgstr "Baza danych zaktualizowana"
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:237
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpConnectedClients.tsx:162
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:100
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:142
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:174
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:92
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:98
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:108
@@ -7028,6 +7046,7 @@ msgstr "Cofnij wszystko"
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1002
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:72
 msgid "Unavailable"
 msgstr "Niedostępne"
 
@@ -7219,29 +7238,49 @@ msgstr "Zainstaluj ponownie najnowszą wersję"
 msgid "Check for Updates"
 msgstr "Sprawdź aktualizacje"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:59
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:60
+msgid "Automatic updates enabled"
+msgstr "Aktualizacje automatyczne włączone"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:61
+msgid "PeakURL automatically installs eligible updates to keep your installation up to date."
+msgstr "PeakURL automatycznie instaluje odpowiednie aktualizacje, aby utrzymać aktualną wersję oprogramowania."
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:66
+msgid "Disabled by configuration"
+msgstr "Wyłączone w konfiguracji"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:67
+msgid "Automatic updates are disabled in your configuration file. You can still install updates manually."
+msgstr "Aktualizacje automatyczne są wyłączone w pliku konfiguracyjnym. Nadal możesz instalować je ręcznie."
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:73
+msgid "Automatic updates are unavailable in this environment."
+msgstr "Aktualizacje automatyczne są niedostępne w tym środowisku."
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:83
 msgid "Application Updates"
 msgstr "Aktualizacje aplikacji"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:82
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:93
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:125
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:114
 #: client/pages/dashboard/about/AboutTabs.tsx:15
 msgid "Release notes"
 msgstr "Informacje o wydaniu"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:118
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:150
 msgid "Installed Version"
 msgstr "Zainstalowana wersja"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:123
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:155
 msgid "Latest Published Version"
 msgstr "Najnowsza opublikowana wersja"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:130
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:162
 msgid "Released"
 msgstr "Wydano"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:139
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:171
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:622
 msgid "Last Checked"
 msgstr "Ostatnio sprawdzono"
@@ -9050,57 +9089,49 @@ msgstr "Czyszczenie pamięci podręcznej"
 msgid "Analytics & Trash Retention"
 msgstr "Retencja statystyk i kosza"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:121
+#: server/core/scheduler/scheduler-factory.php:148
 msgid "PeakURL Version Check"
 msgstr "Sprawdzanie wersji PeakURL"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:122
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:121
 msgid "Webhook Delivery & Health"
 msgstr "Dostarczanie webhooków i stan"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:123
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:122
 msgid "Import & Export Scratch Cleanup"
 msgstr "Czyszczenie tymczasowych plików importu/eksportu"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:124
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:123
 msgid "Link Destination Health Check"
 msgstr "Sprawdzanie stanu docelowych linków"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:169
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:167
 msgid "Location data is not configured"
 msgstr "Dane lokalizacyjne nie są skonfigurowane"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:172
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:170
 msgid "GeoIP database is already up to date"
 msgstr "Baza danych GeoIP jest już aktualna"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:180
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:178
 msgid "GeoLite2 City database refreshed at %s"
 msgstr "Baza danych GeoLite2 City zaktualizowana w %s"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:189
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:187
 msgid "No expired links due for processing."
 msgstr "Brak wygasłych linków oczekujących na przetworzenie."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:216
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:214
 msgid "Cache driver \"%s\" manages expiration automatically; no filesystem sweep required."
 msgstr "Sterownik pamięci podręcznej „%s” automatycznie zarządza wygasaniem; skanowanie systemu plików nie jest wymagane."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:262
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:260
 msgid "Retention enforced: %1$s, %2$s."
 msgstr "Zastosowano retencję: %1$s, %2$s."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:277
-msgid "Version check complete: remote release %s found."
-msgstr "Sprawdzanie wersji zakończone: znaleziono wydanie zdalne %s."
-
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:286
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:270
 msgid "No pending webhook deliveries."
 msgstr "Brak oczekujących doręczeń webhooków."
-
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:394
-msgid "Version check failed: %s"
-msgstr "Sprawdzanie wersji nie powiodło się: %s"
 
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:16
 msgid "Every %d minute"
@@ -9123,56 +9154,56 @@ msgstr[0] "Co %d dzień"
 msgstr[1] "Co %d dni"
 msgstr[2] "Co %d dni"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:156
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:154
 msgid "Pruned %d expired or revoked session."
 msgid_plural "Pruned %d expired or revoked sessions."
 msgstr[0] "Usunięto %d wygasłą lub odwołaną sesję."
 msgstr[1] "Usunięto %d wygasłe lub odwołane sesje."
 msgstr[2] "Usunięto %d wygasłych lub odwołanych sesji."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:198
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:196
 msgid "Processed %d expired link."
 msgid_plural "Processed %d expired links."
 msgstr[0] "Przetworzono %d wygasły link."
 msgstr[1] "Przetworzono %d wygasłe linki."
 msgstr[2] "Przetworzono %d wygasłych linków."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:229
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:227
 msgid "Purged %d expired file cache item."
 msgid_plural "Purged %d expired file cache items."
 msgstr[0] "Usunięto %d wygasły element pamięci podręcznej plików."
 msgstr[1] "Usunięto %d wygasłe elementy pamięci podręcznej plików."
 msgstr[2] "Usunięto %d wygasłych elementów pamięci podręcznej plików."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:252
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:250
 msgid "%d trashed link purged"
 msgid_plural "%d trashed links purged"
 msgstr[0] "Usunięto %d link z kosza"
 msgstr[1] "Usunięto %d linki z kosza"
 msgstr[2] "Usunięto %d linków z kosza"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:256
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:254
 msgid "%d old click purged"
 msgid_plural "%d old clicks purged"
 msgstr[0] "Usunięto %d stare kliknięcie"
 msgstr[1] "Usunięto %d stare kliknięcia"
 msgstr[2] "Usunięto %d starych kliknięć"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:298
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:282
 msgid "Processed %1$d pending webhook delivery (%2$d delivered, %3$d queued for retry, %4$d failed)."
 msgid_plural "Processed %1$d pending webhook deliveries (%2$d delivered, %3$d queued for retry, %4$d failed)."
 msgstr[0] "Przetworzono %1$d oczekujące doręczenie webhooka (%2$d doręczono, %3$d w kolejce do ponowienia, %4$d nieudanych)."
 msgstr[1] "Przetworzono %1$d oczekujące doręczenia webhooków (%2$d doręczono, %3$d w kolejce do ponowienia, %4$d nieudanych)."
 msgstr[2] "Przetworzono %1$d oczekujących doręczeń webhooków (%2$d doręczono, %3$d w kolejce do ponowienia, %4$d nieudanych)."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:320
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:304
 msgid "Cleaned %d stale import/export temporary file."
 msgid_plural "Cleaned %d stale import/export temporary files."
 msgstr[0] "Wyczyszczono %d przestarzały plik tymczasowy importu/eksportu."
 msgstr[1] "Wyczyszczono %d przestarzałe pliki tymczasowe importu/eksportu."
 msgstr[2] "Wyczyszczono %d przestarzałych plików tymczasowych importu/eksportu."
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:349
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:333
 msgid "Health check completed for %1$d link: %2$d healthy, %3$d unreachable, %4$d blocked by SSRF filter."
 msgid_plural "Health check completed for %1$d links: %2$d healthy, %3$d unreachable, %4$d blocked by SSRF filter."
 msgstr[0] "Kontrola stanu zakończona dla %1$d linku: %2$d sprawnych, %3$d nieosiągalnych, %4$d zablokowanych przez filtr SSRF."
@@ -13299,7 +13330,7 @@ msgstr ""
 "Zarejestruj instalację Community Edition dla zaawansowanego zarządzania "
 "linkami, zarządzania użytkownikami, automatyzacji i integracji."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:164
 msgid ""
 "Deactivation pauses registered features and integrations. Your links, "
 "updates, and installed plugins remain available."
@@ -13307,7 +13338,7 @@ msgstr ""
 "Deaktywacja zatrzymuje zarejestrowane funkcje i integracje. Twoje linki, "
 "aktualizacje i zainstalowane wtyczki pozostają dostępne."
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:166
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:174
 msgid ""
 "Register for free to use advanced link management, user management, "
 "automation, and integrations. Your license never expires."

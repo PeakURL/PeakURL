@@ -8,10 +8,10 @@ msgstr ""
 "Language-Team: PeakURL Localization Team <translate@peakurl.org>\n"
 "Last-Translator: PeakURL Team <translate@peakurl.org>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-11 12:42+0000\n"
-"POT-Creation-Date: 2026-12-11 12:42+0000\n"
+"PO-Revision-Date: 2026-12-12 23:06+0000\n"
+"POT-Creation-Date: 2026-12-12 23:06+0000\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"Project-Id-Version: PeakURL 1.9.4\n"
+"Project-Id-Version: PeakURL 1.9.5\n"
 "Report-Msgid-Bugs-To: https://peakurl.org/contact\n"
 "X-Domain: peakurl\n"
 "X-Generator: PeakURL i18n Tools\n"
@@ -101,20 +101,20 @@ msgstr "لاوارث ویب ہک ڈیلیوریز کو ہٹا دیا گیا۔"
 msgid "Removed orphaned link health records."
 msgstr "لنک کی حالت کے لاوارث ریکارڈز ہٹا دیے گئے۔"
 
-#: server/core/application.php:427
+#: server/core/application.php:430
 msgid "An internal server error occurred. Please try again or contact support if the issue persists."
 msgstr "ایک اندرونی سرور کی خرابی پیش آ گئی۔ براہِ کرم دوبارہ کوشش کریں یا اگر مسئلہ برقرار رہے تو سپورٹ سے رابطہ کریں۔"
 
-#: server/core/application.php:603
+#: server/core/application.php:617
 #: server/services/install/screen.php:191
 msgid "Request origin is not allowed."
 msgstr "درخواست کے منبع (Origin) کی اجازت نہیں ہے۔"
 
-#: server/core/config/configuration.php:696
+#: server/core/config/configuration.php:698
 msgid "DB_PREFIX must start with a letter or underscore and use only letters, numbers, and underscores."
 msgstr "DB_PREFIX کا آغاز لازماً کسی حرف یا انڈر سکور سے ہونا چاہیے اور اس میں صرف حروف، اعداد اور انڈر سکور شامل ہو سکتے ہیں۔"
 
-#: server/core/config/configuration.php:717
+#: server/core/config/configuration.php:719
 msgid "Database name may contain only letters, numbers, and underscores."
 msgstr "ڈیٹا بیس کے نام میں صرف حروف، اعداد اور انڈر سکور شامل ہو سکتے ہیں۔"
 
@@ -421,9 +421,13 @@ msgstr "UI ایکسٹینشن لیبل لازمی ہے۔"
 msgid "UI extension action_id is required."
 msgstr "UI ایکسٹینشن action_id لازمی ہے۔"
 
-#: server/core/scheduler/scheduler-factory.php:189
+#: server/core/scheduler/scheduler-factory.php:198
 msgid "License validation"
 msgstr "لائسنس کی تصدیق"
+
+#: server/core/scheduler/scheduler.php:799
+msgid "This background job is managed by PeakURL."
+msgstr "اس پس منظر کے کام کا انتظام PeakURL کرتا ہے۔"
 
 #: server/features/settings/validator.php:44
 msgid "Invalid cache enabled setting."
@@ -1370,83 +1374,83 @@ msgstr "غیر معاون ایسیٹ MIME قسم۔"
 msgid "Failed to read asset file."
 msgstr "ایسیٹ فائل پڑھنے میں ناکامی۔"
 
-#: server/features/system/service.php:2411
+#: server/features/system/service.php:2412
 msgid "PeakURL is already up to date."
 msgstr "PeakURL پہلے ہی تازہ ترین ہے۔"
 
-#: server/features/system/service.php:2433
+#: server/features/system/service.php:2434
 msgid "A newer PeakURL release is available. Install the update instead."
 msgstr "PeakURL کی نئی ریلیز دستیاب ہے۔ اس کے بجائے اپ ڈیٹ انسٹال کریں۔"
 
-#: server/features/system/service.php:2440
+#: server/features/system/service.php:2441
 msgid "PeakURL cannot reinstall the latest release right now."
 msgstr "PeakURL اس وقت تازہ ترین ریلیز دوبارہ انسٹال نہیں کر سکتا۔"
 
-#: server/features/system/service.php:2486
+#: server/features/system/service.php:2487
 msgid "PeakURL could not complete the database schema upgrade. Verify that the database user has permission to create and alter tables, check the server logs, and retry."
 msgstr "PeakURL ڈیٹابیس اسکیما اپ گریڈ مکمل نہیں کر سکا۔ تصدیق کریں کہ ڈیٹابیس صارف کے پاس ٹیبلز بنانے اور تبدیل کرنے کی اجازت ہے، سرور لاگز چیک کریں، اور دوبارہ کوشش کریں۔"
 
-#: server/features/system/service.php:2572
+#: server/features/system/service.php:2573
 msgid "PeakURL could not inspect the database schema."
 msgstr "PeakURL ڈیٹابیس اسکیما کا جائزہ نہیں لے سکا۔"
 
-#: server/features/system/service.php:2600
+#: server/features/system/service.php:2601
 msgid "PeakURL cannot apply this release."
 msgstr "PeakURL یہ ریلیز لاگو نہیں کر سکتا۔"
 
-#: server/features/system/service.php:2611
+#: server/features/system/service.php:2612
 msgid "PeakURL could not load the update manifest."
 msgstr "PeakURL اپ ڈیٹ مینی فیسٹ لوڈ کرنے میں ناکام رہا۔"
 
-#: server/features/system/service.php:2629
+#: server/services/update/manager.php:228
 msgid "PeakURL could not complete the database schema upgrade."
 msgstr "PeakURL ڈیٹابیس اسکیما اپ گریڈ مکمل نہیں کر سکا۔"
 
-#: server/features/system/service.php:2671
+#: server/features/system/service.php:2633
 msgid "PeakURL could not complete the release update. Check the server logs and retry."
 msgstr "PeakURL ریلیز اپ ڈیٹ مکمل نہیں کر سکا۔ سرور لاگز چیک کریں اور دوبارہ کوشش کریں۔"
 
-#: server/features/system/service.php:2743
-#: server/features/system/service.php:2766
-#: server/features/system/service.php:2841
-#: server/features/system/service.php:2885
-#: server/features/system/service.php:2929
-#: server/features/system/service.php:3045
+#: server/features/system/service.php:2998
+#: server/features/system/service.php:2882
+#: server/features/system/service.php:2838
+#: server/features/system/service.php:2794
+#: server/features/system/service.php:2717
+#: server/features/system/service.php:2694
 msgid "Scheduler service is not configured."
 msgstr "شیڈیولر سروس کنفیگر نہیں ہے۔"
 
-#: server/features/system/service.php:2805
-#: server/features/system/service.php:2952
-#: server/features/system/service.php:3068
+#: server/features/system/service.php:3021
+#: server/features/system/service.php:2905
+#: server/features/system/service.php:2756
 msgid "Unknown background job identifier: %s"
 msgstr "نامعلوم بیک گراؤنڈ جاب شناخت کنندہ: %s"
 
-#: server/features/system/service.php:2849
+#: server/features/system/service.php:2802
 msgid "Missing required field: retention_days."
 msgstr "لازمی فیلڈ غائب ہے: retention_days۔"
 
-#: server/features/system/service.php:2857
+#: server/features/system/service.php:2810
 msgid "Retention days must be a non-negative integer."
 msgstr "برقراری کے دن غیر منفی عدد ہونے چاہیئں۔"
 
-#: server/features/system/service.php:2943
-#: server/features/system/service.php:3059
+#: server/features/system/service.php:3012
+#: server/features/system/service.php:2896
 msgid "Missing background job identifier."
 msgstr "بیک گراؤنڈ جاب کا شناخت کنندہ غائب ہے۔"
 
-#: server/features/system/service.php:2962
+#: server/features/system/service.php:2915
 msgid "Invalid request payload."
 msgstr "غلط درخواست پے لوڈ۔"
 
-#: server/features/system/service.php:2974
+#: server/features/system/service.php:2927
 msgid "Recurrence interval must be an integer of at least 300 seconds (5 minutes)."
 msgstr "تکرار کا وقفہ کم از کم 300 سیکنڈ (5 منٹ) کا عدد ہونا چاہیے۔"
 
-#: server/features/system/service.php:2987
+#: server/features/system/service.php:2940
 msgid "Preferred time must be in 24-hour format (HH:MM)."
 msgstr "ترجیحی وقت 24 گھنٹے کے فارمیٹ (HH:MM) میں ہونا چاہیے۔"
 
-#: server/features/system/service.php:3006
+#: server/features/system/service.php:2959
 msgid "Retention days must be null or a non-negative integer."
 msgstr "برقراری کے دن خالی (null) یا غیر منفی عدد ہونے چاہئیں۔"
 
@@ -1909,7 +1913,7 @@ msgid "Link health monitoring requires registration."
 msgstr "لنکس کی جانچ اور نگرانی کے لیے رجسٹریشن ضروری ہے۔"
 
 #: server/features/links/jobs/link-health-check.php:354
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:337
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:321
 msgid "No active links available for health check."
 msgstr "صحت کی جانچ کے لیے کوئی فعال لنکس دستیاب نہیں ہیں۔"
 
@@ -3056,7 +3060,7 @@ msgid "The update manifest did not include a package URL."
 msgstr "اپ ڈیٹ manifest میں package URL شامل نہیں تھا۔"
 
 #: server/services/update/manifest.php:222
-#: server/services/update/installer.php:291
+#: server/services/update/installer.php:304
 msgid "The update manifest did not include a SHA-256 checksum."
 msgstr "اپ ڈیٹ manifest میں SHA-256 checksum شامل نہیں تھا۔"
 
@@ -3065,7 +3069,7 @@ msgid "The update manifest included an invalid SHA-256 checksum."
 msgstr "اپ ڈیٹ manifest میں غلط SHA-256 checksum شامل تھا۔"
 
 #: server/services/update/manifest.php:234
-#: server/services/update/installer.php:145
+#: server/services/update/installer.php:148
 msgid "release package URL"
 msgstr "ریلیز package URL"
 
@@ -3089,7 +3093,7 @@ msgstr "ریلیز root قابلِ تحریر نہیں ہے۔"
 msgid "The application runtime directory is not writable."
 msgstr "ایپلیکیشن رن ٹائم ڈائریکٹری قابل تحریر نہیں ہے۔"
 
-#: server/services/update/status.php:96
+#: server/services/update/status.php:97
 msgid "This update requires PHP %1$s or higher. Your server is running PHP %2$s."
 msgstr "اس اپ ڈیٹ کے لیے PHP %1$s یا اس سے اعلیٰ ورژن درکار ہے۔ آپ کا سرور PHP %2$s چلا رہا ہے۔"
 
@@ -3101,59 +3105,59 @@ msgstr "PeakURL اپ ڈیٹ lock نہیں بنا سکا۔"
 msgid "Another PeakURL update is already running."
 msgstr "PeakURL کی ایک اور اپ ڈیٹ پہلے سے چل رہی ہے۔"
 
-#: server/services/update/installer.php:120
+#: server/services/update/installer.php:123
 msgid "The update manifest is missing a package URL or version."
 msgstr "اپ ڈیٹ manifest میں package URL یا version موجود نہیں ہے۔"
 
-#: server/services/update/installer.php:126
+#: server/services/update/installer.php:129
 msgid "PeakURL requires PHP 8.3.0 or higher. Please upgrade your PHP runtime before applying updates."
 msgstr "PeakURL کو PHP 8.3.0 یا اس سے اعلیٰ ورژن درکار ہے۔ براہ کرم اپ ڈیٹس لاگو کرنے سے پہلے اپنے PHP رن ٹائم کو اپ گریڈ کریں۔"
 
-#: server/services/update/installer.php:135
+#: server/services/update/installer.php:138
 msgid "PeakURL %1$s requires PHP %2$s or higher. Your server is currently running PHP %3$s."
 msgstr "PeakURL %1$s کے لیے PHP %2$s یا اس سے اعلیٰ ورژن درکار ہے۔ آپ کا سرور فی الحال PHP %3$s چلا رہا ہے۔"
 
-#: server/services/update/installer.php:232
+#: server/services/update/installer.php:245
 msgid "PeakURL could not apply the update and the rollback failed. "
 msgstr "PeakURL اپ ڈیٹ لاگو نہیں کر سکا اور rollback بھی ناکام ہو گیا۔ "
 
-#: server/services/update/installer.php:241
+#: server/services/update/installer.php:254
 msgid "PeakURL could not apply the update. "
 msgstr "PeakURL اپ ڈیٹ لاگو نہیں کر سکا۔ "
 
-#: server/services/update/installer.php:268
+#: server/services/update/installer.php:281
 msgid "PeakURL could not store the downloaded release package."
 msgstr "PeakURL ڈاؤن لوڈ شدہ ریلیز package محفوظ نہیں کر سکا۔"
 
-#: server/services/update/installer.php:299
+#: server/services/update/installer.php:312
 msgid "PeakURL could not verify the downloaded release checksum."
 msgstr "PeakURL ڈاؤن لوڈ شدہ ریلیز checksum کی تصدیق نہیں کر سکا۔"
 
-#: server/services/update/installer.php:305
+#: server/services/update/installer.php:318
 msgid "The downloaded release checksum did not match the manifest."
 msgstr "ڈاؤن لوڈ شدہ ریلیز checksum manifest سے مطابقت نہیں رکھتی تھی۔"
 
-#: server/services/update/installer.php:325
+#: server/services/update/installer.php:338
 msgid "PeakURL could not open the downloaded release archive."
 msgstr "PeakURL ڈاؤن لوڈ شدہ ریلیز archive نہیں کھول سکا۔"
 
-#: server/services/update/installer.php:334
+#: server/services/update/installer.php:347
 msgid "PeakURL could not extract the downloaded release archive."
 msgstr "PeakURL ڈاؤن لوڈ شدہ ریلیز archive extract نہیں کر سکا۔"
 
-#: server/services/update/installer.php:357
+#: server/services/update/installer.php:370
 msgid "The downloaded release archive contains an unsafe file path."
 msgstr "ڈاؤن لوڈ شدہ ریلیز archive میں غیر محفوظ file path موجود ہے۔"
 
-#: server/services/update/installer.php:372
+#: server/services/update/installer.php:385
 msgid "The downloaded release archive contains an unsupported symbolic link."
 msgstr "ڈاؤن لوڈ شدہ ریلیز archive میں unsupported symbolic link موجود ہے۔"
 
-#: server/services/update/installer.php:409
+#: server/services/update/installer.php:422
 msgid "PeakURL could not determine the extracted package root."
 msgstr "PeakURL extracted package root معلوم نہیں کر سکا۔"
 
-#: server/services/update/installer.php:420
+#: server/services/update/installer.php:433
 msgid "PeakURL could not validate the extracted package structure."
 msgstr "PeakURL extracted package structure کی توثیق نہیں کر سکا۔"
 
@@ -3206,33 +3210,42 @@ msgstr "PeakURL کی مزید سہولتوں کے لیے اپنی مفت لائ�
 
 #: server/services/admin-notices/service.php:80
 #: client/components/license/Registration.tsx:68
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:104
 msgid "Unlock more features for free"
 msgstr "مزید خصوصیات مفت فعال کریں"
 
 #: server/services/admin-notices/service.php:83
 #: client/components/license/Registration.tsx:24
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:178
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:186
 msgid "Get a free license key"
 msgstr "مفت لائسنس کلید حاصل کریں"
 
-#: server/services/admin-notices/service.php:119
+#: server/services/admin-notices/service.php:129
+msgid "PeakURL updated automatically to version %s."
+msgstr "PeakURL خودکار طور پر ورژن %s پر اپ ڈیٹ ہو گیا۔"
+
+#: server/services/admin-notices/service.php:132
+msgid "Automatic update failed. Review the update and try again manually."
+msgstr "خودکار اپ ڈیٹ ناکام ہو گئی۔ اپ ڈیٹ کا جائزہ لیں اور خود دوبارہ کوشش کریں۔"
+
+#: server/services/admin-notices/service.php:149
 msgid "PeakURL %s is available."
 msgstr "PeakURL %s دستیاب ہے۔"
 
-#: server/services/admin-notices/service.php:122
+#: server/services/admin-notices/service.php:152
 msgid "A new PeakURL update is available."
 msgstr "PeakURL کی نئی اپ ڈیٹ دستیاب ہے۔"
 
-#: server/services/admin-notices/service.php:126
+#: server/services/admin-notices/service.php:156
 msgid "You are running PeakURL %1$s. View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install %2$s from the Updates page."
 msgstr "آپ PeakURL %1$s چلا رہے ہیں۔ <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">ریلیز نوٹس</button> دیکھیں اور اپ ڈیٹس کے صفحے سے %2$s انسٹال کریں۔"
 
-#: server/services/admin-notices/service.php:130
+#: server/services/admin-notices/service.php:160
 msgid "View the <button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">release notes</button> and install the latest release from the Updates page."
 msgstr "<button type=\"button\" class=\"underline hover:opacity-100 js-update-details-trigger\">ریلیز نوٹس</button> دیکھیں اور اپ ڈیٹس کے صفحے سے تازہ ترین ریلیز انسٹال کریں۔"
 
-#: server/services/admin-notices/service.php:139
+#: server/services/admin-notices/service.php:169
+#: server/services/admin-notices/service.php:135
 msgid "Open Updates"
 msgstr "اپ ڈیٹس کھولیں"
 
@@ -3548,7 +3561,7 @@ msgid "Unexpected endpoint path: %s."
 msgstr "غیر متوقع اینڈ پوائنٹ پاتھ: %s۔"
 
 #: server/services/geoip/r2-source.php:504
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:385
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:369
 msgid "GeoIP update failed: %s"
 msgstr "GeoIP کی تجدید ناکام ہو گئی: %s"
 
@@ -4775,7 +4788,7 @@ msgstr "تمام ریلیز نوٹس دیکھنے کے لیے مرکزی صفح�
 msgid "Plain text format"
 msgstr "سادہ متن کا فارمیٹ"
 
-#: client/pages/layout/dashboard/AdminNotices/AdminNotices.tsx:287
+#: client/pages/layout/dashboard/AdminNotices/AdminNotices.tsx:292
 msgid "Dismiss notice"
 msgstr "اطلاع بند کریں"
 
@@ -5591,69 +5604,70 @@ msgstr "تازہ ترین ورژن دوبارہ انسٹال کریں"
 msgid "Install update"
 msgstr "اپ ڈیٹ انسٹال کریں"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:31
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:32
 msgid "Loading..."
 msgstr "لوڈ ہو رہا ہے…"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:34
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:35
 msgid "Could not load license details."
 msgstr "لائسنس کی تفصیلات لوڈ نہیں ہو سکیں۔"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:65
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:75
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:66
 msgid "Activation failed."
 msgstr "لائسنس فعال نہیں ہو سکا۔"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:67
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:73
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:75
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:85
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:88
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:102
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:103
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:89
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:86
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:76
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:74
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:68
 #: client/router/tabs.ts:37
 msgid "License"
 msgstr "لائسنس"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:73
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:107
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:74
 msgid "Registered"
 msgstr "رجسٹرڈ"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:85
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:86
 msgid "License deactivated."
 msgstr "لائسنس غیر فعال کر دیا گیا ہے۔"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:89
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:90
 msgid "Deactivation failed."
 msgstr "لائسنس غیر فعال نہیں ہو سکا۔"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:97
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:98
 #: client/pages/dashboard/about/AboutHeader.tsx:19
 msgid "Community Edition"
 msgstr "کمیونٹی ایڈیشن"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:108
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:109
 msgid "Not registered"
 msgstr "غیر رجسٹرڈ"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:115
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:183
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:191
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
 msgid "License key"
 msgstr "لائسنس کلید"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
 msgid "Expiration"
 msgstr "میعاد"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:116
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
 msgid "No expiration"
 msgstr "بلا میعاد"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:118
 msgid "Hostname"
 msgstr "میزبان کا نام"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:117
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:128
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:118
 #: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:122
 #: client/pages/dashboard/settings/components/tabs/pages/security/components/TwoFactorStatus.tsx:59
 #: client/pages/dashboard/settings/components/tabs/pages/security/components/SessionItem.tsx:68
@@ -5662,9 +5676,9 @@ msgstr "میزبان کا نام"
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:154
 #: client/pages/dashboard/settings/components/tabs/pages/updates/helpers.ts:171
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:82
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:151
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:90
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:119
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:124
 #: client/pages/dashboard/tools/scheduled-jobs/components/JobHistoryDrawer.tsx:29
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:594
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:721
@@ -5694,26 +5708,30 @@ msgstr "میزبان کا نام"
 msgid "Unknown"
 msgstr "نامعلوم"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:119
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:120
+msgid "Activated"
+msgstr "فعال کیا گیا"
+
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:126
 msgid "Last verified"
 msgstr "آخری تصدیق"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:141
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:208
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:217
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:149
 msgid "Manage licenses"
 msgstr "لائسنس کا انتظام"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:147
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:159
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:167
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:155
 #: client/pages/dashboard/plugins/components/InstalledPluginsTable/InstalledPluginsTable.tsx:246
 msgid "Deactivate"
 msgstr "غیر فعال کریں"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:155
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:163
 msgid "Deactivate license?"
 msgstr "لائسنس غیر فعال کریں؟"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:198
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:207
 msgid "Activate license"
 msgstr "لائسنس فعال کریں"
 
@@ -6408,7 +6426,7 @@ msgstr "ڈیٹابیس اپ ڈیٹ ہو گیا"
 #: client/pages/dashboard/settings/components/tabs/pages/location/LocationDataTab.tsx:237
 #: client/pages/dashboard/settings/components/tabs/pages/mcp/McpConnectedClients.tsx:162
 #: client/pages/dashboard/settings/components/tabs/pages/updates/components/DatabaseSchema.tsx:100
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:142
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:174
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:92
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:98
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:108
@@ -7017,6 +7035,7 @@ msgstr "سب منسوخ کریں"
 #: client/pages/dashboard/settings/components/tabs/pages/performance/PerformanceTab.tsx:307
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:943
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:1002
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:72
 msgid "Unavailable"
 msgstr "دستیاب نہیں"
 
@@ -7208,29 +7227,49 @@ msgstr "تازہ ترین ورژن دوبارہ انسٹال کریں"
 msgid "Check for Updates"
 msgstr "اپ ڈیٹس چیک کریں"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:59
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:60
+msgid "Automatic updates enabled"
+msgstr "خودکار اپ ڈیٹس فعال ہیں"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:61
+msgid "PeakURL automatically installs eligible updates to keep your installation up to date."
+msgstr "PeakURL آپ کی تنصیب کو تازہ رکھنے کے لیے موزوں اپ ڈیٹس خود بخود نصب کرتا ہے۔"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:66
+msgid "Disabled by configuration"
+msgstr "ترتیبات میں غیر فعال"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:67
+msgid "Automatic updates are disabled in your configuration file. You can still install updates manually."
+msgstr "آپ کی کنفیگریشن فائل میں خودکار اپ ڈیٹس غیر فعال ہیں۔ آپ اب بھی اپ ڈیٹس خود نصب کر سکتے ہیں۔"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:73
+msgid "Automatic updates are unavailable in this environment."
+msgstr "اس ماحول میں خودکار اپ ڈیٹس دستیاب نہیں ہیں۔"
+
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:83
 msgid "Application Updates"
 msgstr "ایپلیکیشن اپ ڈیٹس"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:82
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:93
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:125
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:114
 #: client/pages/dashboard/about/AboutTabs.tsx:15
 msgid "Release notes"
 msgstr "ریلیز نوٹس"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:118
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:150
 msgid "Installed Version"
 msgstr "انسٹال شدہ ورژن"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:123
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:155
 msgid "Latest Published Version"
 msgstr "تازہ ترین شائع شدہ ورژن"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:130
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:162
 msgid "Released"
 msgstr "جاری کیا گیا"
 
-#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:139
+#: client/pages/dashboard/settings/components/tabs/pages/updates/components/ApplicationUpdates.tsx:171
 #: client/pages/dashboard/tools/system-status/SystemStatusPage.tsx:622
 msgid "Last Checked"
 msgstr "آخری بار چیک کیا گیا"
@@ -9030,57 +9069,49 @@ msgstr "کیش کی صفائی"
 msgid "Analytics & Trash Retention"
 msgstr "تجزیات اور ردی کی ٹوکری کی برقراری"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:121
+#: server/core/scheduler/scheduler-factory.php:148
 msgid "PeakURL Version Check"
 msgstr "PeakURL ورژن کی جانچ"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:122
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:121
 msgid "Webhook Delivery & Health"
 msgstr "ویب ہک کی ترسیل اور حالت"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:123
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:122
 msgid "Import & Export Scratch Cleanup"
 msgstr "درآمد/برآمد کے عارضی فائلوں کی صفائی"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:124
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:123
 msgid "Link Destination Health Check"
 msgstr "لنک کی منزل کی حالت کی جانچ"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:169
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:167
 msgid "Location data is not configured"
 msgstr "مقام کا ڈیٹا ترتیب نہیں دیا گیا ہے"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:172
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:170
 msgid "GeoIP database is already up to date"
 msgstr "GeoIP ڈیٹا بیس پہلے سے اپ ٹو ڈیٹ ہے"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:180
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:178
 msgid "GeoLite2 City database refreshed at %s"
 msgstr "GeoLite2 City ڈیٹا بیس کو %s پر ریفریش کیا گیا"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:189
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:187
 msgid "No expired links due for processing."
 msgstr "پروسیسنگ کے لیے کوئی میعاد ختم شدہ لنکس نہیں ہیں۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:216
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:214
 msgid "Cache driver \"%s\" manages expiration automatically; no filesystem sweep required."
 msgstr "کیش ڈرائیور \"%s\" میعاد ختم ہونے کو خودکار طریقے سے منظم کرتا ہے؛ فائل سسٹم کی صفائی کی ضرورت نہیں ہے۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:262
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:260
 msgid "Retention enforced: %1$s, %2$s."
 msgstr "برقراری کی پالیسی لاگو: %1$s، %2$s۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:277
-msgid "Version check complete: remote release %s found."
-msgstr "ورژن کی جانچ مکمل: ریموٹ ریلیز %s مل گئی۔"
-
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:286
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:270
 msgid "No pending webhook deliveries."
 msgstr "کوئی زیر التواء ویب ہک ترسیل نہیں ہے۔"
-
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:394
-msgid "Version check failed: %s"
-msgstr "ورژن کی جانچ ناکام: %s"
 
 #: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:16
 msgid "Every %d minute"
@@ -9100,49 +9131,49 @@ msgid_plural "Every %d days"
 msgstr[0] "ہر %d دن"
 msgstr[1] "ہر %d دن بعد"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:156
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:154
 msgid "Pruned %d expired or revoked session."
 msgid_plural "Pruned %d expired or revoked sessions."
 msgstr[0] "%d میعاد ختم شدہ یا منسوخ شدہ سیشن صاف کیا گیا۔"
 msgstr[1] "%d میعاد ختم شدہ یا منسوخ شدہ سیشنز صاف کیے گئے۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:198
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:196
 msgid "Processed %d expired link."
 msgid_plural "Processed %d expired links."
 msgstr[0] "%d میعاد ختم شدہ لنک پر کارروائی کی گئی۔"
 msgstr[1] "%d میعاد ختم شدہ لنکس پر کارروائی کی گئی۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:229
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:227
 msgid "Purged %d expired file cache item."
 msgid_plural "Purged %d expired file cache items."
 msgstr[0] "%d میعاد ختم شدہ فائل کیش آئٹم خارج کر دیا گیا۔"
 msgstr[1] "%d میعاد ختم شدہ فائل کیش آئٹمز خارج کر دیے گئے۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:252
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:250
 msgid "%d trashed link purged"
 msgid_plural "%d trashed links purged"
 msgstr[0] "کوڑے دان سے %d لنک صاف کر دیا گیا"
 msgstr[1] "کوڑے دان سے %d لنکس صاف کر دیے گئے"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:256
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:254
 msgid "%d old click purged"
 msgid_plural "%d old clicks purged"
 msgstr[0] "پرانا %d کلک صاف کر دیا گیا"
 msgstr[1] "پرانے %d کلکس صاف کر دیے گئے"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:298
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:282
 msgid "Processed %1$d pending webhook delivery (%2$d delivered, %3$d queued for retry, %4$d failed)."
 msgid_plural "Processed %1$d pending webhook deliveries (%2$d delivered, %3$d queued for retry, %4$d failed)."
 msgstr[0] "%1$d زیر التواء ویب ہک ڈیلیوری پر کارروائی ہوئی (%2$d ڈیلیور ہوئیں، %3$d دوبارہ کوشش کے لیے قطار میں ہیں، %4$d ناکام ہوئیں)۔"
 msgstr[1] "%1$d زیر التواء ویب ہک ڈیلیوریز پر کارروائی ہوئی (%2$d ڈیلیور ہوئیں، %3$d دوبارہ کوشش کے لیے قطار میں ہیں، %4$d ناکام ہوئیں)۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:320
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:304
 msgid "Cleaned %d stale import/export temporary file."
 msgid_plural "Cleaned %d stale import/export temporary files."
 msgstr[0] "%d پرانی عارضی درآمد/برآمد فائل صاف کی گئی۔"
 msgstr[1] "%d پرانی عارضی درآمد/برآمد فائلیں صاف کی گئیں۔"
 
-#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:349
+#: client/pages/dashboard/tools/scheduled-jobs/formatters.ts:333
 msgid "Health check completed for %1$d link: %2$d healthy, %3$d unreachable, %4$d blocked by SSRF filter."
 msgid_plural "Health check completed for %1$d links: %2$d healthy, %3$d unreachable, %4$d blocked by SSRF filter."
 msgstr[0] "%1$d لنک کی ہیلتھ چیک مکمل: %2$d درست، %3$d ناقابل رسائی، %4$d کو SSRF فلٹر نے روکا۔"
@@ -13264,7 +13295,7 @@ msgstr ""
 "لنکس کے جدید انتظام، صارفین کے انتظام، خودکاری اور انضمام کے لیے اپنی "
 "کمیونٹی ایڈیشن تنصیب رجسٹر کریں۔"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:156
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:164
 msgid ""
 "Deactivation pauses registered features and integrations. Your links, "
 "updates, and installed plugins remain available."
@@ -13272,7 +13303,7 @@ msgstr ""
 "غیرفعال کرنے سے رجسٹرڈ سہولتیں اور انضمام عارضی طور پر رک جاتے ہیں۔ آپ کے "
 "لنکس، اپ ڈیٹس اور نصب شدہ پلگ اِن دستیاب رہتے ہیں۔"
 
-#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:166
+#: client/pages/dashboard/settings/components/tabs/pages/license/LicenseTab.tsx:174
 msgid ""
 "Register for free to use advanced link management, user management, "
 "automation, and integrations. Your license never expires."

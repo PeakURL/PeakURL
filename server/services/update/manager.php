@@ -11,6 +11,8 @@ declare(strict_types=1);
 namespace PeakURL\Services\Update;
 
 use PeakURL\Api\SettingsApi;
+use PeakURL\Services\Database\Schema;
+use PeakURL\Utils\Date;
 use PeakURL\Services\Database\PeakURL_DB;
 
 // If this file is called directly, abort.
@@ -74,6 +76,7 @@ class Manager {
 	 * @param array<string, mixed> $config       Shared runtime configuration.
 	 * @param SettingsApi          $settings_api Settings API instance.
 	 * @param PeakURL_DB           $db           Shared database wrapper.
+	 * @param Schema               $schema       Database schema service.
 	 * @param Client|null          $client       Optional HTTP client override.
 	 * @since 1.0.14
 	 * @since 1.7.0 Added $settings_api and $db dependencies.
@@ -81,8 +84,9 @@ class Manager {
 	 */
 	public function __construct(
 		array $config,
-		SettingsApi $settings_api,
-		PeakURL_DB $db,
+		private readonly SettingsApi $settings_api,
+		private readonly PeakURL_DB $db,
+		private readonly Schema $schema,
 		?Client $client = null
 	) {
 		$filesystem      = new Filesystem();
@@ -168,15 +172,108 @@ class Manager {
 	}
 
 	/**
-	 * Apply an update from the given manifest.
+	 * Check an official offer against the running installation.
 	 *
-	 * @param array<string, string> $manifest Normalized update manifest.
-	 * @param callable|null         $verifier Optional verification callback before update commit.
-	 * @return array<string, string>
-	 * @since 1.0.14
-	 * @since 1.7.1 Added $verifier parameter.
+	 * @param array<string,string> $manifest Freshly fetched release.
 	 */
-	public function apply_update( array $manifest, ?callable $verifier = null ): array {
-		return $this->installer->apply( $manifest, $verifier );
+	private function can_auto_update( array $manifest ): bool {
+		$status  = $this->get_status( $manifest, null, null );
+		$version = $status['latestVersion'];
+		$current = $status['currentVersion'];
+		if ( 'enabled' !== $status['automaticUpdates'] || ! $status['updateAvailable'] || ! $status['canApply'] || $status['isLocked']
+			|| 'peakurl' !== $status['product'] || 'latest' !== $status['channel']
+			|| ! preg_match( '/^\d+\.\d+\.\d+$/D', $version ) || ! preg_match( '/^\d+\.\d+\.\d+$/D', $current )
+			|| strtok( $version, '.' ) !== strtok( $current, '.' )
+			|| "https://releases.peakurl.org/package/peakurl-{$version}.zip" !== $status['packageUrl']
+		) {
+			return false;
+		}
+
+		$server  = (string) $this->db->get_connection()->getAttribute( \PDO::ATTR_SERVER_VERSION );
+		$minimum = str_contains( strtolower( $server ), 'mariadb' ) ? $status['minimumMariaDb'] : $status['minimumMysql'];
+		return preg_match( '/^(?:5\.5\.5-)?(\d+\.\d+\.\d+)/', $server, $matches )
+			&& ( '' === $minimum || version_compare( $matches[1], $minimum, '>=' ) )
+			&& $this->schema->is_current();
+	}
+
+	/**
+	 * Install a freshly checked release and verify it before removing the backup.
+	 *
+	 * @param array<string,string> $manifest Fresh release manifest.
+	 * @param bool                 $automatic Whether the scheduled check initiated the installation.
+	 * @return array<string,string>|null Null when manual installation is required.
+	 * @throws \Throwable If verification or installation fails.
+	 */
+	public function apply_update( array $manifest, bool $automatic = false ): ?array {
+		if ( $automatic && ! $this->can_auto_update( $manifest ) ) {
+			return null;
+		}
+
+		$settings = $this->settings_api;
+		$version  = $manifest['version'];
+		if ( $automatic ) {
+			$last = json_decode( (string) $settings->get_option( 'update_automatic_result' ), true );
+			if ( ( $last['version'] ?? null ) === $version ) {
+				return null;
+			}
+		}
+
+		$previous = false; // No version to restore until the locked installer reaches verification.
+		try {
+			$result = $this->installer->apply(
+				$manifest,
+				function ( string $target ) use ( $settings, &$previous ): void {
+					$this->schema->repair_schema();
+					if ( ! $this->schema->is_current() ) {
+						throw new \RuntimeException( __( 'PeakURL could not complete the database schema upgrade.', 'peakurl' ) );
+					}
+					$previous = $settings->get_option( 'installed_version' );
+					$settings->update_option( 'installed_version', $target, Date::now(), false );
+				},
+				$automatic
+			);
+		} catch ( \Throwable $exception ) {
+			if ( false !== $previous && $settings->get_option( 'installed_version' ) === $version ) {
+				if ( null === $previous ) {
+					$settings->delete_option( 'installed_version' );
+				} elseif ( $previous !== $version ) {
+					$settings->update_option( 'installed_version', $previous, Date::now(), false );
+				}
+			}
+			if ( $automatic ) {
+				$this->record_automatic_result( $version, 'failed' );
+			}
+			throw $exception;
+		}
+
+		if ( $automatic ) {
+			$this->record_automatic_result( $version, null === $result ? 'manual' : 'success' );
+		} else {
+			$settings->delete_option( 'update_automatic_result' );
+		}
+		if ( null !== $result ) {
+			$settings->update_option( 'update_last_applied_at', Date::now(), Date::now(), false );
+		}
+		return $result;
+	}
+
+	/**
+	 * Save one result for both retry protection and the dashboard notice.
+	 *
+	 * @param string $version Target release.
+	 * @param string $status  Installation outcome.
+	 */
+	private function record_automatic_result( string $version, string $status ): void {
+		$this->settings_api->update_option(
+			'update_automatic_result',
+			peakurl_json_encode(
+				array(
+					'version' => $version,
+					'status'  => $status,
+				)
+			),
+			Date::now(),
+			false
+		);
 	}
 }

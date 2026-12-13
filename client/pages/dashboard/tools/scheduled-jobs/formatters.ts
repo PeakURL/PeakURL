@@ -118,7 +118,6 @@ export const BUILTIN_JOB_TITLES: readonly string[] = [
 	__("Expired Links Processing"),
 	__("Cache Cleanup"),
 	__("Analytics & Trash Retention"),
-	__("PeakURL Version Check"),
 	__("Webhook Delivery & Health"),
 	__("Import & Export Scratch Cleanup"),
 	__("Link Destination Health Check"),
@@ -137,7 +136,6 @@ export function formatJobOutputSummary(
 		formatExpiredLinksSummary(summary) ||
 		formatCacheCleanupSummary(summary) ||
 		formatRetentionSummary(summary) ||
-		formatVersionCheckSummary(summary) ||
 		formatWebhookSummary(summary) ||
 		formatImportExportSummary(summary) ||
 		formatHealthCheckSummary(summary) ||
@@ -267,20 +265,6 @@ function formatRetentionSummary(summary: string): string | null {
 	return null;
 }
 
-function formatVersionCheckSummary(summary: string): string | null {
-	const match = summary.match(
-		/^Version\s+check\s+complete:\s*remote\s+release\s+(.+?)\s+found\.$/i
-	);
-	if (match && match[1]) {
-		return sprintf(
-			/* translators: %s is the remote version string */
-			__("Version check complete: remote release %s found."),
-			match[1]
-		);
-	}
-	return null;
-}
-
 function formatWebhookSummary(summary: string): string | null {
 	if (/^No\s+pending\s+webhook\s+deliveries\.$/i.test(summary)) {
 		return __("No pending webhook deliveries.");
@@ -384,15 +368,6 @@ export function formatJobErrorMessage(
 			/* translators: %s is the error message */
 			__("GeoIP update failed: %s"),
 			geoipFailMatch[1]
-		);
-	}
-
-	const versionFailMatch = error.match(/^Version\s+check\s+failed:\s*(.+)$/i);
-	if (versionFailMatch && versionFailMatch[1]) {
-		return sprintf(
-			/* translators: %s is the error message */
-			__("Version check failed: %s"),
-			versionFailMatch[1]
 		);
 	}
 

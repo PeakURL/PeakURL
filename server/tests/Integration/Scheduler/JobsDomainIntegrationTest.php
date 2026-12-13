@@ -457,6 +457,11 @@ class JobsDomainIntegrationTest extends TestCase {
 				)
 			);
 
+		$mock_updater->expects( $this->once() )
+			->method( 'apply_update' )
+			->with( $this->callback( static fn ( array $manifest ): bool => '1.7.99' === $manifest['version'] ), true )
+			->willReturn( null );
+
 		$job     = new VersionCheckJob( $this->settings_api, $mock_updater );
 		$context = new ExecutionContext( 'peakurl_version_check', 'run_test_vcheck', 1, false, Date::now() );
 		$result  = $job->execute( $context );
@@ -474,6 +479,8 @@ class JobsDomainIntegrationTest extends TestCase {
 		$failing_updater->expects( $this->once() )
 			->method( 'fetch_manifest' )
 			->willThrowException( new \RuntimeException( 'Connection timed out' ) );
+
+		$failing_updater->expects( $this->never() )->method( 'apply_update' );
 
 		$fail_job    = new VersionCheckJob( $this->settings_api, $failing_updater );
 		$fail_result = $fail_job->execute( $context );

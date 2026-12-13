@@ -52,11 +52,43 @@ function ApplicationUpdates({
 				? PackagePlus
 				: PackageCheck;
 
+	const automaticUpdates = status?.automaticUpdates;
+	const automaticStatus =
+		automaticUpdates &&
+		{
+			enabled: {
+				label: __("Automatic updates enabled"),
+				description: __(
+					"PeakURL automatically installs eligible updates to keep your installation up to date."
+				),
+			},
+			disabled: {
+				label: __("Disabled by configuration"),
+				description: __(
+					"Automatic updates are disabled in your configuration file. You can still install updates manually."
+				),
+			},
+			unavailable: {
+				label: __("Unavailable"),
+				description: __(
+					"Automatic updates are unavailable in this environment."
+				),
+			},
+		}[automaticUpdates];
+
 	return (
 		<UpdateSection>
 			<SectionHeader
 				direction={direction}
 				title={__("Application Updates")}
+				description={automaticStatus?.description}
+				badge={
+					automaticStatus && {
+						tone:
+							automaticUpdates === "enabled" ? "success" : "info",
+						label: automaticStatus.label,
+					}
+				}
 			/>
 			{isLoading && !status ? (
 				<div className="settings-updates-loading">

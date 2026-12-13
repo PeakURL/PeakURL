@@ -102,7 +102,7 @@ export interface SectionHeaderProps {
 	direction: UpdatesDirection;
 	title: string;
 	description?: string;
-	badge?: BadgeState | null;
+	badge?: Pick<BadgeState, "tone" | "label"> | null;
 }
 
 /**

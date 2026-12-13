@@ -2353,7 +2353,8 @@ class Service {
 		);
 
 		if ( ! empty( $capabilities['manageUpdates'] ) ) {
-			$context['updateStatus'] = $this->load_update_status( false );
+			$context['updateStatus']    = $this->load_update_status( false );
+			$context['automaticUpdate'] = json_decode( (string) $this->settings_api->get_option( 'update_automatic_result' ), true );
 		}
 
 		if ( $this->roles->is_admin( $user ) ) {
@@ -2613,49 +2614,10 @@ class Service {
 			);
 		}
 
-		$update_service         = $this->get_update_manager();
-		$settings_api           = $this->settings_api;
-		$previous_version_value = $settings_api->get_option( 'installed_version' );
-		$had_installed_version  = null !== $previous_version_value;
-
+		$settings_api = $this->settings_api;
 		try {
-			$result = $update_service->apply_update(
-				$manifest,
-				function ( string $version ) use ( $settings_api ): void {
-					$this->schema_service->repair_schema();
-
-					if ( ! $this->schema_service->is_current() ) {
-						throw new \RuntimeException(
-							__( 'PeakURL could not complete the database schema upgrade.', 'peakurl' ),
-						);
-					}
-
-					$target_version = '' !== $version
-						? $version
-						: (string) ( $this->config[ Constants::VERSION ] ?? Constants::DEFAULT_VERSION );
-
-					$settings_api->update_option(
-						'installed_version',
-						$target_version,
-						Date::now(),
-						false,
-					);
-				}
-			);
+			$result = $this->get_update_manager()->apply_update( $manifest );
 		} catch ( \Throwable $exception ) {
-			if ( $had_installed_version ) {
-				if ( $settings_api->get_option( 'installed_version' ) !== $previous_version_value ) {
-					$settings_api->update_option(
-						'installed_version',
-						(string) $previous_version_value,
-						Date::now(),
-						false,
-					);
-				}
-			} else {
-				$settings_api->delete_option( 'installed_version' );
-			}
-
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			error_log( 'PeakURL update failed: ' . $exception->getMessage() );
 
@@ -2673,25 +2635,14 @@ class Service {
 			);
 		}
 
-		$installed_version = (string) (
-			$result['version']
-			?? $this->config[ Constants::VERSION ]
-			?? Constants::DEFAULT_VERSION
-		);
-		$settings_api->update_option( 'update_last_applied_at', Date::now(), Date::now(), false );
 		$settings_api->update_option( 'update_last_checked_at', Date::now(), Date::now(), false );
-		$settings_api->update_option(
-			'update_last_result_json',
-			peakurl_json_encode( $manifest ),
-			Date::now(),
-			false,
-		);
-		$settings_api->delete_options( array( 'update_last_error' ) );
+		$settings_api->update_option( 'update_last_result_json', peakurl_json_encode( $manifest ), Date::now(), false );
+		$settings_api->delete_option( 'update_last_error' );
 
 		return array(
 			'applied'        => true,
 			'reinstalled'    => $reinstall,
-			'currentVersion' => $installed_version,
+			'currentVersion' => $result['version'],
 			'latestVersion'  => (string) ( $manifest['version'] ?? '' ),
 			'packageUrl'     => (string) ( $result['packageUrl'] ?? '' ),
 			'appliedAt'      => (string) ( $result['appliedAt'] ?? gmdate( DATE_ATOM ) ),
@@ -2706,7 +2657,7 @@ class Service {
 	 * @since 1.7.1
 	 */
 	protected function get_update_manager(): UpdateManager {
-		return $this->update_manager ?? new UpdateManager( $this->config, $this->settings_api, $this->db );
+		return $this->update_manager ?? new UpdateManager( $this->config, $this->settings_api, $this->db, $this->schema_service );
 	}
 
 	/**
@@ -2819,6 +2770,8 @@ class Service {
 				'error'   => $result->get_error(),
 				'success' => $result->is_success(),
 			);
+		} catch ( \InvalidArgumentException $exception ) {
+			throw new ApiException( $exception->getMessage(), 422 );
 		} catch ( \Throwable $exception ) {
 			throw new ApiException( $exception->getMessage(), 500 );
 		}

@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace PeakURL\Services\Update;
 
+use PeakURL\Core\Config\Constants;
+use PeakURL\Core\Config\Environment;
 use PeakURL\Utils\File;
 
 // If this file is called directly, abort.
@@ -97,13 +99,14 @@ class Installer {
 	 * @param array<string, string> $manifest Normalized update manifest.
 	 * @param callable|null         $verifier Optional verification callback invoked after release files
 	 *                                        are staged but before committing (deleting backup).
-	 * @return array<string, string>
+	 * @param bool $automatic Whether the scheduled version check requested installation.
+	 * @return array<string, string>|null Null when a scheduled update is no longer eligible.
 	 *
 	 * @throws \RuntimeException On any apply failure.
 	 * @since 1.0.14
 	 * @since 1.7.1 Added $verifier parameter for pre-commit verification before backup cleanup.
 	 */
-	public function apply( array $manifest, ?callable $verifier = null ): array {
+	public function apply( array $manifest, ?callable $verifier = null, bool $automatic = false ): ?array {
 		$availability = $this->context->get_availability();
 
 		if ( ! $availability['allowed'] ) {
@@ -163,6 +166,10 @@ class Installer {
 		$content_paths  = array();
 
 		try {
+			$root = Environment::get_instance()->get_source_root();
+			if ( $automatic && trim( (string) file_get_contents( $root . '/.version' ) ) !== $this->context->get_current_version() ) {
+				return null;
+			}
 			$this->filesystem->mkdir_p( $working_dir );
 			$this->filesystem->mkdir_p( $extract_dir );
 			$this->workspace->enable_maintenance_mode( $version );
@@ -173,10 +180,16 @@ class Installer {
 			);
 			$this->extract( $zip_path, $extract_dir );
 
-			$source_root     = $this->get_package_root( $extract_dir );
-			$installed_paths = $this->files->get_release_paths(
-				\PeakURL\Core\Config\Environment::get_instance()->get_source_root(),
-			);
+			$source_root = $this->get_package_root( $extract_dir );
+			if ( $automatic ) {
+				// Leave schema upgrades to the manual updater.
+				$constants = $source_root . '/core/config/constants.php';
+				if ( ! is_readable( $constants ) || ! preg_match( '/public const int DB_SCHEMA_VERSION = (\d+);/', (string) file_get_contents( $constants ), $matches )
+					|| Constants::DB_SCHEMA_VERSION !== (int) $matches[1] ) {
+					return null;
+				}
+			}
+			$installed_paths = $this->files->get_release_paths( $root );
 			$package_paths   = $this->files->get_release_paths( $source_root );
 			$rollback_paths  = $this->files->merge_release_paths(
 				$installed_paths,

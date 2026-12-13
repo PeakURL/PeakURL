@@ -115,10 +115,11 @@ class Scheduler {
 	 *
 	 * @param string|null $now Optional MySQL datetime timestamp override.
 	 * @param string[] $deferred_jobs Due jobs left for the next eligible request or CLI worker.
+	 * @param bool $background Whether a CLI or detached worker is running the schedule.
 	 * @return array<string, array<string, mixed>> Execution summary keyed by job ID.
 	 * @since 1.7.0
 	 */
-	public function run_due_jobs( ?string $now = null, array $deferred_jobs = array() ): array {
+	public function run_due_jobs( ?string $now = null, array $deferred_jobs = array(), bool $background = false ): array {
 		$this->sync();
 
 		$due_rows = $this->repository->get_due_jobs( $now );
@@ -133,6 +134,10 @@ class Scheduler {
 			$definition = $this->registry->get( $job_id );
 			if ( null === $definition ) {
 				$this->log( sprintf( 'Skipping unregistered job row: %s', $job_id ) );
+				continue;
+			}
+
+			if ( $definition->system_managed && ( ! $background || $definition->get_id() !== $job_id ) ) {
 				continue;
 			}
 
@@ -186,6 +191,7 @@ class Scheduler {
 				sprintf( 'Unknown background job identifier: %s', $target_id )
 			);
 		}
+		$this->require_configurable_job( $definition );
 
 		if ( $target_id === $definition->get_id() ) {
 			$this->repository->sync_registered_jobs( array( $definition ) );
@@ -220,6 +226,7 @@ class Scheduler {
 				sprintf( 'Unknown background job identifier: %s', $target_id )
 			);
 		}
+		$this->require_configurable_job( $definition );
 
 		$retry = $definition->get_retry_policy();
 		$title = $definition->get_title();
@@ -265,7 +272,7 @@ class Scheduler {
 	}
 
 	/**
-	 * Return aggregated status and recent history for all registered jobs.
+	 * Return dashboard status and recent history for configurable jobs.
 	 *
 	 * @return array<string, mixed> Scheduler status payload.
 	 * @since 1.7.0
@@ -277,6 +284,10 @@ class Scheduler {
 		$retention = $this->get_retention_days();
 		$jobs      = array();
 		foreach ( $this->registry->all() as $definition ) {
+			if ( $definition->system_managed ) {
+				continue;
+			}
+
 			$id     = $definition->get_id();
 			$jobs[] = $this->format_job_status( $id, $definition, $rows[ $id ] ?? array(), $retention );
 		}
@@ -665,6 +676,7 @@ class Scheduler {
 				sprintf( 'Unknown background job identifier: %s', $clean_id )
 			);
 		}
+		$this->require_configurable_job( $definition );
 
 		$interval = null;
 		if ( isset( $params['interval_seconds'] ) ) {
@@ -762,6 +774,7 @@ class Scheduler {
 				sprintf( 'Unknown background job identifier: %s', $clean_id )
 			);
 		}
+		$this->require_configurable_job( $definition );
 
 		$this->repository->sync_registered_jobs( array( $definition ) );
 		$this->repository->edit_schedule(
@@ -773,5 +786,17 @@ class Scheduler {
 			}
 		);
 		return $this->get_single_job_status( $clean_id );
+	}
+
+	/**
+	 * Reject manual execution and schedule changes for system jobs.
+	 *
+	 * @param JobDefinition $definition Registered job.
+	 * @throws \InvalidArgumentException If the job is system managed.
+	 */
+	private function require_configurable_job( JobDefinition $definition ): void {
+		if ( $definition->system_managed ) {
+			throw new \InvalidArgumentException( __( 'This background job is managed by PeakURL.', 'peakurl' ) );
+		}
 	}
 }

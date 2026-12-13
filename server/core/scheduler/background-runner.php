@@ -144,18 +144,16 @@ class BackgroundRunner {
 	 * browser or client receives the full response immediately with zero delay.
 	 * For other SAPIs, gracefully flushes output buffers with Connection: close.
 	 *
-	 * @return void
+	 * @return bool Whether the client connection has closed.
 	 * @since 1.7.1
 	 */
-	public static function finish_request(): void {
+	public static function finish_request(): bool {
 		if ( function_exists( 'fastcgi_finish_request' ) ) {
-			fastcgi_finish_request();
-			return;
+			return fastcgi_finish_request();
 		}
 
 		if ( function_exists( 'litespeed_finish_request' ) ) {
-			litespeed_finish_request();
-			return;
+			return (bool) litespeed_finish_request();
 		}
 
 		if ( 'cli' !== PHP_SAPI ) {
@@ -168,6 +166,7 @@ class BackgroundRunner {
 			}
 			flush();
 		}
+		return false;
 	}
 
 	/**
@@ -192,7 +191,9 @@ class BackgroundRunner {
 		$this->has_executed = true;
 
 		// 1. Immediately flush response to client so user/visitor experiences zero delay.
-		self::finish_request();
+		if ( ! self::finish_request() && 'cli' !== PHP_SAPI ) {
+			$deferred_jobs[] = SchedulerFactory::VERSION_CHECK_JOB;
+		}
 
 		// In non-CLI environments that cannot guarantee detached execution (e.g. Apache mod_php),
 		// do not execute external webhooks or heavy maintenance jobs during this HTTP request
@@ -272,7 +273,7 @@ class BackgroundRunner {
 			}
 		}
 
-		$this->scheduler->run_due_jobs( null, $deferred_jobs );
+		$this->scheduler->run_due_jobs( null, $deferred_jobs, background: true );
 	}
 
 	/**

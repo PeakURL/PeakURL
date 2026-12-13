@@ -790,4 +790,48 @@ class SchedulerIntegrationTest extends TestCase {
 		$this->assertSame( 60, $scheduler->get_retention_days() );
 		$this->assertSame( 60, $scheduler->get_effective_job_retention( $job_id ) );
 	}
+
+	public function test_system_job_restores_its_schedule_and_only_runs_in_background(): void {
+		$id      = $this->test_prefix . 'system';
+		$handler = $this->createMock( JobHandlerInterface::class );
+		$handler->expects( $this->once() )->method( 'execute' )->willReturn( ExecutionResult::success( 'Checked' ) );
+		$this->registry->register( new JobDefinition( $id, 'Check', 43200, $handler, system_managed: true ) );
+		$this->scheduler->sync();
+		$this->db->update(
+			'cron_jobs',
+			array(
+				'is_enabled'         => 0,
+				'schedule_interval'  => 300,
+				'preferred_run_time' => '12:00',
+				'retention_days'     => 1,
+			),
+			array( 'id' => $id )
+		);
+		$status = $this->scheduler->get_status();
+		$this->assertSame( array(), $status['jobs'] );
+		$this->assertSame( 0, $status['jobs_count'] );
+
+		$job = $this->scheduler->get_single_job_status( $id );
+		$this->assertTrue( $job['is_enabled'] );
+		$this->assertFalse( $job['is_customized'] );
+		$this->assertSame( 43200, $job['interval_seconds'] );
+		foreach ( array(
+			fn() => $this->scheduler->update_job( $id, array( 'is_enabled' => false ) ),
+			fn() => $this->scheduler->reset_job( $id ),
+			fn() => $this->scheduler->run_job( $id ),
+			fn() => $this->scheduler->run_job( $id . ':next', false ),
+			fn() => $this->scheduler->enqueue_job( $id ),
+		) as $action ) {
+			try {
+				$action();
+				$this->fail( 'System job accepted a manual action.' );
+			} catch ( \InvalidArgumentException $error ) {
+				$this->assertStringContainsString( 'managed', $error->getMessage() );
+			}
+		}
+		$this->assertArrayNotHasKey( $id, $this->scheduler->run_due_jobs() );
+		$this->assertArrayNotHasKey( $id, $this->scheduler->run_due_jobs( null, array( $id ), true ) );
+		$this->assertSame( 'success', $this->scheduler->run_due_jobs( background: true )[ $id ]['status'] );
+		$this->assertArrayNotHasKey( $id, $this->scheduler->run_due_jobs( background: true ) );
+	}
 }

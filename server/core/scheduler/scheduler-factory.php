@@ -48,6 +48,7 @@ class SchedulerFactory {
 
 	public const LINK_HEALTH_JOB = 'peakurl_link_health_check';
 
+	public const VERSION_CHECK_JOB      = 'peakurl_version_check';
 	public const LICENSE_VALIDATION_JOB = 'license_validation';
 
 	/**
@@ -143,10 +144,12 @@ class SchedulerFactory {
 		// 6. Version check (Every 12 hours).
 		$registry->register(
 			new JobDefinition(
-				'peakurl_version_check',
-				'PeakURL Version Check',
+				self::VERSION_CHECK_JOB,
+				__( 'PeakURL Version Check', 'peakurl' ),
 				43200,
-				new VersionCheckJob( $settings_api, $update_manager )
+				new VersionCheckJob( $settings_api, $update_manager ),
+				RetryPolicy::no_retry(),
+				system_managed: true
 			)
 		);
 
@@ -190,7 +193,14 @@ class SchedulerFactory {
 		);
 
 		$registry->register(
-			new JobDefinition( self::LICENSE_VALIDATION_JOB, __( 'License validation', 'peakurl' ), 86400, array( $registration, 'validate' ) )
+			new JobDefinition(
+				self::LICENSE_VALIDATION_JOB,
+				__( 'License validation', 'peakurl' ),
+				86400,
+				array( $registration, 'validate' ),
+				RetryPolicy::no_retry(),
+				system_managed: true
+			)
 		);
 
 		// Extensibility hook: allow plugins to register custom jobs.

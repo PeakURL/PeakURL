@@ -48,6 +48,7 @@ class Constants {
 	/** Auth salt config name. */
 	public const string AUTH_SALT = 'PEAKURL_AUTH_SALT';
 	/** Update manifest URL key. */
+	public const string AUTO_UPDATE         = 'PEAKURL_AUTO_UPDATE';
 	public const string UPDATE_MANIFEST_URL = 'PEAKURL_UPDATE_MANIFEST_URL';
 	/** Content directory key. */
 	public const string CONTENT_DIR = 'PEAKURL_CONTENT_DIR';
@@ -121,6 +122,7 @@ class Constants {
 		self::SITE_URL,
 		self::AUTH_KEY,
 		self::AUTH_SALT,
+		self::AUTO_UPDATE,
 		self::UPDATE_MANIFEST_URL,
 		self::CONTENT_DIR,
 		self::GEOIP_DB_PATH,

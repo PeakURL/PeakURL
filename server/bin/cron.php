@@ -74,7 +74,7 @@ try {
 	$logger( 'PeakURL background worker started.' );
 	$logger( 'Processing due background jobs.' );
 
-	$results     = $scheduler->run_due_jobs();
+	$results     = $scheduler->run_due_jobs( background: true );
 	$processed   = count( $results );
 	$has_failure = false;
 

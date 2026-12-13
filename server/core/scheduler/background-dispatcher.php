@@ -176,7 +176,7 @@ class BackgroundDispatcher {
 			// 3. Modular instantiation via dedicated factory.
 			$runner = BackgroundRunnerFactory::create( $connection, $config );
 			$runner->enqueue_webhooks();
-			$runner->dispatch_post_response( true, true );
+			$runner->dispatch_post_response( true, true, array( SchedulerFactory::VERSION_CHECK_JOB ) );
 		} catch ( \Throwable $exception ) {
 			error_log( sprintf( 'PeakURL BackgroundDispatcher error: %s', $exception->getMessage() ) );
 		}

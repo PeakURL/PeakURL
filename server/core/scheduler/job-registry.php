@@ -41,7 +41,9 @@ class JobRegistry {
 	 * @since 1.7.0
 	 */
 	public function register( JobDefinition $definition ): void {
-		$this->jobs[ $definition->get_id() ] = $definition;
+		if ( ! ( $this->jobs[ $definition->get_id() ]->system_managed ?? false ) ) {
+			$this->jobs[ $definition->get_id() ] = $definition;
+		}
 	}
 
 	/**

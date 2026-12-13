@@ -27,6 +27,7 @@ export interface UpdateStatusPayload {
 	currentVersion?: string | null;
 	latestVersion?: string | null;
 	canApply?: boolean;
+	automaticUpdates?: "enabled" | "disabled" | "unavailable";
 	lastError?: string | null;
 	lastCheckedAt?: string | null;
 	releasedAt?: string | null;

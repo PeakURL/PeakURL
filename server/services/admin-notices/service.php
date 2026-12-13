@@ -107,13 +107,43 @@ class AdminNotices {
 			? $context['updateStatus']
 			: array();
 
-		if ( empty( $capabilities['manageUpdates'] ) || empty( $update_status['updateAvailable'] ) ) {
+		if ( empty( $capabilities['manageUpdates'] ) ) {
 			return;
 		}
 
 		$latest_version  = trim( (string) ( $update_status['latestVersion'] ?? '' ) );
 		$current_version = trim( (string) ( $update_status['currentVersion'] ?? '' ) );
-		$title           = '' !== $latest_version
+		$result          = $context['automaticUpdate'] ?? array();
+		$outcome         = $result['status'] ?? '';
+		if ( ( $result['version'] ?? null ) === $latest_version
+			&& ( ( 'success' === $outcome && $current_version === $latest_version )
+				|| ( 'failed' === $outcome && ! empty( $update_status['updateAvailable'] ) ) )
+		) {
+			$registry->add(
+				array(
+					'id'          => 'automatic_update_' . $outcome . '_' . $latest_version,
+					'type'        => 'success' === $outcome ? 'success' : 'warning',
+					'title'       => 'success' === $outcome
+						? sprintf(
+							/* translators: %s: installed version. */
+							__( 'PeakURL updated automatically to version %s.', 'peakurl' ),
+							$current_version
+						)
+						: __( 'Automatic update failed. Review the update and try again manually.', 'peakurl' ),
+					'dismissible' => true,
+					'action'      => array(
+						'label' => __( 'Open Updates', 'peakurl' ),
+						'url'   => '/dashboard/settings/updates',
+					),
+				)
+			);
+			return;
+		}
+		if ( empty( $update_status['updateAvailable'] ) ) {
+			return;
+		}
+
+		$title = '' !== $latest_version
 			? sprintf(
 				/* translators: %s: latest PeakURL version number. */
 				__( 'PeakURL %s is available.', 'peakurl' ),

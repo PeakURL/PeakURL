@@ -45,6 +45,7 @@ use PeakURL\Services\Update\Client as UpdateClient;
 use PeakURL\Services\Update\Context as UpdateContext;
 use PeakURL\Services\Update\Filesystem as UpdateFilesystem;
 use PeakURL\Services\Update\Manager as UpdateManager;
+use PeakURL\Services\Update\Workspace;
 use PDO;
 use ZipArchive;
 
@@ -276,6 +277,40 @@ class UpdateLifecycleTest extends TestCase {
 		$this->assertFalse( $schema_service->is_current() );
 	}
 
+	public function test_failed_lock_preserves_the_other_updaters_installed_version(): void {
+		$config     = $this->seed_schema_9_installation();
+		$connection = new Connection( $config );
+		$db         = new PeakURL_DB( $connection );
+		$settings   = new SettingsApi( $db );
+		$filesystem = new UpdateFilesystem();
+		$workspace  = new Workspace( new UpdateContext( $config, $filesystem ), $filesystem );
+		$client     = $this->createStub( UpdateClient::class );
+		$client->method( 'get_https_url' )->willReturnCallback(
+			static function ( string $url ) use ( $settings ): string {
+				// The lock holder finishes writing its version just before the competing lock attempt.
+				$settings->update_option( 'installed_version', '1.7.1', gmdate( 'Y-m-d H:i:s' ), false );
+				return $url;
+			}
+		);
+		$manager = new UpdateManager( $config, $settings, $db, new DatabaseSchema( $connection ), $client );
+		$lock    = $workspace->acquire_lock();
+
+		try {
+			$manager->apply_update(
+				array(
+					'version'    => '1.7.1',
+					'packageUrl' => 'https://releases.example.test/peakurl.zip',
+				)
+			);
+			$this->fail( 'The competing update must not acquire the lock.' );
+		} catch ( \RuntimeException $exception ) {
+			$this->assertSame( 'Another PeakURL update is already running.', $exception->getMessage() );
+			$this->assertSame( '1.7.1', $settings->get_option( 'installed_version' ) );
+		} finally {
+			$workspace->release_lock( $lock );
+		}
+	}
+
 	public function test_full_update_lifecycle_converges_schema_and_preserves_established_state(): void {
 		$isolated_config = $this->seed_schema_9_installation();
 
@@ -331,10 +366,12 @@ class UpdateLifecycleTest extends TestCase {
 		};
 
 		// Real UpdateManager with real Installer, Filesystem, ReleaseFiles, Workspace.
+		$schema_service = new DatabaseSchema( $connection );
 		$update_manager = new UpdateManager(
 			$isolated_config,
 			$settings_api,
 			$db,
+			$schema_service,
 			$client
 		);
 
@@ -347,8 +384,6 @@ class UpdateLifecycleTest extends TestCase {
 				'role'     => 'admin',
 			)
 		);
-
-		$schema_service = new DatabaseSchema( $connection );
 
 		$registration = $this->createMock( \PeakURL\Services\License\Registration::class );
 		$registration->expects( $this->never() )->method( 'require_registration' );
@@ -430,7 +465,7 @@ class UpdateLifecycleTest extends TestCase {
 		$this->assertSame( InstallationState::READY, InstallationState::get_state( $this->temp_app_dir ) );
 
 		$updated_config  = array_replace( $isolated_config, array( Constants::VERSION => '1.7.1' ) );
-		$updated_manager = new UpdateManager( $updated_config, $settings_api, $db, $client );
+		$updated_manager = new UpdateManager( $updated_config, $settings_api, $db, $schema_service, $client );
 		$reinstalled     = $create_system( $updated_config, $updated_manager )->reinstall_update(
 			new Request( 'POST', '/api/v1/system/update/reinstall', array(), array() )
 		);
@@ -488,10 +523,12 @@ class UpdateLifecycleTest extends TestCase {
 			}
 		};
 
+		$schema_service = new DatabaseSchema( $connection );
 		$update_manager = new UpdateManager(
 			$isolated_config,
 			$settings_api,
 			$db,
+			$schema_service,
 			$client
 		);
 
@@ -504,8 +541,6 @@ class UpdateLifecycleTest extends TestCase {
 				'role'     => 'admin',
 			)
 		);
-
-		$schema_service = new DatabaseSchema( $connection );
 
 		$system_service = new SystemService(
 			$db,
@@ -631,10 +666,12 @@ class UpdateLifecycleTest extends TestCase {
 			}
 		};
 
+		$schema_service = new DatabaseSchema( $connection );
 		$update_manager = new UpdateManager(
 			$isolated_config,
 			$settings_api,
 			$db,
+			$schema_service,
 			$client
 		);
 
@@ -647,8 +684,6 @@ class UpdateLifecycleTest extends TestCase {
 				'role'     => 'admin',
 			)
 		);
-
-		$schema_service = new DatabaseSchema( $connection );
 
 		$system_service = new SystemService(
 			$db,

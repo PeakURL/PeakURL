@@ -104,12 +104,14 @@ test.describe("Scheduled Jobs Admin Journeys", () => {
 			jobsTable.getByRole("columnheader", { name: /actions/i })
 		).toBeVisible();
 
-		// Check presence of at least one built-in job
 		await expect(
-			page
-				.getByText(/session cleanup|version check|geoip update/i)
+			jobsTable
+				.getByText(/session cleanup|geoip database refresh/i)
 				.first()
 		).toBeVisible();
+		await expect(jobsTable).not.toContainText(
+			/version check|license validation/i
+		);
 	});
 
 	test("inspecting execution history opens modal with recent run logs", async ({

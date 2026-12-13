@@ -72,6 +72,12 @@ class SchedulerRepository {
 		foreach ( $definitions as $def ) {
 			$retry = $def->get_retry_policy();
 			$row   = $rows[ $def->get_id() ] ?? null;
+			if ( $def->system_managed && null !== $row && (
+				! $row['is_enabled'] || (int) $row['schedule_interval'] !== $def->get_interval_seconds()
+				|| null !== $row['preferred_run_time'] || null !== $row['retention_days']
+			) ) {
+				$this->reset_job_schedule( $def->get_id(), $def->get_interval_seconds(), true, 'running' === $row['status'] ? null : $now );
+			}
 			if ( null !== $row && $row['title'] === $def->get_title()
 				&& (int) $row['max_attempts'] === $retry->get_max_attempts()
 				&& (int) $row['retry_delay'] === $retry->get_initial_delay() ) {

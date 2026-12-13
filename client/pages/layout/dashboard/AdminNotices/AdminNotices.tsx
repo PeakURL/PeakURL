@@ -97,22 +97,27 @@ export const AdminNotices = () => {
 	const invitation = items?.find((notice) =>
 		notice.id?.startsWith("license_registration")
 	);
-	const dismissalKey = `peakurl_notice:${PEAKURL_BASENAME}:${user?.id}:${invitation?.id}`;
-	const [dismissed, setDismissed] = useState("");
-	let showInvitation = Boolean(
-		overview && isAdmin && dismissed !== dismissalKey
-	);
-	if (showInvitation && invitation) {
+	const [dismissed, setDismissed] = useState<string[]>([]);
+	const noticeKeyFor = (id?: string | null) =>
+		`peakurl_notice:${PEAKURL_BASENAME}:${user?.id}:${id}`;
+	function isDismissed(id?: string | null) {
+		const key = noticeKeyFor(id);
+		if (dismissed.includes(key)) return true;
 		try {
-			showInvitation = localStorage.getItem(dismissalKey) !== "1";
+			return localStorage.getItem(key) === "1";
 		} catch {
-			// Browser storage is optional.
+			return false;
 		}
 	}
-	const showFirstRun =
-		firstRun && showInvitation && invitation?.id === "license_registration";
-	const notices = (items ?? []).filter(
-		(notice) => notice !== invitation || (showInvitation && !showFirstRun)
+	const showInvitation =
+		overview && isAdmin && invitation && !isDismissed(invitation.id);
+	const showFirstRun = Boolean(
+		firstRun && showInvitation && invitation?.id === "license_registration"
+	);
+	const notices = (items ?? []).filter((notice) =>
+		notice === invitation
+			? showInvitation && !showFirstRun
+			: !notice.dismissible || !isDismissed(notice.id)
 	);
 	useEffect(() => {
 		if (!items || searchParams.get("welcome") !== "license") return;
@@ -121,9 +126,10 @@ export const AdminNotices = () => {
 		setSearchParams(params, { replace: true });
 	}, [items, searchParams, setSearchParams]);
 
-	function dismissInvitation() {
-		setFirstRun(false);
-		setDismissed(dismissalKey);
+	function dismissNotice(id?: string | null) {
+		if (id === invitation?.id) setFirstRun(false);
+		const dismissalKey = noticeKeyFor(id);
+		setDismissed((keys) => [...keys, dismissalKey]);
 		try {
 			localStorage.setItem(dismissalKey, "1");
 		} catch {
@@ -279,22 +285,23 @@ export const AdminNotices = () => {
 												tone.actionClassName
 											}
 										/>
-										{notice.dismissible &&
-											notice === invitation && (
-												<button
-													type="button"
-													className="dashboard-notice-dismiss"
-													aria-label={__(
-														"Dismiss notice"
-													)}
-													onClick={dismissInvitation}
-												>
-													<X
-														size={16}
-														aria-hidden="true"
-													/>
-												</button>
-											)}
+										{notice.dismissible && notice.id && (
+											<button
+												type="button"
+												className="dashboard-notice-dismiss"
+												aria-label={__(
+													"Dismiss notice"
+												)}
+												onClick={() =>
+													dismissNotice(notice.id)
+												}
+											>
+												<X
+													size={16}
+													aria-hidden="true"
+												/>
+											</button>
+										)}
 									</div>
 								</div>
 							</div>
@@ -305,7 +312,7 @@ export const AdminNotices = () => {
 
 			<LicenseRegistrationDialog
 				open={showFirstRun}
-				onClose={dismissInvitation}
+				onClose={() => dismissNotice(invitation?.id)}
 				firstRun
 			/>
 			<UpdateDetailsModal

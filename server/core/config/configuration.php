@@ -100,17 +100,18 @@ class Configuration {
 	 * @since 1.0.0
 	 */
 	public static function load( ?string $base_path = null ): array {
-		$environment  = Environment::get_instance();
-		$root_path    = $environment->get_source_root();
-		$runtime_path = null !== $base_path && '' !== trim( $base_path )
+		$environment   = Environment::get_instance();
+		$root_path     = $environment->get_source_root();
+		$runtime_path  = null !== $base_path && '' !== trim( $base_path )
 			? $base_path
 			: $environment->get_runtime_root();
-		$file_values  = array_merge(
-			self::parse_config_file( $root_path . '/config.php' ),
+		$config_values = self::parse_config_file( $root_path . '/config.php' );
+		$file_values   = array_merge(
+			$config_values,
 			self::parse_env_file( $root_path . '/.env' ),
 			$runtime_path !== $root_path ? self::parse_env_file( $runtime_path . '/.env' ) : array(),
 		);
-		$site_url     = self::get_value(
+		$site_url      = self::get_value(
 			Constants::SITE_URL,
 			$file_values,
 			'http://localhost:5173',
@@ -140,6 +141,7 @@ class Configuration {
 				$file_values,
 				'',
 			),
+			Constants::AUTO_UPDATE              => 'false' !== ( $config_values[ Constants::AUTO_UPDATE ] ?? 'true' ),
 			Constants::UPDATE_MANIFEST_URL      => self::get_value(
 				Constants::UPDATE_MANIFEST_URL,
 				$file_values,

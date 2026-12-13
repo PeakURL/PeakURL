@@ -92,6 +92,19 @@ class ConfigurationTest extends TestCase {
 		$this->assertTrue( Configuration::has_database_configuration( $this->temp_dir ) );
 	}
 
+	public function test_automatic_updates_follow_only_the_configuration_file(): void {
+		Environment::set_instance( new Environment( $this->temp_dir, false ) );
+		file_put_contents( $this->temp_dir . '/.env', "PEAKURL_AUTO_UPDATE=false\n" );
+		$path = $this->temp_dir . '/config.php';
+		file_put_contents( $path, "<?php\n// define( 'PEAKURL_AUTO_UPDATE', false );" );
+		$this->assertTrue( Configuration::load()[ Constants::AUTO_UPDATE ] );
+		file_put_contents( $path, "<?php\ndefine( 'PEAKURL_AUTO_UPDATE', true );" );
+		$this->assertTrue( Configuration::load()[ Constants::AUTO_UPDATE ] );
+		file_put_contents( $this->temp_dir . '/.env', "PEAKURL_AUTO_UPDATE=true\n" );
+		file_put_contents( $path, "<?php\ndefine( 'PEAKURL_AUTO_UPDATE', false );" );
+		$this->assertFalse( Configuration::load()[ Constants::AUTO_UPDATE ] );
+	}
+
 	public function test_load_reads_config_and_env_precedence(): void {
 		file_put_contents(
 			$this->temp_dir . '/config.php',

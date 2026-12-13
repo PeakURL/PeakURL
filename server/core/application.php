@@ -259,7 +259,8 @@ class Application {
 		$update_manager   = new \PeakURL\Services\Update\Manager(
 			$config,
 			$settings_api,
-			$db
+			$db,
+			$schema
 		);
 		$scheduler        = SchedulerFactory::create(
 			$db,
@@ -450,7 +451,18 @@ class Application {
 		$response = $this->format_public_error_response( $response, $request );
 
 		$this->send_response( $response, $request );
-		$this->background_runner->dispatch_post_response( deferred_jobs: $this->is_admin_request( $request ) ? array() : array( SchedulerFactory::LICENSE_VALIDATION_JOB ) );
+		// Only a successful dashboard session check may dispatch installation after the response.
+		$deferred = array( SchedulerFactory::VERSION_CHECK_JOB );
+		if ( ! $this->is_admin_request( $request ) || str_starts_with( $request->get_path(), Constants::API_BASE_PATH . '/system/cron' ) ) {
+			$deferred[] = SchedulerFactory::LICENSE_VALIDATION_JOB;
+		} elseif ( Constants::API_BASE_PATH . '/users/me' === $request->get_path()
+			&& 'GET' === $request->get_method() && 200 === $response['status']
+			&& $request->get_cookie( $this->config[ Constants::SESSION_COOKIE_NAME ] ?? Constants::DEFAULT_SESSION_COOKIE_NAME, '' )
+			&& ! $request->get_header( 'Authorization', '' )
+		) {
+			$deferred = array();
+		}
+		$this->background_runner->dispatch_post_response( deferred_jobs: $deferred );
 	}
 
 	/**

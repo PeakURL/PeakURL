@@ -100,6 +100,7 @@ class JobDefinition {
 	 * @param string                       $overlap_policy   `prevent` (default) or `allow`.
 	 * @param int                          $lease_seconds    Lock lease duration in seconds.
 	 * @param bool                         $is_enabled       Initial enabled state.
+	 * @param bool $system_managed Whether only the background worker may run this job.
 	 *
 	 * @throws \InvalidArgumentException When ID or interval is invalid.
 	 * @since 1.7.0
@@ -112,7 +113,8 @@ class JobDefinition {
 		?RetryPolicy $retry_policy = null,
 		string $overlap_policy = self::OVERLAP_PREVENT,
 		int $lease_seconds = 300,
-		bool $is_enabled = true
+		bool $is_enabled = true,
+		public readonly bool $system_managed = false
 	) {
 		$clean_id = trim( $id );
 		if ( '' === $clean_id || ! preg_match( '/^[a-zA-Z0-9_\-]+$/', $clean_id ) ) {

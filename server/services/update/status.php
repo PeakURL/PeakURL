@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace PeakURL\Services\Update;
 
+use PeakURL\Core\Config\Constants;
 use PeakURL\Utils\Date;
 
 // If this file is called directly, abort.
@@ -99,7 +100,19 @@ class Status {
 			);
 		}
 
+		$automatic = 'enabled';
+		if ( ! $this->context->get_config_value( Constants::AUTO_UPDATE, true ) ) {
+			$automatic = 'disabled';
+		} elseif ( ! $availability['allowed'] || 'production' !== $this->context->get_config_value( Constants::ENV, 'production' )
+			|| file_exists( \PeakURL\Core\Config\Environment::get_instance()->get_source_root() . '/.git' )
+			|| Constants::DEFAULT_UPDATE_MANIFEST_URL !== $this->manifest->get_manifest_url()
+			|| is_file( '/.dockerenv' ) || is_file( '/run/.containerenv' ) || is_file( '/usr/src/peakurl/.version' )
+		) {
+			$automatic = 'unavailable';
+		}
+
 		return array(
+			'automaticUpdates'    => $automatic,
 			'manifestUrl'         => $this->manifest->get_manifest_url(),
 			'currentVersion'      => $current_version,
 			'latestVersion'       => $latest_version,

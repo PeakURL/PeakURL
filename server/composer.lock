@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "gettext/gettext",
-            "version": "v5.7.4",
+            "version": "v5.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-gettext/Gettext.git",
-                "reference": "543d1a4f1000400e121c54b3d23142388ac4e6f3"
+                "reference": "f38d7e160a53dd04525d85c919e0f89cf0244a41"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-gettext/Gettext/zipball/543d1a4f1000400e121c54b3d23142388ac4e6f3",
-                "reference": "543d1a4f1000400e121c54b3d23142388ac4e6f3",
+                "url": "https://api.github.com/repos/php-gettext/Gettext/zipball/f38d7e160a53dd04525d85c919e0f89cf0244a41",
+                "reference": "f38d7e160a53dd04525d85c919e0f89cf0244a41",
                 "shasum": ""
             },
             "require": {
@@ -64,7 +64,7 @@
             "support": {
                 "email": "oom@oscarotero.com",
                 "issues": "https://github.com/php-gettext/Gettext/issues",
-                "source": "https://github.com/php-gettext/Gettext/tree/v5.7.4"
+                "source": "https://github.com/php-gettext/Gettext/tree/v5.8.0"
             },
             "funding": [
                 {
@@ -80,7 +80,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-20T19:26:10+00:00"
+            "time": "2026-12-21T18:38:10+00:00"
         },
         {
             "name": "gettext/languages",
@@ -159,16 +159,16 @@
         },
         {
             "name": "matomo/device-detector",
-            "version": "6.5.2",
+            "version": "6.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/matomo-org/device-detector.git",
-                "reference": "e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a"
+                "reference": "7c5be3324df38e135d6be7aa3b3eea3fb4fb52be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a",
-                "reference": "e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a",
+                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/7c5be3324df38e135d6be7aa3b3eea3fb4fb52be",
+                "reference": "7c5be3324df38e135d6be7aa3b3eea3fb4fb52be",
                 "shasum": ""
             },
             "require": {
@@ -185,10 +185,11 @@
                 "phpunit/phpunit": "^8.5.2 || ^9 || ^10 || ^11 || ^12 || ^13",
                 "psr/cache": "^1.0.1 || ^2.0 || ^3.0",
                 "psr/simple-cache": "^1.0.1 || ^2.0 || ^3.0",
-                "slevomat/coding-standard": "<8.16.0",
+                "slevomat/coding-standard": "^8.15.0",
                 "symfony/yaml": "^5.4 || ^6.4 || ^7.4 || ^8.0"
             },
             "suggest": {
+                "ext-memcached": "Required to use the memcache cache driver.",
                 "ext-yaml": "Necessary for using the Pecl YAML parser"
             },
             "type": "library",
@@ -224,7 +225,7 @@
                 "source": "https://github.com/matomo-org/matomo",
                 "wiki": "https://developer.matomo.org/"
             },
-            "time": "2026-09-29T12:42:03+00:00"
+            "time": "2026-12-18T14:30:58+00:00"
         },
         {
             "name": "maxmind-db/reader",
@@ -2443,16 +2444,16 @@
         },
         {
             "name": "staabm/side-effects-detector",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/staabm/side-effects-detector.git",
-                "reference": "d8334211a140ce329c13726d4a715adbddd0a163"
+                "reference": "8436dff88fffa0ad10c9cb00adc79d2ce258032f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/staabm/side-effects-detector/zipball/d8334211a140ce329c13726d4a715adbddd0a163",
-                "reference": "d8334211a140ce329c13726d4a715adbddd0a163",
+                "url": "https://api.github.com/repos/staabm/side-effects-detector/zipball/8436dff88fffa0ad10c9cb00adc79d2ce258032f",
+                "reference": "8436dff88fffa0ad10c9cb00adc79d2ce258032f",
                 "shasum": ""
             },
             "require": {
@@ -2461,11 +2462,10 @@
             },
             "require-dev": {
                 "phpstan/extension-installer": "^1.4.3",
-                "phpstan/phpstan": "^1.12.6",
+                "phpstan/phpstan": "^2",
                 "phpunit/phpunit": "^9.6.21",
-                "symfony/var-dumper": "^5.4.43",
-                "tomasvotruba/type-coverage": "1.0.0",
-                "tomasvotruba/unused-public": "1.0.0"
+                "symfony/var-dumper": "^5.4.43|| ^6.0 || ^7.0 || ^8.0",
+                "tomasvotruba/unused-public": "^2"
             },
             "type": "library",
             "autoload": {
@@ -2483,7 +2483,7 @@
             ],
             "support": {
                 "issues": "https://github.com/staabm/side-effects-detector/issues",
-                "source": "https://github.com/staabm/side-effects-detector/tree/1.0.5"
+                "source": "https://github.com/staabm/side-effects-detector/tree/1.0.6"
             },
             "funding": [
                 {
@@ -2491,7 +2491,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-10-20T05:08:20+00:00"
+            "time": "2026-12-21T06:49:43+00:00"
         },
         {
             "name": "theseer/tokenizer",
